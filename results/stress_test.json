@@ -1,0 +1,450 @@
+{
+ "frozen_rule": {
+  "tau": 0.5284391641616821,
+  "q_gate": 0.33835000000000004
+ },
+ "test_children": 236,
+ "conditions": [
+  {
+   "condition": "Clean (reference)",
+   "kind": "clean",
+   "value": null,
+   "auroc": 0.915964240102171,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.8793103448275862,
+   "rerecord_rate": 0.08050847457627118,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5192368385311106
+  },
+  {
+   "condition": "White noise, SNR 20 dB",
+   "kind": "white",
+   "value": 20,
+   "auroc": 0.9196679438058749,
+   "sensitivity": 0.7777777777777778,
+   "specificity": 0.9022988505747126,
+   "rerecord_rate": 0.08050847457627118,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5131385102445392
+  },
+  {
+   "condition": "White noise, SNR 10 dB",
+   "kind": "white",
+   "value": 10,
+   "auroc": 0.8707535121328225,
+   "sensitivity": 0.7333333333333333,
+   "specificity": 0.9482758620689655,
+   "rerecord_rate": 0.11016949152542373,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.48774828374761225
+  },
+  {
+   "condition": "White noise, SNR 5 dB",
+   "kind": "white",
+   "value": 5,
+   "auroc": 0.8595146871008941,
+   "sensitivity": 0.6666666666666666,
+   "specificity": 0.9425287356321839,
+   "rerecord_rate": 0.17796610169491525,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.45672023683239227
+  },
+  {
+   "condition": "White noise, SNR 0 dB",
+   "kind": "white",
+   "value": 0,
+   "auroc": 0.8128991060025543,
+   "sensitivity": 0.6222222222222222,
+   "specificity": 0.8390804597701149,
+   "rerecord_rate": 0.2245762711864407,
+   "murmurs_sent_to_rerecord": 3,
+   "median_quality": 0.4148080093098441
+  },
+  {
+   "condition": "White noise, SNR -5 dB",
+   "kind": "white",
+   "value": -5,
+   "auroc": 0.7172413793103448,
+   "sensitivity": 0.7777777777777778,
+   "specificity": 0.367816091954023,
+   "rerecord_rate": 0.1271186440677966,
+   "murmurs_sent_to_rerecord": 3,
+   "median_quality": 0.3362180901413825
+  },
+  {
+   "condition": "Rumble (pink) noise, SNR 10 dB",
+   "kind": "pink",
+   "value": 10,
+   "auroc": 0.883780332056194,
+   "sensitivity": 0.7333333333333333,
+   "specificity": 0.9540229885057471,
+   "rerecord_rate": 0.2033898305084746,
+   "murmurs_sent_to_rerecord": 3,
+   "median_quality": 0.44994018998311497
+  },
+  {
+   "condition": "Rumble (pink) noise, SNR 0 dB",
+   "kind": "pink",
+   "value": 0,
+   "auroc": 0.7971902937420178,
+   "sensitivity": 0.5111111111111111,
+   "specificity": 0.9195402298850575,
+   "rerecord_rate": 0.4830508474576271,
+   "murmurs_sent_to_rerecord": 11,
+   "median_quality": 0.3254428220004184
+  },
+  {
+   "condition": "Rumble (pink) noise, SNR -10 dB",
+   "kind": "pink",
+   "value": -10,
+   "auroc": 0.6251596424010217,
+   "sensitivity": 0.7333333333333333,
+   "specificity": 0.4827586206896552,
+   "rerecord_rate": 0.4449152542372881,
+   "murmurs_sent_to_rerecord": 12,
+   "median_quality": 0.11714232537081333
+  },
+  {
+   "condition": "50 Hz mains hum, SNR 10 dB",
+   "kind": "hum",
+   "value": 10,
+   "auroc": 0.8878671775223499,
+   "sensitivity": 0.7333333333333333,
+   "specificity": 0.9482758620689655,
+   "rerecord_rate": 0.2627118644067797,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.4118665784340161
+  },
+  {
+   "condition": "50 Hz mains hum, SNR 0 dB",
+   "kind": "hum",
+   "value": 0,
+   "auroc": 0.8537675606641123,
+   "sensitivity": 0.5777777777777777,
+   "specificity": 0.9827586206896551,
+   "rerecord_rate": 0.5889830508474576,
+   "murmurs_sent_to_rerecord": 13,
+   "median_quality": 0.27856284926271346
+  },
+  {
+   "condition": "50 Hz mains hum, SNR -10 dB",
+   "kind": "hum",
+   "value": -10,
+   "auroc": 0.8372924648786718,
+   "sensitivity": 0.4666666666666667,
+   "specificity": 0.9942528735632183,
+   "rerecord_rate": 0.8771186440677966,
+   "murmurs_sent_to_rerecord": 22,
+   "median_quality": 0.15450769222586597
+  },
+  {
+   "condition": "Cheap mic: low cut at 100 Hz",
+   "kind": "highpass",
+   "value": 100,
+   "auroc": 0.913154533844189,
+   "sensitivity": 0.8222222222222222,
+   "specificity": 0.9022988505747126,
+   "rerecord_rate": 0.1694915254237288,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.4714202122949562
+  },
+  {
+   "condition": "Cheap mic: low cut at 150 Hz",
+   "kind": "highpass",
+   "value": 150,
+   "auroc": 0.9217113665389527,
+   "sensitivity": 0.8,
+   "specificity": 0.9252873563218391,
+   "rerecord_rate": 0.211864406779661,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.4559490311431206
+  },
+  {
+   "condition": "Cheap mic: low cut at 200 Hz",
+   "kind": "highpass",
+   "value": 200,
+   "auroc": 0.9238825031928479,
+   "sensitivity": 0.8,
+   "specificity": 0.9367816091954023,
+   "rerecord_rate": 0.22033898305084745,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.44863513238298763
+  },
+  {
+   "condition": "Cheap mic: low cut at 300 Hz",
+   "kind": "highpass",
+   "value": 300,
+   "auroc": 0.9217113665389527,
+   "sensitivity": 0.7555555555555555,
+   "specificity": 0.9597701149425287,
+   "rerecord_rate": 0.2288135593220339,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.44383337285601243
+  },
+  {
+   "condition": "Muffled: high cut at 500 Hz",
+   "kind": "lowpass",
+   "value": 500,
+   "auroc": 0.9298850574712643,
+   "sensitivity": 0.8,
+   "specificity": 0.9022988505747126,
+   "rerecord_rate": 0.08898305084745763,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5187714984036463
+  },
+  {
+   "condition": "Muffled: high cut at 300 Hz",
+   "kind": "lowpass",
+   "value": 300,
+   "auroc": 0.8905491698595147,
+   "sensitivity": 0.6222222222222222,
+   "specificity": 0.9942528735632183,
+   "rerecord_rate": 0.11016949152542373,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.518404500008115
+  },
+  {
+   "condition": "Clipping at 30% of peak",
+   "kind": "clip",
+   "value": 0.3,
+   "auroc": 0.915197956577267,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.8793103448275862,
+   "rerecord_rate": 0.0635593220338983,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.525745146852918
+  },
+  {
+   "condition": "Clipping at 10% of peak",
+   "kind": "clip",
+   "value": 0.1,
+   "auroc": 0.9135376756066411,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.8275862068965517,
+   "rerecord_rate": 0.05084745762711865,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5331446296965149
+  },
+  {
+   "condition": "Only the first 4 s",
+   "kind": "length",
+   "value": 4,
+   "auroc": 0.9029374201787995,
+   "sensitivity": 0.8444444444444444,
+   "specificity": 0.6839080459770115,
+   "rerecord_rate": 0.0635593220338983,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.5120429519580809
+  },
+  {
+   "condition": "Only the first 6 s",
+   "kind": "length",
+   "value": 6,
+   "auroc": 0.9197956577266921,
+   "sensitivity": 0.8444444444444444,
+   "specificity": 0.7586206896551724,
+   "rerecord_rate": 0.0423728813559322,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5336399719517495
+  },
+  {
+   "condition": "Only the first 8 s",
+   "kind": "length",
+   "value": 8,
+   "auroc": 0.9231162196679438,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.7816091954022989,
+   "rerecord_rate": 0.0635593220338983,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.5395489408375298
+  },
+  {
+   "condition": "Only the first 10 s",
+   "kind": "length",
+   "value": 10,
+   "auroc": 0.9215836526181354,
+   "sensitivity": 0.8444444444444444,
+   "specificity": 0.8218390804597702,
+   "rerecord_rate": 0.0635593220338983,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5307870982391021
+  },
+  {
+   "condition": "Only the first 15 s",
+   "kind": "length",
+   "value": 15,
+   "auroc": 0.9104725415070243,
+   "sensitivity": 0.8444444444444444,
+   "specificity": 0.8390804597701149,
+   "rerecord_rate": 0.07203389830508475,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5356446446047558
+  },
+  {
+   "condition": "Volume x0.1",
+   "kind": "gain",
+   "value": 0.1,
+   "auroc": 0.9155810983397191,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.8793103448275862,
+   "rerecord_rate": 0.08050847457627118,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5192547227058153
+  },
+  {
+   "condition": "Volume x0.3",
+   "kind": "gain",
+   "value": 0.3,
+   "auroc": 0.9157088122605364,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.8793103448275862,
+   "rerecord_rate": 0.08050847457627118,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5192895124884436
+  },
+  {
+   "condition": "Volume x3",
+   "kind": "gain",
+   "value": 3.0,
+   "auroc": 0.9169859514687101,
+   "sensitivity": 0.8666666666666667,
+   "specificity": 0.8793103448275862,
+   "rerecord_rate": 0.0635593220338983,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.5257139009024003
+  },
+  {
+   "auroc": 0.8793333333333334,
+   "sensitivity": 0.75,
+   "specificity": 0.92,
+   "rerecord_rate": 0.32673267326732675,
+   "murmurs_sent_to_rerecord": 2,
+   "median_quality": 0.3822372202461281,
+   "condition": "Only AV",
+   "kind": "sites",
+   "value": 1,
+   "children_with_these_sites": 202
+  },
+  {
+   "auroc": 0.914176245210728,
+   "sensitivity": 0.7777777777777778,
+   "specificity": 0.9379310344827586,
+   "rerecord_rate": 0.20212765957446807,
+   "murmurs_sent_to_rerecord": 5,
+   "median_quality": 0.46367103069411914,
+   "condition": "Only PV",
+   "kind": "sites",
+   "value": 1,
+   "children_with_these_sites": 188
+  },
+  {
+   "auroc": 0.945225916453538,
+   "sensitivity": 0.7941176470588235,
+   "specificity": 0.9637681159420289,
+   "rerecord_rate": 0.20555555555555555,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.46873984898866683,
+   "condition": "Only TV",
+   "kind": "sites",
+   "value": 1,
+   "children_with_these_sites": 180
+  },
+  {
+   "auroc": 0.8990757304710794,
+   "sensitivity": 0.6976744186046512,
+   "specificity": 0.9423076923076923,
+   "rerecord_rate": 0.2300469483568075,
+   "murmurs_sent_to_rerecord": 3,
+   "median_quality": 0.4422780213279006,
+   "condition": "Only MV",
+   "kind": "sites",
+   "value": 1,
+   "children_with_these_sites": 213
+  },
+  {
+   "auroc": 0.9505327245053272,
+   "sensitivity": 0.8611111111111112,
+   "specificity": 0.9178082191780822,
+   "rerecord_rate": 0.10471204188481675,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.5187256368734205,
+   "condition": "Only PV + TV",
+   "kind": "sites",
+   "value": 2,
+   "children_with_these_sites": 191
+  },
+  {
+   "auroc": 0.9009861932938856,
+   "sensitivity": 0.8222222222222222,
+   "specificity": 0.8994082840236687,
+   "rerecord_rate": 0.16593886462882096,
+   "murmurs_sent_to_rerecord": 0,
+   "median_quality": 0.4561797891966799,
+   "condition": "Only AV + MV",
+   "kind": "sites",
+   "value": 2,
+   "children_with_these_sites": 229
+  },
+  {
+   "auroc": 0.9155295646523717,
+   "sensitivity": 0.8,
+   "specificity": 0.9064327485380117,
+   "rerecord_rate": 0.11688311688311688,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.48899681700924674,
+   "condition": "Only PV + MV",
+   "kind": "sites",
+   "value": 2,
+   "children_with_these_sites": 231
+  }
+ ],
+ "two_site_choice": {
+  "pairs_cv": [
+   {
+    "pair": "AV + PV",
+    "cv_auroc": 0.9243851804535292,
+    "cv_sensitivity": 0.7903225806451613,
+    "cv_specificity": 0.9386138613861386
+   },
+   {
+    "pair": "AV + TV",
+    "cv_auroc": 0.9252580645161291,
+    "cv_sensitivity": 0.792,
+    "cv_specificity": 0.9274193548387096
+   },
+   {
+    "pair": "AV + MV",
+    "cv_auroc": 0.920629525639131,
+    "cv_sensitivity": 0.7910447761194029,
+    "cv_specificity": 0.9346534653465347
+   },
+   {
+    "pair": "PV + TV",
+    "cv_auroc": 0.9614029468289559,
+    "cv_sensitivity": 0.8571428571428571,
+    "cv_specificity": 0.9484304932735426
+   },
+   {
+    "pair": "PV + MV",
+    "cv_auroc": 0.9601077623465682,
+    "cv_sensitivity": 0.835820895522388,
+    "cv_specificity": 0.9594594594594594
+   },
+   {
+    "pair": "TV + MV",
+    "cv_auroc": 0.9536550766630448,
+    "cv_sensitivity": 0.7954545454545454,
+    "cv_specificity": 0.952191235059761
+   }
+  ],
+  "best_pair_by_cv": "PV + TV",
+  "best_pair_test": {
+   "auroc": 0.9505327245053272,
+   "sensitivity": 0.8611111111111112,
+   "specificity": 0.9178082191780822,
+   "rerecord_rate": 0.10471204188481675,
+   "murmurs_sent_to_rerecord": 1,
+   "median_quality": 0.5187256368734205
+  }
+ }
+}

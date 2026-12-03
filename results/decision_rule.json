@@ -1,0 +1,11 @@
+{
+  "tau_cnn": 0.5284391641616821,
+  "tau_rf": 0.2290714285714286,
+  "q_gate": 0.33835000000000004,
+  "quality_tertiles_train": [
+    0.4759,
+    0.6052
+  ],
+  "target_sensitivity": 0.9,
+  "chosen_on": "out-of-fold predictions, training children only"
+}

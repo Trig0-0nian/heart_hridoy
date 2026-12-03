@@ -1,0 +1,237 @@
+patient_id,decision,why,score_usable_max,score_all_max,n_sites,n_usable,borderline,ood_any,Murmur,Outcome,Age,Systolic murmur grading,Most audible location,Campaign
+13918,Refer,murmur at TV,0.988999366760254,0.988999366760254,4,4,False,True,Present,Abnormal,Child,I/VI,TV,CC2015
+29378,Re-record,fewer than two usable sites,0.1638233363628387,0.6798262000083923,2,1,False,False,Unknown,Abnormal,Child,,,CC2015
+31737,Refer,murmur at AV,0.7995617985725403,0.7995617985725403,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+40798,No murmur found,clean sites below the line,0.3042033910751343,0.3042033910751343,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+40840,Refer,murmur at PV,0.996771514415741,0.996771514415741,4,4,False,False,Present,Abnormal,Adolescent,III/VI,PV,CC2015
+44514,Refer,murmur at MV,0.9990041255950928,0.9990041255950928,4,4,False,False,Present,Abnormal,Adolescent,III/VI,PV,CC2015
+46532,Re-record,fewer than two usable sites,0.2912754416465759,0.2912754416465759,1,1,False,False,Absent,Normal,Child,,,CC2015
+47002,Refer,murmur at MV,0.7608451843261719,0.7608451843261719,2,2,False,False,Present,Abnormal,Child,I/VI,MV,CC2015
+49558,No murmur found,clean sites below the line,0.267951637506485,0.267951637506485,2,2,False,False,Unknown,Abnormal,Child,,,CC2014
+49568,Re-record,no site has a clear heartbeat,0.125552624464035,0.125552624464035,4,3,False,False,Absent,Normal,Child,,,CC2014
+49595,Refer,murmur at AV,0.8229329586029053,0.8229329586029053,2,2,False,False,Present,Abnormal,Child,I/VI,AV,CC2014
+49628,Refer,murmur at TV,0.9999873042106628,0.9999873042106628,4,4,False,False,Present,Abnormal,Child,III/VI,TV,CC2014
+49678,No murmur found,clean sites below the line,0.073597602546215,0.073597602546215,4,4,False,False,Absent,Normal,Child,,,CC2014
+49683,No murmur found,clean sites below the line,0.3712502419948578,0.3712502419948578,4,4,True,False,Absent,Abnormal,Child,,,CC2014
+49691,Refer,murmur at TV,0.9996329545974731,0.9996329545974731,4,4,False,False,Present,Abnormal,Child,II/VI,PV,CC2014
+49712,Refer,murmur at TV,0.9999842047691344,0.9999842047691344,4,3,False,False,Present,Abnormal,Child,III/VI,PV,CC2014
+49823,Refer,murmur at PV,0.999986469745636,0.999986469745636,3,3,False,False,Present,Abnormal,Child,I/VI,PV,CC2014
+49829,No murmur found,clean sites below the line,0.1454579532146453,0.1454579532146453,4,3,False,False,Absent,Abnormal,Adolescent,,,CC2014
+49832,No murmur found,clean sites below the line,0.1825136691331863,0.1825136691331863,2,2,False,False,Absent,Normal,Child,,,CC2014
+49839,No murmur found,clean sites below the line,0.4580625295639038,0.4580625295639038,4,4,True,False,Absent,Normal,Child,,,CC2014
+49896,Refer,murmur at PV,0.6209624409675598,0.6209624409675598,4,4,False,False,Absent,Normal,Child,,,CC2014
+49931,Refer,murmur at PV,0.5514585971832275,0.5514585971832275,3,3,False,False,Present,Normal,,I/VI,PV,CC2014
+49978,Re-record,fewer than two usable sites,0.0584839172661304,0.0584839172661304,1,1,False,False,Absent,Abnormal,Adolescent,,,CC2014
+49983,No murmur found,clean sites below the line,0.0740534961223602,0.0740534961223602,4,4,False,False,Absent,Normal,Child,,,CC2014
+49987,No murmur found,clean sites below the line,0.1662190407514572,0.1662190407514572,2,2,False,False,Absent,Normal,Infant,,,CC2014
+49990,No murmur found,clean sites below the line,0.3073628544807434,0.3073628544807434,4,4,True,False,Absent,Normal,Child,,,CC2014
+49993,No murmur found,clean sites below the line,0.2123138904571533,0.2123138904571533,4,4,False,False,Absent,Normal,Child,,,CC2014
+50001,No murmur found,clean sites below the line,0.1716996133327484,0.312150776386261,4,2,False,False,Absent,Normal,Child,,,CC2014
+50004,No murmur found,clean sites below the line,0.2254196256399154,0.2254196256399154,3,3,False,False,Absent,Normal,Child,,,CC2014
+50007,Re-record,fewer than two usable sites,0.313920646905899,0.313920646905899,4,1,False,True,Absent,Normal,Child,,,CC2014
+50009,Re-record,fewer than two usable sites,0.0692540258169174,0.0692540258169174,1,1,False,False,Absent,Normal,Child,,,CC2014
+50012,Re-record,fewer than two usable sites,0.3897859752178192,0.3897859752178192,1,1,False,False,Absent,Abnormal,Infant,,,CC2014
+50014,No murmur found,clean sites below the line,0.3085392415523529,0.3085392415523529,4,4,True,False,Absent,Normal,Child,,,CC2014
+50015,No murmur found,clean sites below the line,0.09083753824234,0.09083753824234,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50026,No murmur found,clean sites below the line,0.1828737556934356,0.1828737556934356,2,2,False,False,Absent,Normal,Child,,,CC2014
+50048,No murmur found,clean sites below the line,0.1487627327442169,0.1487627327442169,3,3,False,False,Absent,Normal,Child,,,CC2014
+50049,Re-record,no site has a clear heartbeat,0.2779734432697296,0.2779734432697296,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50053,No murmur found,clean sites below the line,0.064768485724926,0.0938016176223754,3,2,False,False,Absent,Normal,Child,,,CC2014
+50072,No murmur found,clean sites below the line,0.1961584538221359,0.1961584538221359,3,3,False,False,Absent,Abnormal,Child,,,CC2014
+50075,No murmur found,clean sites below the line,0.0964979603886604,0.0964979603886604,2,2,False,False,Absent,Normal,Infant,,,CC2014
+50092,No murmur found,clean sites below the line,0.3775502741336822,0.3775502741336822,4,4,True,False,Absent,Normal,Child,,,CC2014
+50094,No murmur found,clean sites below the line,0.1932917684316635,0.1932917684316635,3,3,False,False,Absent,Normal,,,,CC2014
+50099,Refer,murmur at MV,0.9995975494384766,0.9995975494384766,3,3,False,False,Present,Normal,Child,I/VI,PV,CC2014
+50115,Refer,murmur at AV,0.986437439918518,0.986437439918518,6,6,False,True,Present,Abnormal,Child,I/VI,PV,CC2014
+50123,Refer,murmur at MV,0.9144368767738342,0.9144368767738342,1,1,False,False,Unknown,Abnormal,Child,,,CC2014
+50125,No murmur found,clean sites below the line,0.2198978215456009,0.2198978215456009,3,3,False,False,Absent,Abnormal,Adolescent,,,CC2014
+50137,No murmur found,clean sites below the line,0.2328659892082214,0.2328659892082214,3,3,False,False,Absent,Normal,Child,,,CC2014
+50141,Re-record,fewer than two usable sites,0.2979468703269958,0.2979468703269958,1,1,False,False,Absent,Normal,Adolescent,,,CC2014
+50145,Re-record,fewer than two usable sites,0.390811949968338,0.390811949968338,1,1,False,False,Absent,Normal,Infant,,,CC2014
+50149,Re-record,fewer than two usable sites,0.1869663149118423,0.2593074142932892,2,1,False,False,Present,Abnormal,Child,I/VI,MV,CC2014
+50153,Re-record,no site has a clear heartbeat,0.2997511327266693,0.2997511327266693,2,2,False,False,Absent,Abnormal,Child,,,CC2014
+50174,Refer,murmur at MV,0.9911734461784364,0.9911734461784364,4,2,False,False,Absent,Abnormal,Child,,,CC2015
+50210,No murmur found,clean sites below the line,0.5062311291694641,0.5062311291694641,5,5,True,False,Absent,Normal,Adolescent,,,CC2014
+50214,No murmur found,clean sites below the line,0.3123902678489685,0.3123902678489685,2,2,True,False,Absent,Normal,Child,,,CC2014
+50216,No murmur found,clean sites below the line,0.0816692486405372,0.0816692486405372,5,5,False,False,Absent,Abnormal,Child,,,CC2014
+50221,Refer,murmur at MV,0.9482119679450988,0.9482119679450988,2,2,False,False,Present,Normal,Child,I/VI,MV,CC2014
+50228,No murmur found,clean sites below the line,0.2521675527095794,0.2521675527095794,2,2,False,False,Absent,Normal,Child,,,CC2014
+50249,No murmur found,clean sites below the line,0.304805040359497,0.304805040359497,3,2,True,False,Absent,Normal,Child,,,CC2014
+50254,No murmur found,clean sites below the line,0.3225879073143005,0.3225879073143005,4,4,True,False,Absent,Normal,Child,,,CC2014
+50260,Refer,murmur at MV,0.6957922577857971,0.6957922577857971,4,4,False,False,Present,Normal,Child,II/VI,TV,CC2014
+50276,No murmur found,clean sites below the line,0.1877409517765045,0.1877409517765045,4,4,False,False,Absent,Normal,Child,,,CC2014
+50277,Refer,murmur at PV,0.8740578889846802,0.8740578889846802,4,4,False,False,Present,Abnormal,Adolescent,III/VI,PV,CC2014
+50312,Re-record,a noisy site scored high,0.527833878993988,0.5955002307891846,4,3,False,False,Absent,Abnormal,Child,,,CC2014
+50326,Refer,murmur at PV,0.9993672370910645,0.9993672370910645,4,4,False,False,Present,Abnormal,Child,II/VI,PV,CC2014
+50327,No murmur found,clean sites below the line,0.0634416416287422,0.0634416416287422,4,4,False,False,Absent,Normal,Child,,,CC2014
+50345,No murmur found,clean sites below the line,0.0706238001585006,0.0706238001585006,3,3,False,False,Absent,Normal,Child,,,CC2014
+50354,Refer,murmur at TV,0.5574648976325989,0.5574648976325989,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50359,No murmur found,clean sites below the line,0.5167290568351746,0.5167290568351746,4,4,True,False,Absent,Abnormal,,,,CC2014
+50386,No murmur found,clean sites below the line,0.1205420494079589,0.1205420494079589,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50391,No murmur found,clean sites below the line,0.2164398282766342,0.2164398282766342,3,3,False,False,Absent,Normal,Child,,,CC2014
+50619,No murmur found,clean sites below the line,0.2190479040145874,0.2190479040145874,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50625,Re-record,fewer than two usable sites,0.5195314288139343,0.6355347633361816,2,1,False,False,Unknown,Abnormal,Infant,,,CC2014
+50635,Refer,murmur at PV,0.7176172733306885,0.7176172733306885,4,4,False,False,Absent,Normal,,,,CC2014
+50640,Re-record,fewer than two usable sites,,0.8336756825447083,1,0,False,False,Unknown,Abnormal,Child,,,CC2014
+50643,No murmur found,clean sites below the line,0.3278238475322723,0.3278238475322723,2,2,True,False,Absent,Abnormal,Child,,,CC2014
+50644,No murmur found,clean sites below the line,0.0987508818507194,0.0987508818507194,2,2,False,False,Absent,Normal,Child,,,CC2014
+50649,No murmur found,clean sites below the line,0.3114662170410156,0.3114662170410156,4,4,True,False,Absent,Abnormal,Child,,,CC2014
+50654,Re-record,fewer than two usable sites,,0.2343413084745407,3,0,False,False,Absent,Normal,Child,,,CC2014
+50656,No murmur found,clean sites below the line,0.3305169641971588,0.3305169641971588,5,5,True,False,Present,Normal,Child,I/VI,TV,CC2014
+50664,No murmur found,clean sites below the line,0.1323662102222442,0.1323662102222442,2,2,False,False,Absent,Abnormal,Child,,,CC2014
+50665,No murmur found,clean sites below the line,0.1374375820159912,0.1374375820159912,2,2,False,False,Absent,Abnormal,Child,,,CC2014
+50667,No murmur found,clean sites below the line,0.1356091499328613,0.1356091499328613,4,4,False,False,Absent,Normal,,,,CC2014
+50669,No murmur found,clean sites below the line,0.1166400164365768,0.1166400164365768,4,4,False,False,Absent,Normal,Child,,,CC2014
+50671,Re-record,fewer than two usable sites,0.039113737642765,0.039113737642765,1,1,False,False,Absent,Abnormal,Child,,,CC2014
+50673,No murmur found,clean sites below the line,0.1871689558029174,0.1871689558029174,4,4,False,False,Absent,Abnormal,Adolescent,,,CC2014
+50685,No murmur found,clean sites below the line,0.0486184358596801,0.0486184358596801,3,3,False,False,Absent,Abnormal,Child,,,CC2014
+50687,No murmur found,clean sites below the line,0.0544294156134128,0.0544294156134128,4,4,False,False,Absent,Normal,Adolescent,,,CC2014
+50688,No murmur found,clean sites below the line,0.2107336223125457,0.2107336223125457,4,4,False,False,Absent,Normal,Child,,,CC2014
+50691,No murmur found,clean sites below the line,0.1645049154758453,0.1645049154758453,4,4,False,False,Absent,Normal,Adolescent,,,CC2014
+50699,No murmur found,clean sites below the line,0.0499383769929409,0.0499383769929409,4,4,False,False,Absent,Normal,Child,,,CC2014
+50704,Refer,murmur at MV,0.5605817437171936,0.5605817437171936,2,2,False,False,Absent,Normal,Child,,,CC2014
+50715,No murmur found,clean sites below the line,0.0973016545176506,0.0973016545176506,4,4,False,False,Absent,Normal,Child,,,CC2014
+50722,No murmur found,clean sites below the line,0.1554598659276962,0.1554598659276962,3,3,False,False,Absent,Normal,,,,CC2014
+50734,Refer,murmur at Phc,0.9981757402420044,0.9981757402420044,5,5,False,False,Present,Abnormal,,III/VI,MV,CC2014
+50739,No murmur found,clean sites below the line,0.2462433874607086,0.2462433874607086,2,2,False,False,Absent,Abnormal,Infant,,,CC2014
+50742,No murmur found,clean sites below the line,0.1618807315826416,0.1618807315826416,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50743,Refer,murmur at AV,0.7176883220672607,0.7176883220672607,4,4,False,False,Absent,Normal,Child,,,CC2014
+50752,No murmur found,clean sites below the line,0.3035694062709808,0.3035694062709808,4,4,True,False,Absent,Normal,Child,,,CC2014
+50753,No murmur found,clean sites below the line,0.1354112327098846,0.1354112327098846,4,4,False,False,Absent,Normal,Child,,,CC2014
+50754,No murmur found,clean sites below the line,0.2859168648719787,0.2859168648719787,4,4,True,False,Absent,Normal,Child,,,CC2014
+50762,No murmur found,clean sites below the line,0.3045699596405029,0.3045699596405029,4,4,True,False,Absent,Normal,Child,,,CC2014
+50771,Refer,murmur at TV,0.910904347896576,0.910904347896576,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50772,No murmur found,clean sites below the line,0.2612299025058746,0.2612299025058746,3,3,False,False,Absent,Normal,Child,,,CC2014
+50781,Refer,murmur at PV,0.9928318858146667,0.9928318858146667,4,4,False,False,Present,Normal,Child,I/VI,PV,CC2014
+50784,No murmur found,clean sites below the line,0.1066628322005271,0.1066628322005271,4,4,False,False,Absent,Normal,Child,,,CC2014
+50787,Re-record,fewer than two usable sites,,0.3474820256233215,1,0,False,False,Absent,Normal,Child,,,CC2014
+50790,Refer,murmur at MV,0.9984406232833862,0.9984406232833862,2,2,False,True,Present,Abnormal,Infant,I/VI,MV,CC2014
+50795,Re-record,no site has a clear heartbeat,0.1532115638256073,0.1532115638256073,2,2,False,False,Unknown,Normal,Child,,,CC2014
+50797,No murmur found,clean sites below the line,0.1596469283103943,0.1596469283103943,4,3,False,False,Absent,Abnormal,Child,,,CC2014
+50798,No murmur found,clean sites below the line,0.1071105599403381,0.1071105599403381,4,4,False,False,Absent,Normal,Child,,,CC2014
+50803,No murmur found,clean sites below the line,0.4173698723316192,0.4173698723316192,4,4,True,False,Absent,Abnormal,Child,,,CC2014
+50812,No murmur found,clean sites below the line,0.0301989465951919,0.0301989465951919,4,4,False,False,Absent,Abnormal,Child,,,CC2014
+50829,No murmur found,clean sites below the line,0.0680392608046531,0.0680392608046531,3,3,False,False,Absent,Normal,Child,,,CC2014
+61610,Refer,murmur at AV,0.972468912601471,0.972468912601471,4,2,False,False,Absent,Abnormal,Child,,,CC2015
+64715,No murmur found,clean sites below the line,0.3988917768001556,0.3988917768001556,3,3,True,False,Absent,Normal,Infant,,,CC2015
+68219,No murmur found,clean sites below the line,0.2699369192123413,0.2699369192123413,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+68269,Re-record,fewer than two usable sites,,0.0412020683288574,2,0,False,False,Absent,Abnormal,Child,,,CC2015
+68359,No murmur found,clean sites below the line,0.0302763991057872,0.0331631936132907,4,3,False,False,Absent,Abnormal,Adolescent,,,CC2015
+68377,Refer,murmur at PV,0.6965811848640442,0.6965811848640442,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+68379,Refer,murmur at MV,0.999863624572754,0.999863624572754,4,4,False,False,Present,Abnormal,Child,III/VI,AV,CC2015
+68431,Re-record,no site has a clear heartbeat,0.2817145884037018,0.4685134887695312,4,3,False,False,Absent,Normal,Child,,,CC2015
+68465,No murmur found,clean sites below the line,0.143688291311264,0.143688291311264,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+68484,No murmur found,clean sites below the line,0.296117752790451,0.296117752790451,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+68545,No murmur found,clean sites below the line,0.3591112792491913,0.3591112792491913,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+68582,Refer,murmur at PV,0.9983595609664916,0.9983595609664916,4,4,False,False,Present,Abnormal,Child,II/VI,PV,CC2015
+68698,No murmur found,clean sites below the line,0.4091030359268188,0.4091030359268188,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+68708,Refer,murmur at TV,0.9998759031295776,0.9998759031295776,4,4,False,False,Present,Abnormal,Child,III/VI,TV,CC2015
+68711,No murmur found,clean sites below the line,0.1714146584272384,0.1714146584272384,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+68831,No murmur found,clean sites below the line,0.2689708471298218,0.2689708471298218,4,4,False,False,Unknown,Abnormal,Adolescent,,,CC2015
+68849,No murmur found,clean sites below the line,0.2807064652442932,0.2807064652442932,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+68857,Re-record,fewer than two usable sites,,0.0613774694502353,1,0,False,False,Absent,Abnormal,Child,,,CC2015
+68874,No murmur found,clean sites below the line,0.2161168456077575,0.2161168456077575,4,4,False,False,Present,Abnormal,Child,I/VI,TV,CC2015
+68895,No murmur found,clean sites below the line,0.100976213812828,0.100976213812828,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+68901,No murmur found,clean sites below the line,0.5050421953201294,0.5050421953201294,4,4,True,False,Absent,Normal,Child,,,CC2015
+69060,No murmur found,clean sites below the line,0.265819787979126,0.265819787979126,4,4,False,False,Unknown,Abnormal,Child,,,CC2015
+69079,Refer,murmur at TV,0.99169260263443,0.99169260263443,4,3,False,False,Present,Abnormal,Child,III/VI,AV,CC2015
+69106,No murmur found,clean sites below the line,0.0466535463929176,0.0466535463929176,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+69120,Refer,murmur at TV,0.9930642247200012,0.9993276596069336,4,3,False,False,Present,Abnormal,Child,I/VI,PV,CC2015
+69129,No murmur found,clean sites below the line,0.2002021372318267,0.2443763464689254,4,3,False,False,Absent,Abnormal,Child,,,CC2015
+69147,Refer,murmur at PV,0.9997290968894958,0.9997290968894958,4,4,False,False,Present,Abnormal,Child,III/VI,AV,CC2015
+69159,Refer,murmur at PV,0.9837969541549684,0.9837969541549684,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+69161,No murmur found,clean sites below the line,0.2506478130817413,0.2506478130817413,4,4,False,False,Absent,Normal,Child,,,CC2015
+73316,No murmur found,clean sites below the line,0.498460978269577,0.498460978269577,4,4,True,False,Absent,Abnormal,Infant,,,CC2015
+77373,Refer,murmur at TV,0.9866181015968324,0.9866181015968324,4,4,False,False,Present,Abnormal,Child,I/VI,TV,CC2015
+78582,No murmur found,clean sites below the line,0.3611509799957275,0.3611509799957275,2,2,True,False,Unknown,Abnormal,Child,,,CC2015
+78592,No murmur found,clean sites below the line,0.3703493773937225,0.3703493773937225,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+84688,Re-record,fewer than two usable sites,0.0634645447134971,0.0634645447134971,1,1,False,False,Absent,Normal,Infant,,,CC2015
+84689,Refer,murmur at MV,0.5853458642959595,0.5853458642959595,4,4,False,False,Absent,Normal,Child,,,CC2015
+84692,Refer,murmur at AV,0.999938666820526,0.999938666820526,4,4,False,False,Present,Abnormal,Child,III/VI,PV,CC2015
+84695,Refer,murmur at TV,0.987132489681244,0.987132489681244,4,4,False,False,Present,Normal,Child,I/VI,TV,CC2015
+84710,No murmur found,clean sites below the line,0.1101894974708557,0.1101894974708557,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+84711,No murmur found,clean sites below the line,0.0588912069797515,0.0588912069797515,4,4,False,False,Absent,Normal,Child,,,CC2015
+84716,No murmur found,clean sites below the line,0.1707685142755508,0.1707685142755508,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+84732,No murmur found,clean sites below the line,0.097045287489891,0.097045287489891,2,2,False,False,Present,Abnormal,Neonate,I/VI,MV,CC2015
+84735,No murmur found,clean sites below the line,0.1721659451723098,0.1721659451723098,4,4,False,False,Absent,Normal,Child,,,CC2015
+84742,No murmur found,clean sites below the line,0.097696453332901,0.097696453332901,4,4,False,False,Absent,Normal,Child,,,CC2015
+84743,Re-record,no site has a clear heartbeat,0.104965828359127,0.104965828359127,4,4,False,False,Absent,Normal,Child,,,CC2015
+84747,Re-record,fewer than two usable sites,0.4053739607334137,0.4053739607334137,1,1,False,False,Unknown,Normal,Infant,,,CC2015
+84751,Refer,murmur at MV,0.9996089935302734,0.9996089935302734,4,4,False,False,Present,Abnormal,Child,III/VI,PV,CC2015
+84753,No murmur found,clean sites below the line,0.0723797976970672,0.0723797976970672,4,4,False,False,Absent,Normal,Child,,,CC2015
+84762,No murmur found,clean sites below the line,0.379458487033844,0.379458487033844,4,4,True,False,Absent,Normal,Child,,,CC2015
+84779,Re-record,no site has a clear heartbeat,0.0832843855023384,0.0945117399096489,4,3,False,False,Absent,Normal,Child,,,CC2015
+84784,No murmur found,clean sites below the line,0.143085092306137,0.143085092306137,2,2,False,False,Absent,Normal,Neonate,,,CC2015
+84796,No murmur found,clean sites below the line,0.1550710350275039,0.1550710350275039,2,2,False,False,Absent,Abnormal,Infant,,,CC2015
+84805,No murmur found,clean sites below the line,0.1725791543722152,0.1725791543722152,4,4,False,False,Absent,Normal,Child,,,CC2015
+84809,No murmur found,clean sites below the line,0.0706347525119781,0.0706347525119781,4,4,False,False,Absent,Normal,Child,,,CC2015
+84824,Refer,murmur at MV,0.7016780376434326,0.7016780376434326,2,2,False,False,Absent,Abnormal,Child,,,CC2015
+84826,Refer,murmur at TV,0.9942050576210022,0.9942050576210022,4,4,False,False,Absent,Normal,Child,,,CC2015
+84837,Re-record,fewer than two usable sites,0.028013352304697,0.0427319183945655,2,1,False,False,Unknown,Abnormal,Infant,,,CC2015
+84855,No murmur found,clean sites below the line,0.1083916798233985,0.1083916798233985,3,3,False,False,Absent,Normal,Child,,,CC2015
+84861,No murmur found,clean sites below the line,0.2979716658592224,0.2979716658592224,4,4,True,False,Absent,Normal,Child,,,CC2015
+84863,Refer,murmur at TV,0.9985629320144652,0.9985629320144652,4,4,False,False,Present,Abnormal,Child,II/VI,TV,CC2015
+84868,No murmur found,clean sites below the line,0.1744498908519745,0.1744498908519745,4,4,False,False,Absent,Normal,Child,,,CC2015
+84878,No murmur found,clean sites below the line,0.284949243068695,0.284949243068695,4,4,True,False,Absent,Normal,Child,,,CC2015
+84883,No murmur found,clean sites below the line,0.3729962110519409,0.3729962110519409,4,3,True,False,Absent,Normal,Child,,,CC2015
+84887,No murmur found,clean sites below the line,0.148629292845726,0.148629292845726,4,4,False,False,Absent,Normal,Child,,,CC2015
+84893,No murmur found,clean sites below the line,0.2678652703762054,0.2678652703762054,2,2,False,False,Absent,Normal,Infant,,,CC2015
+84894,No murmur found,clean sites below the line,0.250648558139801,0.250648558139801,4,4,False,False,Absent,Normal,Child,,,CC2015
+84912,Refer,murmur at PV,0.7657122015953064,0.7657122015953064,4,4,False,False,Absent,Normal,Child,,,CC2015
+84921,No murmur found,clean sites below the line,0.0261363070458173,0.0804499387741088,4,3,False,False,Absent,Normal,Adolescent,,,CC2015
+84923,Re-record,no site has a clear heartbeat,0.2817910611629486,0.2817910611629486,4,4,False,False,Absent,Normal,Child,,,CC2015
+84930,No murmur found,clean sites below the line,0.0354259759187698,0.0354259759187698,4,4,False,False,Absent,Normal,Child,,,CC2015
+84931,No murmur found,clean sites below the line,0.4071684777736664,0.4071684777736664,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+84937,No murmur found,clean sites below the line,0.172186866402626,0.172186866402626,4,2,False,False,Present,Normal,Child,I/VI,TV,CC2015
+84945,No murmur found,clean sites below the line,0.3309312462806701,0.3309312462806701,4,3,True,False,Absent,Normal,Infant,,,CC2015
+84957,No murmur found,clean sites below the line,0.3366928696632385,0.3366928696632385,4,4,True,False,Absent,Normal,Child,,,CC2015
+84960,No murmur found,clean sites below the line,0.0823401510715484,0.0823401510715484,4,4,False,False,Absent,Normal,Child,,,CC2015
+84962,No murmur found,clean sites below the line,0.0059020621702075,0.0059020621702075,4,4,False,False,Absent,Normal,Child,,,CC2015
+84965,No murmur found,clean sites below the line,0.252410739660263,0.252410739660263,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+84969,Refer,murmur at MV,0.6286555528640747,0.6286555528640747,1,1,False,False,Absent,Abnormal,Infant,,,CC2015
+84970,No murmur found,clean sites below the line,0.1998827010393142,0.1998827010393142,2,2,False,False,Absent,Normal,Infant,,,CC2015
+84983,No murmur found,clean sites below the line,0.4029510021209717,0.4029510021209717,3,3,True,False,Unknown,Normal,Adolescent,,,CC2015
+84992,No murmur found,clean sites below the line,0.0569971352815628,0.0569971352815628,3,3,False,False,Absent,Normal,Child,,,CC2015
+84994,No murmur found,clean sites below the line,0.1486476957798004,0.1486476957798004,4,4,False,False,Absent,Abnormal,Adolescent,,,CC2015
+84996,No murmur found,clean sites below the line,0.0236897766590118,0.0588965229690074,4,3,False,False,Absent,Abnormal,Child,,,CC2015
+85004,Refer,murmur at MV,0.9634190201759338,0.9634190201759338,1,1,False,False,Present,Abnormal,Child,I/VI,MV,CC2015
+85024,Refer,murmur at PV,0.9997702836990356,0.9997702836990356,4,4,False,False,Present,Abnormal,Child,II/VI,PV,CC2015
+85030,Refer,murmur at TV,0.9134255647659302,0.9134255647659302,4,4,False,False,Present,Abnormal,Child,I/VI,PV,CC2015
+85033,No murmur found,clean sites below the line,0.2375848293304443,0.2375848293304443,4,4,False,False,Absent,Normal,Adolescent,,,CC2015
+85035,Re-record,no site has a clear heartbeat,0.2410818636417389,0.2410818636417389,4,4,False,False,Absent,Normal,Child,,,CC2015
+85044,No murmur found,clean sites below the line,0.4276787936687469,0.4276787936687469,2,2,True,False,Absent,Normal,,,,CC2015
+85052,No murmur found,clean sites below the line,0.3086772859096527,0.3086772859096527,3,3,True,False,Absent,Abnormal,Child,,,CC2015
+85057,Refer,murmur at TV,0.999133288860321,0.999133288860321,4,4,False,False,Present,Abnormal,Child,II/VI,TV,CC2015
+85075,Refer,murmur at AV,0.8497670888900757,0.8497670888900757,4,3,False,False,Absent,Normal,Child,,,CC2015
+85084,No murmur found,clean sites below the line,0.35776486992836,0.35776486992836,3,3,True,False,Absent,Normal,,,,CC2015
+85103,Re-record,fewer than two usable sites,0.0383717268705368,0.1066995784640312,3,1,False,False,Absent,Normal,,,,CC2015
+85105,No murmur found,clean sites below the line,0.2872825860977173,0.2872825860977173,2,2,True,False,Absent,Normal,,,,CC2015
+85116,No murmur found,clean sites below the line,0.1312307268381118,0.1312307268381118,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+85123,Refer,murmur at PV,0.8476349711418152,0.8476349711418152,4,4,False,False,Absent,Normal,Child,,,CC2015
+85144,No murmur found,clean sites below the line,0.4337826371192932,0.4337826371192932,2,2,True,False,Absent,Abnormal,Infant,,,CC2015
+85145,Re-record,fewer than two usable sites,,0.1900568157434463,1,0,False,False,Present,Abnormal,Infant,I/VI,MV,CC2015
+85161,No murmur found,clean sites below the line,0.2182041555643081,0.2182041555643081,4,3,False,False,Absent,Abnormal,Infant,,,CC2015
+85162,No murmur found,clean sites below the line,0.1108368635177612,0.1108368635177612,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+85163,No murmur found,clean sites below the line,0.3425630629062652,0.3425630629062652,4,4,True,False,Absent,Abnormal,Child,,,CC2015
+85165,Refer,murmur at MV,0.9913049340248108,0.9913049340248108,2,2,False,False,Present,Abnormal,Infant,I/VI,MV,CC2015
+85172,Refer,murmur at PV,0.9999127388000488,0.9999127388000488,4,4,False,False,Present,Abnormal,Child,III/VI,PV,CC2015
+85181,Re-record,fewer than two usable sites,,0.2352501600980758,2,0,False,False,Absent,Normal,,,,CC2015
+85192,No murmur found,clean sites below the line,0.2272591590881347,0.2272591590881347,4,4,False,False,Absent,Abnormal,Adolescent,,,CC2015
+85196,No murmur found,clean sites below the line,0.2071273773908615,0.2071273773908615,4,4,False,False,Unknown,Normal,Child,,,CC2015
+85199,Refer,murmur at PV,0.5384476780891418,0.5384476780891418,2,2,False,False,Present,Abnormal,Adolescent,I/VI,PV,CC2015
+85203,Refer,murmur at AV,0.5479636788368225,0.5479636788368225,2,2,False,False,Unknown,Normal,Infant,,,CC2015
+85212,Refer,murmur at MV,0.6536889672279358,0.6536889672279358,4,4,False,False,Absent,Normal,Child,,,CC2015
+85219,Refer,murmur at MV,0.9864839911460876,0.9864839911460876,4,4,False,False,Present,Abnormal,,I/VI,PV,CC2015
+85227,No murmur found,clean sites below the line,0.2400393038988113,0.2400393038988113,4,4,False,False,Unknown,Abnormal,Child,,,CC2015
+85234,No murmur found,clean sites below the line,0.1047268137335777,0.1047268137335777,4,4,False,False,Absent,Normal,Child,,,CC2015
+85240,No murmur found,clean sites below the line,0.1946619898080825,0.1946619898080825,3,3,False,False,Absent,Normal,,,,CC2015
+85241,Re-record,no site has a clear heartbeat,0.060296855866909,0.1859938651323318,4,2,False,False,Absent,Normal,,,,CC2015
+85259,Refer,murmur at MV,0.9909263253211976,0.9996545910835266,2,1,False,True,Present,Abnormal,Infant,I/VI,AV,CC2015
+85285,No murmur found,clean sites below the line,0.346855491399765,0.346855491399765,4,4,True,False,Absent,Normal,Child,,,CC2015
+85286,Refer,murmur at AV,0.728991687297821,0.728991687297821,4,4,False,False,Absent,Normal,Child,,,CC2015
+85296,No murmur found,clean sites below the line,0.0933115482330322,0.0933115482330322,4,4,False,False,Absent,Abnormal,Child,,,CC2015
+85319,Re-record,no site has a clear heartbeat,0.2545647025108337,0.366269588470459,4,2,False,False,Unknown,Abnormal,Child,,,CC2015
+85321,No murmur found,clean sites below the line,0.1328784823417663,0.1328784823417663,2,2,False,False,Absent,Normal,,,,CC2015
+85322,Re-record,fewer than two usable sites,0.4638864994049072,0.4638864994049072,1,1,False,False,Unknown,Normal,Child,,,CC2015
+85334,No murmur found,clean sites below the line,0.1524704545736313,0.1524704545736313,4,4,False,False,Absent,Normal,Child,,,CC2015
+85341,No murmur found,clean sites below the line,0.184722825884819,0.184722825884819,4,4,False,False,Absent,Normal,Child,,,CC2015

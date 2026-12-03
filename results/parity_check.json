@@ -1,0 +1,17 @@
+{
+  "recordings": 40,
+  "max_abs_score_diff": 1.1306373770558764e-07,
+  "mean_abs_score_diff": 2.813603903434152e-08,
+  "max_abs_quality_diff": 1.5543122344752192e-15,
+  "threshold_flips": 0,
+  "demo_sites_checked": 22,
+  "safety_layer": {
+    "max_abs_diff_snr_db": 7.105427357601002e-15,
+    "max_abs_diff_band_ratio": 6.716849298982197e-14,
+    "max_abs_diff_clip_rate": 0.0,
+    "max_rel_diff_ood_distance": 1.5402548721085387e-06,
+    "max_rel_diff_cam_sum": 2.3462812818956639e-07,
+    "segmentation_frames_agreeing": 1.0
+  },
+  "demo_max_abs_score_diff_vs_stored": 4.6499920925660576e-05
+}

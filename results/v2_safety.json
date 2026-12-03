@@ -1,0 +1,392 @@
+{
+ "note": "Version-2 rule. Thresholds fit on training recordings or cross-validation. The locked test set had already been opened once for version 1, so test results here are secondary.",
+ "gate_thresholds": {
+  "clip_max": 0.007490728533812162,
+  "snr_min": 13.76835141148479,
+  "band_min": 0.21180678419503912,
+  "quality_min": 0.189632
+ },
+ "tau": 0.5284391641616821,
+ "tau_borderline": 0.2750941812992096,
+ "ood_threshold": 10.427240677068651,
+ "rule_chosen_on_cv": "v2b (v2 + v1 quality condition)",
+ "cv": {
+  "v1": {
+   "children": 706,
+   "sensitivity_refer": 0.9029850746268657,
+   "specificity": 0.9078694817658349,
+   "murmurs_cleared": 10,
+   "murmurs_rerecord": 3,
+   "no_murmur_referred": 48,
+   "rerecord_rate": 0.08640226628895184,
+   "referred_or_rerecord_per_100": 33.994334277620396,
+   "physionet_cost_per_child": 15334.73940150513,
+   "borderline_rate": 0.0,
+   "murmurs_cleared_but_borderline": 0
+  },
+  "v2": {
+   "children": 706,
+   "sensitivity_refer": 0.9029850746268657,
+   "specificity": 0.9136276391554703,
+   "murmurs_cleared": 13,
+   "murmurs_rerecord": 0,
+   "no_murmur_referred": 45,
+   "rerecord_rate": 0.07365439093484419,
+   "referred_or_rerecord_per_100": 31.869688385269125,
+   "physionet_cost_per_child": 15372.680679329249,
+   "borderline_rate": 0.19971671388101983,
+   "murmurs_cleared_but_borderline": 9
+  },
+  "v2b": {
+   "children": 706,
+   "sensitivity_refer": 0.9029850746268657,
+   "specificity": 0.9136276391554703,
+   "murmurs_cleared": 10,
+   "murmurs_rerecord": 3,
+   "no_murmur_referred": 45,
+   "rerecord_rate": 0.141643059490085,
+   "referred_or_rerecord_per_100": 38.668555240793204,
+   "physionet_cost_per_child": 14433.476057015694,
+   "borderline_rate": 0.17563739376770537,
+   "murmurs_cleared_but_borderline": 8
+  },
+  "v2_min_one_site": {
+   "children": 706,
+   "sensitivity_refer": 0.9029850746268657,
+   "specificity": 0.9136276391554703,
+   "murmurs_cleared": 13,
+   "murmurs_rerecord": 0,
+   "no_murmur_referred": 45,
+   "rerecord_rate": 0.019830028328611898,
+   "referred_or_rerecord_per_100": 26.487252124645895,
+   "physionet_cost_per_child": 16137.546515437967,
+   "borderline_rate": 0.21388101983002833,
+   "murmurs_cleared_but_borderline": 9
+  }
+ },
+ "test": {
+  "v1": {
+   "children": 236,
+   "sensitivity_refer": 0.8666666666666667,
+   "specificity": 0.8793103448275862,
+   "murmurs_cleared": 6,
+   "murmurs_rerecord": 0,
+   "no_murmur_referred": 21,
+   "rerecord_rate": 0.08050847457627118,
+   "referred_or_rerecord_per_100": 35.59322033898305,
+   "physionet_cost_per_child": 15478.93694476875,
+   "borderline_rate": 0.0,
+   "murmurs_cleared_but_borderline": 0
+  },
+  "v2": {
+   "children": 236,
+   "sensitivity_refer": 0.8666666666666667,
+   "specificity": 0.8850574712643678,
+   "murmurs_cleared": 4,
+   "murmurs_rerecord": 2,
+   "no_murmur_referred": 20,
+   "rerecord_rate": 0.1483050847457627,
+   "referred_or_rerecord_per_100": 40.67796610169492,
+   "physionet_cost_per_child": 14543.535447611077,
+   "borderline_rate": 0.17796610169491525,
+   "murmurs_cleared_but_borderline": 1
+  }
+ },
+ "test_v2_reasons": {
+  "clean sites below the line": 140,
+  "fewer than two usable sites": 23,
+  "murmur at MV": 19,
+  "murmur at PV": 17,
+  "murmur at TV": 15,
+  "no site has a clear heartbeat": 11,
+  "murmur at AV": 9,
+  "a noisy site scored high": 1,
+  "murmur at Phc": 1
+ },
+ "unusable_recordings_test": {
+  "ok": 741,
+  "no_steady_beat": 19,
+  "clipped": 15,
+  "weak_heart_sound": 12,
+  "too_noisy": 6
+ },
+ "ood": {
+  "clean test recordings": 0.011349306431273645,
+  "white noise, SNR 0 dB": 0.3493064312736444,
+  "50 Hz hum, SNR 0 dB": 0.424968474148802,
+  "dhaka": {
+   "recordings": 872,
+   "ood_rate_recordings": 1.0,
+   "unusable_rate_recordings": 0.1628440366972477,
+   "reasons": {
+    "ok": 730,
+    "no_steady_beat": 85,
+    "too_noisy": 42,
+    "weak_heart_sound": 15
+   },
+   "decisions_disease": {
+    "No murmur found": 57,
+    "Refer": 27,
+    "Re-record": 3
+   },
+   "decisions_normal": {
+    "No murmur found": 21
+   },
+   "patients_with_any_ood_site": 1.0
+  }
+ },
+ "segmentation": {
+  "test_recordings": 791,
+  "frame_accuracy": 0.7343031904726287,
+  "recall_by_state": {
+   "S1": 0.75472864383731,
+   "systole": 0.6821998549147624,
+   "S2": 0.6953194098847837,
+   "diastole": 0.7716731073201419
+  },
+  "heart_rate_mae_bpm": 9.501069231890185,
+  "heart_rate_within_5bpm": 0.6780735107731305,
+  "mean_state_duration_ms": {
+   "S1": 118.92828146143437,
+   "systole": 136.48707213935583,
+   "S2": 105.21053958648511,
+   "diastole": 229.5730122085647
+  }
+ },
+ "cam_timing_test": {
+  "Present": {
+   "cam_S1": 0.2258,
+   "time_S1": 0.2075,
+   "cam_systole": 0.2454,
+   "time_systole": 0.2258,
+   "cam_S2": 0.165,
+   "time_S2": 0.1772,
+   "cam_diastole": 0.3638,
+   "time_diastole": 0.3895,
+   "cam_above_150hz": 0.8016
+  },
+  "Absent": {
+   "cam_S1": 0.2183,
+   "time_S1": 0.1985,
+   "cam_systole": 0.238,
+   "time_systole": 0.2404,
+   "cam_S2": 0.1601,
+   "time_S2": 0.175,
+   "cam_diastole": 0.3836,
+   "time_diastole": 0.3862,
+   "cam_above_150hz": 0.8129
+  }
+ },
+ "cam_systole_diastole_ratio": {
+  "Present": {
+   "geometric_mean": 1.1650546935313895,
+   "ci": [
+    1.1134468505766062,
+    1.2235772051628706
+   ],
+   "n": 129
+  },
+  "Absent": {
+   "geometric_mean": 0.9925060650705282,
+   "ci": [
+    0.9563016843179271,
+    1.0290757584398682
+   ],
+   "n": 594
+  }
+ },
+ "cam_recordings": 791,
+ "site_verification": {
+  "cv_accuracy": 0.5090755593077247,
+  "chance": 0.25,
+  "per_site_recall": {
+   "AV": 0.6386554621848739,
+   "PV": 0.35181975736568455,
+   "TV": 0.5818181818181818,
+   "MV": 0.46831530139103555
+  },
+  "confident_predictions": {
+   "0.6": {
+    "share_of_recordings": 0.07218235542422963,
+    "accuracy": 0.7660818713450293
+   },
+   "0.7": {
+    "share_of_recordings": 0.015196285352469396,
+    "accuracy": 0.7222222222222222
+   },
+   "0.8": {
+    "share_of_recordings": 0.0029548332629801602,
+    "accuracy": 0.8571428571428571
+   }
+  },
+  "warning_threshold": null,
+  "shipped": "no"
+ },
+ "audit_test": [
+  {
+   "factor": "Murmur grade",
+   "group": "I/VI",
+   "children": 25,
+   "murmur": 25,
+   "missed (cleared)": 4,
+   "murmur sent to re-record": 2,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.08
+  },
+  {
+   "factor": "Murmur grade",
+   "group": "II/VI",
+   "children": 7,
+   "murmur": 7,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.0
+  },
+  {
+   "factor": "Murmur grade",
+   "group": "III/VI",
+   "children": 13,
+   "murmur": 13,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.0
+  },
+  {
+   "factor": "Murmur grade",
+   "group": "no murmur",
+   "children": 191,
+   "murmur": 0,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 174,
+   "false referrals": 20,
+   "re-record rate": 0.17277486910994763
+  },
+  {
+   "factor": "Age group",
+   "group": "Adolescent",
+   "children": 19,
+   "murmur": 4,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 13,
+   "false referrals": 0,
+   "re-record rate": 0.10526315789473684
+  },
+  {
+   "factor": "Age group",
+   "group": "Child",
+   "children": 176,
+   "murmur": 33,
+   "missed (cleared)": 3,
+   "murmur sent to re-record": 1,
+   "no murmur": 132,
+   "false referrals": 18,
+   "re-record rate": 0.13068181818181818
+  },
+  {
+   "factor": "Age group",
+   "group": "Infant",
+   "children": 23,
+   "murmur": 4,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 1,
+   "no murmur": 15,
+   "false referrals": 1,
+   "re-record rate": 0.30434782608695654
+  },
+  {
+   "factor": "Age group",
+   "group": "Neonate",
+   "children": 2,
+   "murmur": 1,
+   "missed (cleared)": 1,
+   "murmur sent to re-record": 0,
+   "no murmur": 1,
+   "false referrals": 0,
+   "re-record rate": 0.0
+  },
+  {
+   "factor": "Age group",
+   "group": "Not recorded",
+   "children": 16,
+   "murmur": 3,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 13,
+   "false referrals": 1,
+   "re-record rate": 0.1875
+  },
+  {
+   "factor": "Loudest site",
+   "group": "AV",
+   "children": 5,
+   "murmur": 5,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.0
+  },
+  {
+   "factor": "Loudest site",
+   "group": "MV",
+   "children": 9,
+   "murmur": 9,
+   "missed (cleared)": 1,
+   "murmur sent to re-record": 2,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.2222222222222222
+  },
+  {
+   "factor": "Loudest site",
+   "group": "PV",
+   "children": 20,
+   "murmur": 20,
+   "missed (cleared)": 0,
+   "murmur sent to re-record": 0,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.0
+  },
+  {
+   "factor": "Loudest site",
+   "group": "TV",
+   "children": 11,
+   "murmur": 11,
+   "missed (cleared)": 3,
+   "murmur sent to re-record": 0,
+   "no murmur": 0,
+   "false referrals": 0,
+   "re-record rate": 0.0
+  },
+  {
+   "factor": "Campaign",
+   "group": "CC2014",
+   "children": 104,
+   "murmur": 17,
+   "missed (cleared)": 1,
+   "murmur sent to re-record": 1,
+   "no murmur": 82,
+   "false referrals": 6,
+   "re-record rate": 0.16346153846153846
+  },
+  {
+   "factor": "Campaign",
+   "group": "CC2015",
+   "children": 132,
+   "murmur": 28,
+   "missed (cleared)": 3,
+   "murmur sent to re-record": 1,
+   "no murmur": 92,
+   "false referrals": 14,
+   "re-record rate": 0.13636363636363635
+  }
+ ]
+}

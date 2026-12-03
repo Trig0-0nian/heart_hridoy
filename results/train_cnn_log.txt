@@ -1,0 +1,43 @@
+fold 0: training on 1733 recordings (296 with murmur), scoring 484
+    epoch  1/40  loss 1.0966
+    epoch 10/40  loss 0.6471
+    epoch 20/40  loss 0.5054
+    epoch 30/40  loss 0.4251
+    epoch 40/40  loss 0.3748
+  fold 0 child AUROC 0.973  (6.7 min so far)
+fold 1: training on 1743 recordings (292 with murmur), scoring 458
+    epoch  1/40  loss 1.1334
+    epoch 10/40  loss 0.6658
+    epoch 20/40  loss 0.5452
+    epoch 30/40  loss 0.4701
+    epoch 40/40  loss 0.4192
+  fold 1 child AUROC 0.986  (13.4 min so far)
+fold 2: training on 1723 recordings (298 with murmur), scoring 479
+    epoch  1/40  loss 1.1349
+    epoch 10/40  loss 0.6158
+    epoch 20/40  loss 0.5096
+    epoch 30/40  loss 0.4279
+    epoch 40/40  loss 0.3792
+  fold 2 child AUROC 0.928  (20.0 min so far)
+fold 3: training on 1722 recordings (286 with murmur), scoring 480
+    epoch  1/40  loss 1.1040
+    epoch 10/40  loss 0.5974
+    epoch 20/40  loss 0.4923
+    epoch 30/40  loss 0.4071
+    epoch 40/40  loss 0.3834
+  fold 3 child AUROC 0.953  (26.9 min so far)
+fold 4: training on 1739 recordings (304 with murmur), scoring 469
+    epoch  1/40  loss 1.1181
+    epoch 10/40  loss 0.6595
+    epoch 20/40  loss 0.5210
+    epoch 30/40  loss 0.4587
+    epoch 40/40  loss 0.3963
+  fold 4 child AUROC 0.976  (33.7 min so far)
+final model: training on all 2165 training recordings
+    epoch  1/40  loss 1.0982
+    epoch 10/40  loss 0.5917
+    epoch 20/40  loss 0.5059
+    epoch 30/40  loss 0.4442
+    epoch 40/40  loss 0.4194
+saved models/cnn_final.pt
+done in 41.9 min

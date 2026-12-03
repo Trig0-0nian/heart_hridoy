@@ -1,0 +1,36 @@
+condition,kind,value,auroc,sensitivity,specificity,rerecord_rate,murmurs_sent_to_rerecord,median_quality,children_with_these_sites
+Clean (reference),clean,,0.916,0.8667,0.8793,0.0805,0,0.5192,
+"White noise, SNR 20 dB",white,20.0,0.9197,0.7778,0.9023,0.0805,0,0.5131,
+"White noise, SNR 10 dB",white,10.0,0.8708,0.7333,0.9483,0.1102,2,0.4877,
+"White noise, SNR 5 dB",white,5.0,0.8595,0.6667,0.9425,0.178,2,0.4567,
+"White noise, SNR 0 dB",white,0.0,0.8129,0.6222,0.8391,0.2246,3,0.4148,
+"White noise, SNR -5 dB",white,-5.0,0.7172,0.7778,0.3678,0.1271,3,0.3362,
+"Rumble (pink) noise, SNR 10 dB",pink,10.0,0.8838,0.7333,0.954,0.2034,3,0.4499,
+"Rumble (pink) noise, SNR 0 dB",pink,0.0,0.7972,0.5111,0.9195,0.4831,11,0.3254,
+"Rumble (pink) noise, SNR -10 dB",pink,-10.0,0.6252,0.7333,0.4828,0.4449,12,0.1171,
+"50 Hz mains hum, SNR 10 dB",hum,10.0,0.8879,0.7333,0.9483,0.2627,2,0.4119,
+"50 Hz mains hum, SNR 0 dB",hum,0.0,0.8538,0.5778,0.9828,0.589,13,0.2786,
+"50 Hz mains hum, SNR -10 dB",hum,-10.0,0.8373,0.4667,0.9943,0.8771,22,0.1545,
+Cheap mic: low cut at 100 Hz,highpass,100.0,0.9132,0.8222,0.9023,0.1695,2,0.4714,
+Cheap mic: low cut at 150 Hz,highpass,150.0,0.9217,0.8,0.9253,0.2119,2,0.4559,
+Cheap mic: low cut at 200 Hz,highpass,200.0,0.9239,0.8,0.9368,0.2203,2,0.4486,
+Cheap mic: low cut at 300 Hz,highpass,300.0,0.9217,0.7556,0.9598,0.2288,2,0.4438,
+Muffled: high cut at 500 Hz,lowpass,500.0,0.9299,0.8,0.9023,0.089,0,0.5188,
+Muffled: high cut at 300 Hz,lowpass,300.0,0.8905,0.6222,0.9943,0.1102,1,0.5184,
+Clipping at 30% of peak,clip,0.3,0.9152,0.8667,0.8793,0.0636,0,0.5257,
+Clipping at 10% of peak,clip,0.1,0.9135,0.8667,0.8276,0.0508,0,0.5331,
+Only the first 4 s,length,4.0,0.9029,0.8444,0.6839,0.0636,1,0.512,
+Only the first 6 s,length,6.0,0.9198,0.8444,0.7586,0.0424,0,0.5336,
+Only the first 8 s,length,8.0,0.9231,0.8667,0.7816,0.0636,1,0.5395,
+Only the first 10 s,length,10.0,0.9216,0.8444,0.8218,0.0636,0,0.5308,
+Only the first 15 s,length,15.0,0.9105,0.8444,0.8391,0.072,0,0.5356,
+Volume x0.1,gain,0.1,0.9156,0.8667,0.8793,0.0805,0,0.5193,
+Volume x0.3,gain,0.3,0.9157,0.8667,0.8793,0.0805,0,0.5193,
+Volume x3,gain,3.0,0.917,0.8667,0.8793,0.0636,0,0.5257,
+Only AV,sites,1.0,0.8793,0.75,0.92,0.3267,2,0.3822,202.0
+Only PV,sites,1.0,0.9142,0.7778,0.9379,0.2021,5,0.4637,188.0
+Only TV,sites,1.0,0.9452,0.7941,0.9638,0.2056,1,0.4687,180.0
+Only MV,sites,1.0,0.8991,0.6977,0.9423,0.23,3,0.4423,213.0
+Only PV + TV,sites,2.0,0.9505,0.8611,0.9178,0.1047,1,0.5187,191.0
+Only AV + MV,sites,2.0,0.901,0.8222,0.8994,0.1659,0,0.4562,229.0
+Only PV + MV,sites,2.0,0.9155,0.8,0.9064,0.1169,1,0.489,231.0

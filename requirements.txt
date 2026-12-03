@@ -1,0 +1,10 @@
+# Versions I used are in results/environment.json. Google Colab already has all of these.
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+scikit-learn>=1.4
+torch>=2.1
+matplotlib>=3.7
+joblib>=1.3
+onnx>=1.15
+onnxruntime>=1.17

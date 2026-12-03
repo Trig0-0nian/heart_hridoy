@@ -1,0 +1,16 @@
+factor,group,children,murmur,missed (cleared),murmur sent to re-record,no murmur,false referrals,re-record rate
+Murmur grade,I/VI,25,25,4,2,0,0,0.08
+Murmur grade,II/VI,7,7,0,0,0,0,0.0
+Murmur grade,III/VI,13,13,0,0,0,0,0.0
+Murmur grade,no murmur,191,0,0,0,174,20,0.173
+Age group,Adolescent,19,4,0,0,13,0,0.105
+Age group,Child,176,33,3,1,132,18,0.131
+Age group,Infant,23,4,0,1,15,1,0.304
+Age group,Neonate,2,1,1,0,1,0,0.0
+Age group,Not recorded,16,3,0,0,13,1,0.188
+Loudest site,AV,5,5,0,0,0,0,0.0
+Loudest site,MV,9,9,1,2,0,0,0.222
+Loudest site,PV,20,20,0,0,0,0,0.0
+Loudest site,TV,11,11,3,0,0,0,0.0
+Campaign,CC2014,104,17,1,1,82,6,0.163
+Campaign,CC2015,132,28,3,1,92,14,0.136

@@ -1,0 +1,9 @@
+{
+  "file": "models/hridoy_cnn.onnx",
+  "size_kb": 184.3,
+  "windows_checked": 419,
+  "max_abs_diff_vs_pytorch": 3.8743019104003906e-07,
+  "ms_per_window_onnxruntime_cpu": 1.1490284685303318,
+  "ms_per_window_pytorch_cpu": 4.56773466597309,
+  "opset": 17
+}

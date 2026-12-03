@@ -1,0 +1,57 @@
+set,factor,group,n_murmur,n_no_murmur,sensitivity,sens_ci_low,sens_ci_high,specificity,spec_ci_low,spec_ci_high
+test,Murmur grade (Levine),I/VI,25,0,0.76,0.566,0.885,,,
+test,Murmur grade (Levine),II/VI,7,0,1.0,0.646,1.0,,,
+test,Murmur grade (Levine),III/VI,13,0,1.0,0.772,1.0,,,
+test,Murmur grade (Levine),no murmur,0,174,,,,,,
+test,Age group,Adolescent,4,13,1.0,0.51,1.0,1.0,0.772,1.0
+test,Age group,Child,33,132,0.879,0.727,0.952,0.856,0.786,0.906
+test,Age group,Infant,4,15,0.75,0.301,0.954,0.933,0.702,0.988
+test,Age group,Neonate,1,1,0.0,0.0,0.793,1.0,0.207,1.0
+test,Age group,Not recorded (mostly pregnant patients),3,13,1.0,0.438,1.0,0.923,0.667,0.986
+test,Campaign,CC2014,17,82,0.882,0.657,0.967,0.915,0.834,0.958
+test,Campaign,CC2015,28,92,0.857,0.685,0.943,0.848,0.761,0.907
+test,Recording quality,low,10,77,0.8,0.49,0.943,0.896,0.808,0.946
+test,Recording quality,mid,6,45,0.833,0.436,0.97,0.911,0.793,0.965
+test,Recording quality,high,29,52,0.897,0.736,0.964,0.827,0.703,0.906
+test,Loudest site,AV,5,0,1.0,0.566,1.0,,,
+test,Loudest site,MV,9,0,0.667,0.354,0.879,,,
+test,Loudest site,PV,20,0,1.0,0.839,1.0,,,
+test,Loudest site,TV,11,0,0.727,0.434,0.903,,,
+cv,Murmur grade (Levine),I/VI,79,0,0.835,0.739,0.901,,,
+cv,Murmur grade (Levine),II/VI,21,0,1.0,0.845,1.0,,,
+cv,Murmur grade (Levine),III/VI,33,0,1.0,0.896,1.0,,,
+cv,Murmur grade (Levine),diastolic only,1,0,1.0,0.207,1.0,,,
+cv,Murmur grade (Levine),no murmur,0,521,,,,,,
+cv,Age group,Adolescent,12,40,0.75,0.468,0.911,0.85,0.709,0.929
+cv,Age group,Child,99,363,0.919,0.849,0.958,0.923,0.891,0.946
+cv,Age group,Infant,21,61,0.905,0.711,0.973,0.82,0.705,0.896
+cv,Age group,Neonate,0,3,,,,0.667,0.208,0.939
+cv,Age group,Not recorded (mostly pregnant patients),2,54,1.0,0.342,1.0,0.963,0.875,0.99
+cv,Campaign,CC2014,46,220,0.891,0.77,0.953,0.891,0.843,0.926
+cv,Campaign,CC2015,88,301,0.909,0.831,0.953,0.92,0.884,0.946
+cv,Recording quality,low,31,171,0.774,0.602,0.886,0.918,0.867,0.951
+cv,Recording quality,mid,39,183,0.872,0.733,0.944,0.923,0.876,0.954
+cv,Recording quality,high,64,167,0.984,0.917,0.997,0.88,0.822,0.921
+cv,Loudest site,AV,14,0,0.929,0.685,0.987,,,
+cv,Loudest site,MV,33,0,0.909,0.764,0.969,,,
+cv,Loudest site,PV,42,0,0.905,0.779,0.962,,,
+cv,Loudest site,TV,45,0,0.889,0.765,0.952,,,
+all_942,Murmur grade (Levine),I/VI,104,0,0.817,0.732,0.88,,,
+all_942,Murmur grade (Levine),II/VI,28,0,1.0,0.879,1.0,,,
+all_942,Murmur grade (Levine),III/VI,46,0,1.0,0.923,1.0,,,
+all_942,Murmur grade (Levine),diastolic only,1,0,1.0,0.207,1.0,,,
+all_942,Murmur grade (Levine),no murmur,0,695,,,,,,
+all_942,Age group,Adolescent,16,53,0.812,0.57,0.934,0.887,0.774,0.947
+all_942,Age group,Child,132,495,0.909,0.848,0.947,0.905,0.876,0.928
+all_942,Age group,Infant,25,76,0.88,0.7,0.958,0.842,0.744,0.907
+all_942,Age group,Neonate,1,4,0.0,0.0,0.793,0.75,0.301,0.954
+all_942,Age group,Not recorded (mostly pregnant patients),5,67,1.0,0.566,1.0,0.955,0.876,0.985
+all_942,Campaign,CC2014,63,302,0.889,0.788,0.945,0.897,0.858,0.927
+all_942,Campaign,CC2015,116,393,0.897,0.828,0.94,0.903,0.87,0.929
+all_942,Recording quality,low,41,248,0.78,0.633,0.88,0.911,0.869,0.941
+all_942,Recording quality,mid,45,228,0.867,0.738,0.937,0.921,0.879,0.949
+all_942,Recording quality,high,93,219,0.957,0.895,0.983,0.868,0.816,0.906
+all_942,Loudest site,AV,19,0,0.947,0.754,0.991,,,
+all_942,Loudest site,MV,42,0,0.857,0.722,0.933,,,
+all_942,Loudest site,PV,62,0,0.935,0.846,0.975,,,
+all_942,Loudest site,TV,56,0,0.857,0.743,0.926,,,

@@ -1,0 +1,291 @@
+{
+  "dataset": "BMD-HS (BUET Multi-disease Heart Sound), NICVD Dhaka, commit 4745751",
+  "patients_labelled": 108,
+  "disease_patients": 87,
+  "normal_patients": 21,
+  "recordings": 872,
+  "frozen_rule": {
+    "tau": 0.5284391641616821,
+    "q_gate": 0.33835000000000004
+  },
+  "main": {
+    "tp": 28,
+    "fn": 59,
+    "tn": 21,
+    "fp": 0,
+    "sensitivity": 0.3218390804597701,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "npv": 0.2625,
+    "auroc": 0.9304871373836893,
+    "auroc_ci": [
+      0.8752687035395212,
+      0.9737331947865354
+    ],
+    "sensitivity_ci": [
+      0.23300577279734025,
+      0.4257408807182298
+    ],
+    "specificity_ci": [
+      0.8453561767357979,
+      0.9999999999999999
+    ]
+  },
+  "with_rerecord_as_referral": {
+    "tp": 43,
+    "fn": 44,
+    "tn": 21,
+    "fp": 0,
+    "sensitivity": 0.4942528735632184,
+    "specificity": 1.0,
+    "ppv": 1.0,
+    "npv": 0.3230769230769231
+  },
+  "decisions": {
+    "No murmur found": 65,
+    "Refer": 28,
+    "Re-record": 15
+  },
+  "by_disease": [
+    {
+      "group": "Has a systolic-murmur disease (AS or MR)",
+      "n": 67,
+      "caught": 28,
+      "sensitivity": 0.417910447761194,
+      "ci": [
+        0.30742116374992556,
+        0.5373028402251399
+      ]
+    },
+    {
+      "group": "Diastolic-murmur disease only (AR or MS)",
+      "n": 20,
+      "caught": 0,
+      "sensitivity": 0.0,
+      "ci": [
+        -1.3877787807814457e-17,
+        0.16113012549493322
+      ]
+    },
+    {
+      "group": "Aortic stenosis only",
+      "n": 8,
+      "caught": 3,
+      "sensitivity": 0.375,
+      "ci": [
+        0.13684175946152105,
+        0.6942621454161981
+      ]
+    },
+    {
+      "group": "Mitral regurgitation only",
+      "n": 11,
+      "caught": 9,
+      "sensitivity": 0.8181818181818182,
+      "ci": [
+        0.5230138624217553,
+        0.9486333993289995
+      ]
+    },
+    {
+      "group": "Aortic regurgitation only",
+      "n": 7,
+      "caught": 0,
+      "sensitivity": 0.0,
+      "ci": [
+        0.0,
+        0.35433884297520657
+      ]
+    },
+    {
+      "group": "Mitral stenosis only",
+      "n": 11,
+      "caught": 0,
+      "sensitivity": 0.0,
+      "ci": [
+        2.7755575615628914e-17,
+        0.2588400172488141
+      ]
+    },
+    {
+      "group": "More than one valve disease",
+      "n": 50,
+      "caught": 16,
+      "sensitivity": 0.32,
+      "ci": [
+        0.20758044093999403,
+        0.45810557136276076
+      ]
+    }
+  ],
+  "by_age_disease_patients": [
+    {
+      "age": "10-19",
+      "n": 5,
+      "caught": 4
+    },
+    {
+      "age": "20-29",
+      "n": 16,
+      "caught": 5
+    },
+    {
+      "age": "30-39",
+      "n": 25,
+      "caught": 8
+    },
+    {
+      "age": "40-49",
+      "n": 24,
+      "caught": 5
+    },
+    {
+      "age": "50-59",
+      "n": 12,
+      "caught": 5
+    },
+    {
+      "age": "60-69",
+      "n": 4,
+      "caught": 1
+    },
+    {
+      "age": "70-79",
+      "n": 1,
+      "caught": 0
+    }
+  ],
+  "by_view": {
+    "lying (4 sites)": {
+      "auroc": 0.9299397920087576,
+      "tp": 24,
+      "fn": 63,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.27586206896551724,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.25
+    },
+    "sitting (4 sites)": {
+      "auroc": 0.9053092501368364,
+      "tp": 19,
+      "fn": 68,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.21839080459770116,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.23595505617977527
+    },
+    "AV only (2 recordings)": {
+      "auroc": 0.8549534756431308,
+      "tp": 10,
+      "fn": 77,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.11494252873563218,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.21428571428571427
+    },
+    "PV only (2 recordings)": {
+      "auroc": 0.8576902025177887,
+      "tp": 6,
+      "fn": 81,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.06896551724137931,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.20588235294117646
+    },
+    "TV only (2 recordings)": {
+      "auroc": 0.91351943076081,
+      "tp": 18,
+      "fn": 69,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.20689655172413793,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.23333333333333334
+    },
+    "MV only (2 recordings)": {
+      "auroc": 0.8642583470169678,
+      "tp": 16,
+      "fn": 71,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.1839080459770115,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.22826086956521738
+    }
+  },
+  "local_calibration_cv": {
+    "target_80": {
+      "tp": 70,
+      "fn": 17,
+      "tn": 21,
+      "fp": 0,
+      "sensitivity": 0.8045977011494253,
+      "specificity": 1.0,
+      "ppv": 1.0,
+      "npv": 0.5526315789473685,
+      "sensitivity_ci": [
+        0.7091659220053534,
+        0.8742672187583496
+      ],
+      "specificity_ci": [
+        0.8453561767357979,
+        0.9999999999999999
+      ],
+      "thresholds": [
+        0.137,
+        0.123,
+        0.128,
+        0.137,
+        0.137
+      ],
+      "systolic_disease_caught": "60/67",
+      "diastolic_only_caught": "10/20"
+    },
+    "target_90": {
+      "tp": 79,
+      "fn": 8,
+      "tn": 16,
+      "fp": 5,
+      "sensitivity": 0.9080459770114943,
+      "specificity": 0.7619047619047619,
+      "ppv": 0.9404761904761905,
+      "npv": 0.6666666666666666,
+      "sensitivity_ci": [
+        0.8289125711515433,
+        0.952667674022474
+      ],
+      "specificity_ci": [
+        0.5490841802765406,
+        0.8937214361088773
+      ],
+      "thresholds": [
+        0.076,
+        0.076,
+        0.08,
+        0.08,
+        0.08
+      ],
+      "systolic_disease_caught": "65/67",
+      "diastolic_only_caught": "14/20"
+    }
+  },
+  "mvp_patient": {
+    "score": 0.09586964547634125,
+    "decision": "No murmur found"
+  },
+  "quality_median": {
+    "bmdhs": 0.48509068078886164,
+    "circor": 0.4447
+  },
+  "label_note": "Disease label from the dataset (valve disease vs normal), not a murmur label."
+}

@@ -1,0 +1,51 @@
+{
+  "children": 942,
+  "independent_children": 872,
+  "recordings": 3163,
+  "hours": 20.09,
+  "train_children": 706,
+  "test_children": 236,
+  "test_fingerprint": "b6bff9b87ac6ebe9",
+  "murmur_by_split": {
+    "test": {
+      "Absent": 174,
+      "Present": 45,
+      "Unknown": 17
+    },
+    "train": {
+      "Absent": 521,
+      "Present": 134,
+      "Unknown": 51
+    }
+  },
+  "outcome_by_split": {
+    "test": {
+      "Abnormal": 114,
+      "Normal": 122
+    },
+    "train": {
+      "Abnormal": 342,
+      "Normal": 364
+    }
+  },
+  "duration_s": {
+    "count": 3163.0,
+    "mean": 22.87,
+    "std": 7.28,
+    "min": 5.15,
+    "25%": 19.06,
+    "50%": 21.46,
+    "75%": 29.39,
+    "max": 64.51
+  },
+  "quality": {
+    "count": 3163.0,
+    "mean": 0.455,
+    "std": 0.154,
+    "min": 0.064,
+    "25%": 0.336,
+    "50%": 0.445,
+    "75%": 0.562,
+    "max": 0.871
+  }
+}

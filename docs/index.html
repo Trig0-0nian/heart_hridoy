@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hridoy murmur triage</title>
+<meta name="description" content="Hridoy listens to children's stethoscope recordings and tells a health worker who needs a doctor first. Evaluated on a locked test set and on patients in Dhaka.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hanken+Grotesk:wght@500;700;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinical tool with warmth: calm, exact, honest about failure; the evidence reads like a good newspaper graphics desk
+   IDEA a screening console a health worker would carry: a child's chest with four listening sites, phonocardiogram strips on chart paper, a stamped referral slip
+   PICTURE the live console: chest map with sites lighting up as each recording is scanned, the active strip being read by a moving scan line, the decision stamp
+   COLOUR white or near-black ground, ink, heart red for murmur/refer; Bangladesh flag green for the Dhaka section; chart-paper pink grid
+   TYPE Hanken Grotesk 800/700 titles + Atkinson Hyperlegible text; Hind Siliguri for Bangla
+   LAYOUT laptop: chest map left, site strip + decision right, tiles beneath; phone: title, decision, strip, map, examples */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161a,#eceef1);--ink2:light-dark(#575d68,#a3a9b3);--line:light-dark(#e4e6ea,#2a2e35);--panel:light-dark(#f6f7f8,#161920);--card:light-dark(#ffffff,#1b1f27);--red:light-dark(#c8102e,#ff5c70);--redsoft:light-dark(#fdecef,#3a1b22);--grid:light-dark(#f4d9dd,#2b2026);--green:light-dark(#17723f,#55c98d);--amber:light-dark(#9a5b00,#ffb547);--spec:light-dark(#0e2a52,#9fd0ff);--bd:#006a4e;--bdred:#f42a41}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible","Hind Siliguri",Inter,system-ui,sans-serif;overflow-x:clip}
+:lang(bn) body,.bn{font-family:"Hind Siliguri","Atkinson Hyperlegible",sans-serif}
+h1,h2,h3{font-family:"Hanken Grotesk","Hind Siliguri",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,3.8vw,48px);font-weight:800}
+h2{font-size:clamp(26px,2.8vw,36px);font-weight:800;margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:72ch}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:14px;color:var(--ink2)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;padding:10px max(4vw,16px);max-width:1320px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:"Hanken Grotesk",Inter,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em}
+nav{display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--ink2);padding:8px 2px}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:14px;min-height:28px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.beat rect{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.beat rect{animation:beat 1.1s ease-in-out infinite}.beat rect:nth-child(odd){animation-delay:.08s}.beat .m{animation-name:beatm}
+@keyframes beat{0%,100%{transform:scaleY(1)}12%{transform:scaleY(1.35)}24%{transform:scaleY(.8)}40%{transform:scaleY(1.15)}}
+@keyframes beatm{0%,100%{transform:scaleY(1)}30%{transform:scaleY(1.6)}}}
+/* hero + console */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.hero p{font-size:17px;color:var(--ink2);margin:10px 0 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.chip{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.chip b{display:block;font-family:"Hanken Grotesk",Inter,sans-serif;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.chip span{font-size:13px;color:var(--ink2)}
+.console{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+.cardbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.map svg{width:100%;height:auto;display:block}
+.map text{font:13px "Atkinson Hyperlegible",Inter,sans-serif;fill:var(--ink2)}
+.site{cursor:pointer}
+.site:focus{outline:none}
+.site:focus-visible circle.ring{stroke:var(--red);stroke-width:3}
+.pulse{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 1.4s ease-out infinite}@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.1);opacity:0}}}
+.tabs{display:flex;gap:6px;margin:14px 0 10px}
+.tabs button{all:unset;cursor:pointer;flex:1;text-align:center;padding:9px 6px;border-radius:9px;font-size:14px;font-weight:700;color:var(--ink2);border:1px solid var(--line);min-height:24px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,.ex button:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex{display:grid;gap:6px}
+.ex button{all:unset;cursor:pointer;display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:28px}
+.ex button:hover{border-color:var(--ink2)}
+.ex button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.ex i{width:10px;height:10px;border-radius:50%}
+.ex b{font-size:15px}
+.ex small{color:var(--ink2);font-size:12px;white-space:nowrap}
+.mine p{font-size:14px;color:var(--ink2)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--card);min-height:24px;white-space:nowrap}
+.btn:hover{border-color:var(--ink2)}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.stage{display:grid;gap:14px}
+.strip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.striphead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.striphead h3{margin:0;font-size:20px}
+.striphead span{color:var(--ink2);font-size:14px}
+.stat{margin-left:auto;font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink);font-size:22px;font-family:"Hanken Grotesk",Inter,sans-serif}
+.canv{position:relative;height:270px;border-radius:10px;overflow:hidden;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.canv canvas{position:absolute;inset:0;width:100%;height:100%}
+.canv .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink2);font-size:15px;text-align:center;padding:20px}
+.live{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.live .track{height:10px}
+.tip{font-size:14px;color:var(--ink2);margin-top:8px;min-height:21px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);display:grid;gap:2px}
+.tile[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tile b{font-family:"Hanken Grotesk",Inter,sans-serif;font-size:17px}
+.tile span{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tile .mini{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.tile .mini i{display:block;height:100%;background:var(--red);width:0;transition:width .5s}
+.decision{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.verdict{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.stamp{font-family:"Hanken Grotesk","Hind Siliguri",Inter,sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1;padding:8px 16px;border:3px solid currentColor;border-radius:12px;transform:rotate(-1.5deg)}
+.stamp.Refer{color:var(--red)}
+.stamp.Re-record{color:var(--amber)}
+.stamp.No{color:var(--green)}
+.stamp.wait{color:var(--ink2);border-style:dashed}
+@media(prefers-reduced-motion:no-preference){.stamp.land{animation:land .4s cubic-bezier(.2,1.4,.4,1)}@keyframes land{from{transform:rotate(-8deg) scale(1.3);opacity:0}to{transform:rotate(-1.5deg) scale(1);opacity:1}}}
+.why{color:var(--ink2);font-size:15px;margin:0}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.meter .lab{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.meter .lab b{color:var(--ink);font-variant-numeric:tabular-nums}
+.track{position:relative;height:12px;border-radius:6px;background:var(--line);margin-top:4px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--ink);transition:width .6s}
+.tick{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--red)}
+.expert{padding:10px 12px;border-radius:10px;background:var(--panel);font-size:15px}
+/* evidence */
+.ev{background:var(--panel);border-block:1px solid var(--line)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin:18px 0 26px}
+.fig1{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.fig1 b{display:block;font-family:"Hanken Grotesk",Inter,sans-serif;font-size:clamp(30px,3.2vw,42px);line-height:1.05;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:14px;color:var(--ink2)}
+.explore{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,260px);gap:18px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:26px}
+.explore h3{font-size:20px}
+input[type=range]{width:100%;accent-color:var(--red);height:44px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.read div{border-top:2px solid var(--line);padding-top:6px}
+.read b{display:block;font-family:"Hanken Grotesk",Inter,sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:var(--ink2)}
+.fig{position:relative;min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px "Atkinson Hyperlegible",Inter,sans-serif;fill:var(--ink2)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:15px}
+.ci{position:relative;height:16px}
+.ci .bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--ink);transition:width .8s}
+.ci .bar.red{background:var(--red)}
+.ci .w{position:absolute;top:7px;height:2px;background:var(--ink2);opacity:.7}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.me td{font-weight:700}
+/* dhaka */
+.tread div{border-top:1px solid var(--line);padding:10px 0}
+.tread b{display:block;font-family:"Hanken Grotesk",Inter,sans-serif;font-size:17px}
+.tread span{font-size:14px;color:var(--ink2)}
+.dhaka{background:var(--bd);color:#fff}
+.dhaka .note,.dhaka p{color:#d9efe6}
+.dhaka .fig1{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.dhaka .fig1 span{color:#d9efe6}
+.dhaka .ci .bar{background:#fff}
+.dhaka .ci .bar.red{background:var(--bdred)}
+.dhaka .ci .w{background:#bfe3d5}
+.dhaka .row{color:#fff}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center}
+.dhead svg{width:100%;height:auto}
+.dhead svg text{fill:#d9efe6;font-size:13px}
+.flag{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--bdred);vertical-align:-1px;margin-right:6px}
+@media(prefers-reduced-motion:no-preference){.travel{animation:travel 3.2s ease-in-out infinite}@keyframes travel{from{offset-distance:0%}to{offset-distance:100%}}}
+/* stress */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.seg button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:24px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin-top:18px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin-bottom:6px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.rule{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.rule b{display:block;font-family:"Hanken Grotesk",Inter,sans-serif;font-size:18px;margin-bottom:4px}
+.rule span{font-size:14px;color:var(--ink2)}
+/* hardware */
+.hw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hw svg{width:100%;height:auto}
+.hw ol{padding-left:20px}
+.hw li{margin-bottom:8px}
+.harm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.harm div{border-top:3px solid var(--ink);padding-top:10px}
+.harm div.r{border-color:var(--red)}
+ol.steps{padding-left:20px;margin:0}
+ol.steps li{margin-bottom:8px}
+footer{font-size:14px;color:var(--ink2);border-top:1px solid var(--line)}
+.striptools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.segkey{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-left:auto}
+.segkey i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.flags{display:grid;gap:6px}
+.flag2{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--panel)}
+.flag2 b{flex:none}
+.flag2.warn{border-color:color-mix(in srgb,var(--amber) 55%,var(--line))}
+.flag2.info{border-color:color-mix(in srgb,var(--spec) 45%,var(--line))}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.badge.bad{color:var(--amber)}.badge.ood{color:var(--spec)}
+.safe .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.box h3{font-size:17px}
+.big{font-family:"Hanken Grotesk",Inter,sans-serif;font-size:34px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* tooltip + dialog */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:7px;max-width:260px;opacity:0;transition:opacity .12s}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,12,16,.55)}
+.slip{padding:22px;display:grid;gap:10px}
+.slip pre{white-space:pre-wrap;font:14px/1.5 "Atkinson Hyperlegible","Hind Siliguri",sans-serif;background:var(--panel);border:1px dashed var(--ink2);border-radius:10px;padding:14px;margin:0;max-height:52vh;overflow:auto}
+.slip label{font-size:14px;color:var(--ink2)}
+.slip input{font:16px inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+@media(max-width:980px){.console{grid-template-columns:minmax(0,1fr)}.mapcol{order:2}.explore{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.chips{justify-content:flex-start}}
+@media(max-width:860px){.safe .cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){nav{display:none}.cols,.harm,.hw,.dhead{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) 4.5em}.row .rl{grid-column:1/-1}}
+#oodRows .row{grid-template-columns:6.5em minmax(0,1fr) 4em;font-size:14px}@media(max-width:760px){#oodRows .row{grid-template-columns:6.5em minmax(0,1fr) 4em}#oodRows .row .rl{grid-column:auto}}.ci{background:var(--line2,rgba(127,127,127,.12));border-radius:4px}
+.camchart{width:100%;height:118px;display:block;margin:6px 0 4px}.camchart text{font-size:12px;fill:var(--ink2)}
+table.tight{font-size:13.5px}table.tight td,table.tight th{padding:6px 6px}table.tight td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+<header>
+  <div class="top">
+    <a class="brand" href="#top" aria-label="Hridoy home">
+      <svg class="beat" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 90C21 69 5 53 5 33.5 5 18.6 16.3 8 29.6 8c8.6 0 15.6 4.4 20.4 11.3C54.8 12.4 61.8 8 70.4 8 83.7 8 95 18.6 95 33.5 95 53 79 69 50 90Z" fill="var(--red)"/><g id="bars"></g></svg>
+      <b>Hridoy</b>
+    </a>
+    <nav aria-label="Sections"><a href="#evidence">Evidence</a><a href="#safety">Safety layer</a><a href="#map4">Four datasets</a><a href="#dhaka">Dhaka</a><a href="#stress">Stress test</a><a href="#hardware">Hardware</a><a href="#harm">Risks</a><a href="#method">Method</a><a id="repo" href="#" hidden>Code</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true">EN</button><button id="lang-bn" aria-pressed="false" class="bn">বাংলা</button></div>
+  </div>
+</header>
+
+<main id="top">
+<section class="band">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1 data-t="title">Find the children who need a heart doctor first</h1>
+        <p data-t="sub">Hridoy listens to stethoscope recordings from four chest sites and says Refer, Re-record or No murmur found. It runs on this page, offline-ready, with no server.</p>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="console">
+      <div class="cardbox mapcol">
+        <div class="map"><svg id="map" viewBox="0 0 300 300" role="img" aria-label="Child's chest with four listening sites"></svg></div>
+        <div class="tabs" role="tablist"><button role="tab" id="tab-ex" aria-selected="true" data-t="tabEx">Test children</button><button role="tab" id="tab-me" aria-selected="false" data-t="tabMe">Your recordings</button></div>
+        <div id="pane-ex">
+          <p class="note" data-t="exNote">Six children from the locked test set, never used in training. Picked to show failures too. First 10 s of each site.</p>
+          <div class="ex" id="ex"></div>
+        </div>
+        <div id="pane-me" class="mine" hidden>
+          <p data-t="meNote">Tap a site on the chest, then record or upload. Pulmonary and tricuspid matter most if you only have time for two.</p>
+          <div class="btnrow"><button class="btn dark" id="recBtn" data-t="rec">Record 20 s</button><label class="btn" for="file1" data-t="upload">Upload .wav</label><input type="file" id="file1" accept=".wav,audio/*" hidden><button class="btn" id="clearBtn" data-t="clear">Clear</button></div>
+          <p class="note" id="micNote" style="margin-top:10px"></p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="decision" aria-live="polite">
+          <div class="verdict"><span class="stamp wait" id="stamp">…</span><span class="note" id="who"></span></div>
+          <p class="why" id="why"></p>
+          <div class="meters">
+            <div class="meter"><div class="lab"><span data-t="mScore">Murmur score, loudest site</span><b id="sv">–</b></div><div class="track"><div class="fill" id="sf" style="width:0"></div><div class="tick" id="st"></div></div></div>
+            <div class="meter"><div class="lab"><span data-t="mQual">Recording quality, best site</span><b id="qv">–</b></div><div class="track"><div class="fill" id="qf" style="width:0"></div><div class="tick" id="qt"></div></div></div>
+          </div>
+          <div class="flags" id="flags"></div>
+          <div class="expert" id="expert" hidden></div>
+          <div class="btnrow"><button class="btn red" id="slipBtn" disabled data-t="slip">Referral slip</button><button class="btn" id="playBtn" disabled data-t="play">Play this site</button></div>
+        </div>
+        <div class="strip">
+          <div class="striphead"><h3 id="siteName">Tricuspid</h3><span id="siteWhere"></span><div class="stat"><span data-t="score">murmur</span> <b id="siteScore">–</b> · <span data-t="quality">quality</span> <span id="siteQual">–</span></div></div>
+          <div class="canv"><canvas id="cv"></canvas><div class="empty" id="empty" data-t="empty">No recording for this site yet</div></div>
+          <div class="live" id="live" hidden><b id="recTime">0 s</b><div class="track"><div class="fill" id="liveQ" style="width:0"></div><div class="tick" id="liveTick"></div></div><span id="liveLab"></span></div>
+          <div class="striptools"><button class="btn" id="camBtn" aria-pressed="false">Show where it listens</button><span class="note" id="hrline"></span>
+            <div class="segkey"><span><i style="background:var(--ink)"></i>S1</span><span><i style="background:var(--amber)"></i>systole</span><span><i style="background:var(--ink2)"></i>S2</span><span><i style="background:var(--line)"></i>diastole</span><span><i style="background:var(--red)"></i>murmur probability</span></div></div>
+          <div class="tip" id="tipline"></div>
+        </div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ev" id="evidence">
+  <div class="wrap">
+    <h2 id="evtitle">How well it works on children it never saw</h2>
+    <p class="note" id="evsub"></p>
+    <div class="figs" id="figs"></div>
+
+    <div class="explore">
+      <div>
+        <h3>Move the refer line yourself</h3>
+        <p class="note">Every test child's score is on this page. Drag the line and see the trade-off. The red tick is the line I fixed on cross-validation before opening the test set.</p>
+        <input type="range" id="thr" min="0.02" max="0.98" step="0.002" aria-label="Refer threshold">
+        <div class="read" id="read"></div>
+      </div>
+      <div class="fig" id="distFig"><svg id="dist" aria-label="Scores of test children by expert label"></svg></div>
+      <div class="fig" id="rocFig"><svg id="roc" aria-label="ROC curve on the test set"></svg></div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Per 100 children screened</h3>
+        <p class="note">Locked test set. Referred includes re-record requests. Cost uses the PhysioNet 2022 Challenge cost model, lower is better.</p>
+        <div class="scroll"><table id="per100"></table></div>
+        <h3 style="margin-top:22px">Better than referring everyone, at every sensible risk level</h3>
+        <p class="note" id="dcaNote"></p>
+        <div class="fig" style="min-height:230px"><svg id="dca" aria-label="Decision curve: net benefit by threshold probability"></svg></div>
+        <h3 style="margin-top:22px">A murmur is not a diagnosis</h3>
+        <p id="notdx"></p>
+      </div>
+      <div>
+        <h3>Soft murmurs are the ones it misses</h3>
+        <p class="note">Share of murmurs caught across all 942 children (out-of-fold for training children, held-out for test). Thin lines show the 95% interval.</p>
+        <div class="rows" id="grade"></div>
+        <h3 style="margin-top:22px">When murmurs are rare, most referrals are false alarms</h3>
+        <div class="scroll"><table id="ppv"></table></div>
+        <h3 style="margin-top:22px">Against the world</h3>
+        <p id="world"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="map4">
+  <div class="wrap">
+    <h2>One frozen model, four datasets, from Recife to Dhaka</h2>
+    <p class="note" id="tsub"></p>
+    <div class="cols" style="align-items:start">
+      <div class="fig" style="min-height:440px"><svg id="forest" aria-label="AUROC with 95% intervals for every dataset"></svg></div>
+      <div id="tread" class="tread"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band safe" id="safety">
+  <div class="wrap">
+    <h2>A safety layer around the model</h2>
+    <p class="note" id="safesub"></p>
+    <div class="cols3">
+      <div class="box"><h3>1. Before the model: signal checks</h3><p class="note">Each recording is checked for clipping, signal-to-noise ratio and heart-band energy (4th-order Butterworth band-pass, 25 to 400 Hz), and for a steady beat. A failed site is not scored; it is sent back with the reason.</p><div id="gateTh"></div></div>
+      <div class="box"><h3>2. Across sites: one answer per child</h3><p class="note">A clean site above the line means Refer, whatever the others say. Fewer than two clean sites, a noisy site that scored high, or no clear heartbeat anywhere means Re-record. Only clean, quiet sites can give No murmur found.</p><div id="v2tab"></div></div>
+      <div class="box"><h3>3. After the model: two review flags</h3><p class="note">Borderline: clean audio that scores just under the line. Unfamiliar: the network's internal summary of the sound is far from anything in training (Mahalanobis distance above the 99th percentile).</p><div class="rows" id="oodRows" style="margin-top:10px"></div></div>
+    </div>
+    <div class="cols" style="margin-top:22px">
+      <div class="box"><h3>Does it listen in the right place?</h3><svg id="camChart" class="camchart" role="img" aria-label="Attention in systole versus diastole"></svg><p id="camText"></p><p id="segText"></p><p id="siteText"></p></div>
+      <div class="box"><h3>Error audit, version 2, locked test set</h3><div class="seg" id="auditSeg" role="group" aria-label="Audit factor"></div><div class="scroll"><table id="audit" class="tight"></table></div>
+        <div class="dl"><a class="btn" href="EVALUATION_REPORT.md" target="_blank" rel="noopener">Evaluation report (Markdown)</a><a class="btn" href="error_audit.csv" target="_blank" rel="noopener">Error audit (CSV)</a><a class="btn" href="results.json" target="_blank" rel="noopener">All results (JSON)</a></div>
+        <p class="note" id="onnxText" style="margin-top:10px"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dhaka" id="dhaka">
+  <div class="wrap">
+    <div class="dhead">
+      <div>
+        <h2><span class="flag" aria-hidden="true"></span>Trained in Brazil, tested in Dhaka</h2>
+        <p id="dsub"></p>
+      </div>
+      <svg viewBox="0 0 300 130" aria-label="From Brazil to Dhaka">
+        <path id="arc" d="M30 100 Q150 -20 270 70" fill="none" stroke="#bfe3d5" stroke-width="2" stroke-dasharray="5 6"/>
+        <circle cx="30" cy="100" r="7" fill="#fff"/><text x="12" y="124" text-anchor="start">CirCor, Brazil</text>
+        <circle cx="270" cy="70" r="9" fill="#f42a41"/><text x="294" y="96" text-anchor="end">NICVD, Dhaka</text>
+        <circle r="5" fill="#fff" class="travel" style="offset-path:path('M30 100 Q150 -20 270 70')"/>
+      </svg>
+    </div>
+    <div class="figs" id="dfigs"></div>
+    <div class="cols">
+      <div>
+        <h3>Who it catches with the Brazilian line</h3>
+        <p class="note">Valve-disease patients referred at the frozen threshold, by echo diagnosis. Thin lines show the 95% interval.</p>
+        <div class="rows" id="ddis"></div>
+      </div>
+      <div>
+        <h3>What this means</h3>
+        <p id="dmean"></p>
+        <h3 style="margin-top:16px">A deployment rule, not a footnote</h3>
+        <p id="drule"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stress">
+  <div class="wrap">
+    <h2>What breaks it, and the rules that follow</h2>
+    <p class="note">I damaged the locked test recordings on purpose, in the ways a cheap stethoscope, a noisy clinic or a hurried health worker would, and reran the frozen model and decision rule.</p>
+    <div class="seg" id="seg" role="group" aria-label="Stress condition"></div>
+    <div class="legend"><span><i style="background:var(--red)"></i>Murmurs caught</span><span><i style="background:var(--spec)"></i>No-murmur cleared</span><span><i style="background:repeating-linear-gradient(90deg,var(--amber) 0 5px,transparent 5px 9px)"></i>Asked to re-record</span></div>
+    <div class="fig" style="min-height:300px"><svg id="stressSvg" aria-label="Sensitivity and specificity under the chosen condition"></svg></div>
+    <p class="note" id="stressNote"></p>
+    <div class="rules" id="rules"></div>
+  </div>
+</section>
+
+<section class="band ev" id="hardware">
+  <div class="wrap hw">
+    <svg viewBox="0 0 520 300" role="img" aria-label="A stethoscope chestpiece connected by tubing to a small microphone plugged into a phone">
+      <defs><linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#d9dde3"/><stop offset="1" stop-color="#8e96a3"/></linearGradient></defs>
+      <ellipse cx="96" cy="250" rx="70" ry="10" fill="var(--line)"/>
+      <circle cx="96" cy="190" r="52" fill="url(#metal)"/><circle cx="96" cy="190" r="40" fill="#20242c"/><circle cx="96" cy="190" r="30" fill="#2f3542"/>
+      <path d="M140 160 C 200 90, 260 90, 300 150 S 360 230, 390 170" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round"/>
+      <rect x="378" y="150" width="34" height="22" rx="6" fill="#20242c"/><path d="M412 161 H432" stroke="#20242c" stroke-width="5"/>
+      <rect x="430" y="70" width="80" height="160" rx="14" fill="var(--ink)"/><rect x="438" y="84" width="64" height="122" rx="6" fill="var(--bg)"/>
+      <path d="M445 150 h8 l4 -18 l6 34 l4 -16 h4 l3 6 l3 -6 l3 6 h14" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="96" y="276" text-anchor="middle">chestpiece</text><text x="266" y="80" text-anchor="middle">tube</text><text x="428" y="140" text-anchor="end">earphone mic</text><text x="470" y="250" text-anchor="middle">phone</text>
+    </svg>
+    <div>
+      <h2>A stethoscope your phone can hear</h2>
+      <p>Electronic stethoscopes are expensive, but an ordinary one can be wired to a phone:</p>
+      <ol>
+        <li>Cut the tube of a basic stethoscope about 10 cm above the chestpiece.</li>
+        <li>Push the microphone of a wired earphone set into the tube and seal it with tape so no room sound leaks in.</li>
+        <li>Plug it into the phone, open this page (GitHub Pages version), tap a site and press Record.</li>
+      </ol>
+      <p id="hwreq"></p>
+      <p id="hwphone"></p>
+      <p class="note">Honest status: I have not tested Hridoy with a home-made stethoscope. The stress test above is the specification such a device has to meet, and testing it is my first step for next month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="harm">
+  <div class="wrap">
+    <h2>Who benefits, and who could be harmed</h2>
+    <div class="harm">
+      <div><h3>Benefits</h3><p>Health workers who screen many children but cannot get a cardiologist to listen to each one. Hridoy listens to every site and says who needs a closer look first.</p></div>
+      <div class="r"><h3>Harm from a miss</h3><p id="harmmiss"></p></div>
+      <div class="r"><h3>Harm from a false referral</h3><p id="harmfalse"></p></div>
+    </div>
+    <h3 style="margin-top:22px">Where it stops being useful</h3>
+    <ul id="limits"></ul>
+  </div>
+</section>
+
+<section class="band ev" id="method">
+  <div class="wrap cols">
+    <div>
+      <h2>Method</h2>
+      <ol class="steps">
+        <li><b>Data.</b> CirCor DigiScope (PhysioNet, ODC-By 1.0): 942 rows, 872 distinct children, 3,163 recordings. The 70 children who came to both campaigns stay on one side of every split.</li>
+        <li><b>Locked test set.</b> 25% of children set aside before training. Every threshold chosen on 5-fold cross-validation inside the other 75%.</li>
+        <li><b>Signal.</b> 64 ms frames every 20 ms, log power 31 to 766 Hz, standardised per recording; a quality score from how regularly the beat repeats.</li>
+        <li><b>Model.</b> A 4-block CNN (46,609 weights) on 4 s windows. Site score = mean of windows; child score = loudest site. Baseline: a random forest on demographics and simple signal statistics.</li>
+        <li><b>External tests.</b> Frozen model and threshold on BMD-HS (Dhaka, 108 patients, echo-confirmed valve disease), PASCAL (Recife digital stethoscope and an iPhone app, murmur labels) and PhysioNet 2016 (3,240 recordings from six databases).</li>
+        <li><b>Calibration and decision curve.</b> Platt scaling fitted on cross-validation only; expected calibration error and net benefit on the locked test set.</li>
+        <li><b>Stress test.</b> Noise, hum, cheap-microphone filters, clipping, shorter recordings and fewer sites, all on the locked test set.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>What runs here</h2>
+      <p>The same spectrogram code and the same network weights as the Python version, checked to match on held-out recordings (<span id="parity"></span>). No audio leaves your device. The repository has 12 automatic tests, including one that fails if the split leaks or if the README quotes a number that is not in the results files.</p>
+      <p class="note">Hridoy is a research prototype, not a medical device. It does not diagnose. A flag means "have a clinician listen and consider an echocardiogram", nothing more.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p id="credit"></p>
+    <p>Data: Oliveira J. et al., The CirCor DigiScope Phonocardiogram Dataset v1.0.3, PhysioNet (2022), doi:10.13026/tshs-mw03, ODC-By 1.0; Oliveira J.H. et al., IEEE JBHI (2021). BUET Multi-disease Heart Sound Dataset (c) 2024 mHealth Lab, CC BY-NC-ND 4.0, used for evaluation only (Ali S.N. et al., Computer Methods and Programs in Biomedicine Update 9:100237, 2026). Cost model: Reyna M.A. et al., PLOS Digital Health 2023. PhysioNet: Pollard T. et al., Nature Health (2026). Fonts: Atkinson Hyperlegible, Hanken Grotesk, Hind Siliguri (SIL OFL).</p>
+  </div>
+</footer>
+
+<dialog id="slipDlg" aria-labelledby="slipTitle">
+  <div class="slip">
+    <h3 id="slipTitle" data-t="slipTitle">Referral slip</h3>
+    <label for="childId" data-t="childId">Child name or ID</label>
+    <input id="childId" autocomplete="off">
+    <pre id="slipText"></pre>
+    <div class="btnrow"><button class="btn dark" id="copySlip" data-t="copy">Copy text</button><button class="btn" id="pdfSlip">PDF</button><button class="btn" id="printSlip" data-t="print">Print</button><button class="btn" id="closeSlip" data-t="close">Close</button></div>
+    <p class="note" id="slipNote"></p>
+  </div>
+</dialog>
+
+<script src="hridoy_core.js"></script>
+<script>
+{
+const REPO_URL = "https://github.com/Trig0-0nian/hridoy";
+const PAGES_URL = "https://trig0-0nian.github.io/hridoy/";
+const AUTHOR = "";   // the author's name for the footer
+const SITES = ["AV", "PV", "TV", "MV"];
+const POS = {AV: [118, 120], PV: [182, 120], TV: [168, 184], MV: [214, 208]};
+const T = {
+  en: {title: "Find the children who need a heart doctor first", sub: "Hridoy listens to stethoscope recordings from four chest sites and says Refer, Re-record or No murmur found. It runs on this page, with no server.",
+    tabEx: "Test children", tabMe: "Your recordings", exNote: "Six children from the locked test set, never used in training. Picked to show failures too. First 10 s of each site.",
+    meNote: "Tap a site on the chest, then record or upload. If you only have time for two sites, record pulmonary and tricuspid.", rec: "Record 20 s", stop: "Stop", upload: "Upload .wav", clear: "Clear",
+    mScore: "Murmur score, loudest site", mQual: "Recording quality, best site", slip: "Referral slip", play: "Play this site", pause: "Pause", score: "murmur", quality: "quality", empty: "No recording for this site yet",
+    Refer: "Refer", "Re-record": "Re-record", "No murmur found": "No murmur found", wait: "Waiting",
+    AV: "Aortic", PV: "Pulmonary", TV: "Tricuspid", MV: "Mitral",
+    AVw: "right of the breastbone, 2nd rib space", PVw: "left of the breastbone, 2nd rib space", TVw: "lower left edge of the breastbone", MVw: "below the left nipple (apex)",
+    whyRefer: s => `The ${s.name} site scored ${s.score}, above the refer line of ${s.tau}. A clinician should listen, and an echocardiogram may be needed.`,
+    whyRe: s => `No site passed ${s.tau}, but even the clearest recording has quality ${s.q}, below ${s.gate}. A quiet recording of bad audio is not proof of a quiet heart. Record again in a quiet room, pressing the stethoscope firmly.`,
+    whyNo: s => `Every site scored below ${s.tau} and the audio is clean enough to trust. This does not rule out heart disease that makes no murmur.`,
+    listening: "Listening…", needMore: "Record at least two sites (pulmonary and tricuspid) for a fair answer.",
+    slipTitle: "Referral slip", childId: "Child name or ID", copy: "Copy text", print: "Print", close: "Close", copied: "Copied.",
+    qGood: "clean", qOk: "fair", qBad: "noisy: hold still, press firmly, quiet room", recTip: "Hold the stethoscope still on the site. The bar shows live recording quality.",
+    ok: "clean", clipped: "clipped (too loud)", too_noisy: "too noisy", weak_heart_sound: "weak heart sound", no_steady_beat: "no steady beat",
+    whyFew: s => `Only ${s.n} clean site${s.n === 1 ? "" : "s"} (${s.bad}). Hridoy needs at least two clean sites before it can say "no murmur". Record again; pulmonary and tricuspid matter most.`,
+    whyNoisy: s => `The ${s.name} site scored ${s.score}, above the line, but its audio failed the checks (${s.reason}). Record that site again before deciding.`,
+    whyBeat: s => `No site has a clear, regular heartbeat (best quality ${s.q}, needed ${s.gate}). A quiet recording of bad audio is not proof of a quiet heart.`,
+    flagBorder: "Borderline: the score is close to the line. If you can, have a clinician listen.", flagOod: "Unfamiliar recording: it does not sound like the training data (another stethoscope or population?). Re-set the line locally before trusting the answer.",
+    camOn: "Show where it listens", camOff: "Hide the heat map", hr: "heart rate about"},
+  bn: {title: "কোন শিশুকে আগে হৃদ্‌রোগ বিশেষজ্ঞের কাছে পাঠাতে হবে, তা খুঁজে বের করুন", sub: "হৃদয় বুকের চারটি জায়গার স্টেথোস্কোপ রেকর্ডিং শুনে বলে: রেফার করুন, আবার রেকর্ড করুন, অথবা মারমার পাওয়া যায়নি। সব কাজ এই পেজেই হয়, কোনো সার্ভার লাগে না।",
+    tabEx: "পরীক্ষার শিশু", tabMe: "আপনার রেকর্ডিং", exNote: "লক করা টেস্ট সেটের ছয়টি শিশু, যাদের দিয়ে মডেলকে শেখানো হয়নি। ভুলের উদাহরণও রাখা হয়েছে। প্রতিটি জায়গার প্রথম ১০ সেকেন্ড।",
+    meNote: "বুকের একটি জায়গায় চাপ দিন, তারপর রেকর্ড বা আপলোড করুন। সময় কম থাকলে পালমোনারি আর ট্রাইকাসপিড রেকর্ড করুন।", rec: "২০ সেকেন্ড রেকর্ড করুন", stop: "থামান", upload: ".wav ফাইল দিন", clear: "মুছুন",
+    mScore: "মারমার স্কোর (সবচেয়ে জোরালো জায়গা)", mQual: "রেকর্ডিংয়ের মান (সবচেয়ে পরিষ্কার জায়গা)", slip: "রেফারাল স্লিপ", play: "এই জায়গাটি শুনুন", pause: "থামান", score: "মারমার", quality: "মান", empty: "এই জায়গার কোনো রেকর্ডিং নেই",
+    Refer: "রেফার করুন", "Re-record": "আবার রেকর্ড করুন", "No murmur found": "মারমার পাওয়া যায়নি", wait: "অপেক্ষা",
+    AV: "অ্যাওর্টিক", PV: "পালমোনারি", TV: "ট্রাইকাসপিড", MV: "মাইট্রাল",
+    AVw: "বুকের হাড়ের ডান পাশে, দ্বিতীয় পাঁজরের ফাঁকে", PVw: "বুকের হাড়ের বাঁ পাশে, দ্বিতীয় পাঁজরের ফাঁকে", TVw: "বুকের হাড়ের নিচের বাঁ কিনারায়", MVw: "বাঁ স্তনবৃন্তের নিচে (অ্যাপেক্স)",
+    whyRefer: s => `${s.name} জায়গার স্কোর ${s.score}, যা রেফার সীমা ${s.tau}-এর বেশি। একজন চিকিৎসককে দিয়ে শোনান, প্রয়োজনে ইকোকার্ডিওগ্রাম করান।`,
+    whyRe: s => `কোনো জায়গা ${s.tau} পার হয়নি, কিন্তু সবচেয়ে পরিষ্কার রেকর্ডিংয়ের মানও ${s.q}, যা ${s.gate}-এর কম। খারাপ রেকর্ডিং সুস্থ হৃদ্‌যন্ত্রের প্রমাণ নয়। শান্ত জায়গায়, স্টেথোস্কোপ শক্ত করে চেপে আবার রেকর্ড করুন।`,
+    whyNo: s => `সব জায়গার স্কোর ${s.tau}-এর নিচে এবং রেকর্ডিং যথেষ্ট পরিষ্কার। তবে এর মানে এই নয় যে মারমার ছাড়া কোনো হৃদ্‌রোগ নেই।`,
+    listening: "শোনা হচ্ছে…", needMore: "ঠিকঠাক উত্তরের জন্য অন্তত দুটি জায়গা (পালমোনারি ও ট্রাইকাসপিড) রেকর্ড করুন।",
+    slipTitle: "রেফারাল স্লিপ", childId: "শিশুর নাম বা আইডি", copy: "লেখা কপি করুন", print: "প্রিন্ট", close: "বন্ধ করুন", copied: "কপি হয়েছে।",
+    qGood: "পরিষ্কার", qOk: "চলনসই", qBad: "শব্দ বেশি: নড়বেন না, শক্ত করে চাপুন, শান্ত জায়গায় যান", recTip: "স্টেথোস্কোপ জায়গাটিতে স্থির রাখুন। দণ্ডটি রেকর্ডিংয়ের মান দেখায়।",
+    ok: "পরিষ্কার", clipped: "অডিও কেটে গেছে (খুব জোরে)", too_noisy: "শব্দ বেশি", weak_heart_sound: "হৃদ্‌স্পন্দনের শব্দ দুর্বল", no_steady_beat: "নিয়মিত স্পন্দন নেই",
+    whyFew: s => `মাত্র ${s.n}টি পরিষ্কার জায়গা (${s.bad})। "মারমার নেই" বলার আগে অন্তত দুটি পরিষ্কার জায়গা লাগবে। আবার রেকর্ড করুন; পালমোনারি আর ট্রাইকাসপিড সবচেয়ে জরুরি।`,
+    whyNoisy: s => `${s.name} জায়গার স্কোর ${s.score}, সীমার বেশি, কিন্তু অডিও পরীক্ষায় উতরায়নি (${s.reason})। সিদ্ধান্তের আগে ওই জায়গাটি আবার রেকর্ড করুন।`,
+    whyBeat: s => `কোনো জায়গায় পরিষ্কার, নিয়মিত স্পন্দন নেই (সর্বোচ্চ মান ${s.q}, দরকার ${s.gate})। খারাপ রেকর্ডিং সুস্থ হৃদ্‌যন্ত্রের প্রমাণ নয়।`,
+    flagBorder: "সীমার কাছাকাছি: সম্ভব হলে একজন চিকিৎসককে দিয়ে শোনান।", flagOod: "অপরিচিত রেকর্ডিং: প্রশিক্ষণের ডেটার মতো শোনাচ্ছে না (অন্য স্টেথোস্কোপ বা অন্য জনগোষ্ঠী?)। স্থানীয়ভাবে সীমা ঠিক না করে ফলাফলে ভরসা করবেন না।",
+    camOn: "মডেল কোথায় শুনছে দেখুন", camOff: "হিট ম্যাপ লুকান", hr: "হৃৎস্পন্দন প্রায়"},
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pct = (v, d = 0) => (100 * v).toFixed(d) + "%";
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function rgb(c) { const d = document.createElement("i"); d.style.color = c; document.body.appendChild(d); const v = getComputedStyle(d).color.match(/\d+(\.\d+)?/g).map(Number); d.remove(); return v; }
+const colr = n => { const v = rgb(css(n)); return `rgb(${v[0]},${v[1]},${v[2]})`; };   // canvas cannot read light-dark(), so resolve to rgb
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let lang = "en", MODEL, RULE, RES, SAFETY, EXAMPLES = [], active = "TV", runId = 0, audioNow = null, rec = null, curInfo = {}, showCam = false;
+const sites = {};
+const t = k => T[lang][k] ?? T.en[k] ?? k;
+if (REPO_URL) { $("repo").href = REPO_URL; $("repo").hidden = false; }
+$("credit").textContent = (AUTHOR ? `Hridoy by ${AUTHOR}. ` : "Hridoy. ") + "An entry to AI for Medicine: A Global Student Hackathon on the Future of Care (2026).";
+
+// logo bars (same heart-sound mark as the logo file)
+{ const hs = [9, 22, 34, 24, 10, 7, 9, 7, 9, 7, 13, 24, 12], bw = 3.6, gap = 2.2, x0 = 50 - (hs.length * bw + (hs.length - 1) * gap) / 2;
+  $("bars").innerHTML = hs.map((h, i) => `<rect class="${i >= 5 && i <= 9 ? "m" : ""}" x="${(x0 + i * (bw + gap)).toFixed(2)}" y="${46 - h / 2}" width="${bw}" height="${h}" rx="1.8" fill="${i >= 5 && i <= 9 ? "#f6b3bf" : "#fff"}"/>`).join(""); }
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  $("lang-en").setAttribute("aria-pressed", String(lang === "en")); $("lang-bn").setAttribute("aria-pressed", String(lang === "bn"));
+  $("recBtn").textContent = rec ? t("stop") : t("rec");
+  $("camBtn").textContent = showCam ? t("camOff") : t("camOn");
+  renderMap(); renderTiles(); renderSiteHead(); renderDecision(false); if (EXAMPLES.length) renderEx();
+}
+$("lang-en").onclick = () => { lang = "en"; applyLang(); };
+$("lang-bn").onclick = () => { lang = "bn"; applyLang(); };
+
+// ---------- audio helpers ----------
+function pcmToFloat(b64) { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); const i16 = new Int16Array(u8.buffer); return Float64Array.from(i16, v => v / 32768); }
+function wavURL(x, sr) {
+  const up = 4, n = x.length * up; let peak = 1e-9; for (const v of x) peak = Math.max(peak, Math.abs(v));
+  const buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); dv.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr * up, true); dv.setUint32(28, sr * up * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const tt = i / up, a = Math.floor(tt), f = tt - a, v = (x[a] * (1 - f) + x[Math.min(a + 1, x.length - 1)] * f) / peak * 0.9; dv.setInt16(44 + i * 2, Math.max(-1, Math.min(1, v)) * 32767, true); }
+  return URL.createObjectURL(new Blob([buf], {type: "audio/wav"}));
+}
+function parseWav(ab) {
+  const dv = new DataView(ab); if (dv.byteLength < 12 || dv.getUint32(0, false) !== 0x52494646) return null; let p = 12, fmt = null;
+  while (p + 8 <= dv.byteLength) { const id = dv.getUint32(p, false), len = dv.getUint32(p + 4, true);
+    if (id === 0x666d7420) fmt = {format: dv.getUint16(p + 8, true), ch: dv.getUint16(p + 10, true), sr: dv.getUint32(p + 12, true), bits: dv.getUint16(p + 22, true)};
+    if (id === 0x64617461 && fmt && fmt.format === 1 && fmt.bits === 16) { const n = Math.floor(Math.min(len, dv.byteLength - p - 8) / 2 / fmt.ch), x = new Float64Array(n); for (let i = 0; i < n; i++) x[i] = dv.getInt16(p + 8 + i * 2 * fmt.ch, true) / 32768; return {x, sr: fmt.sr}; }
+    p += 8 + len + (len % 2); }
+  return null;
+}
+function resampleTo4k(x, sr) {
+  if (sr === 4000) return x;
+  const fc = 1800 / sr, taps = 101, h = new Float64Array(taps); let sum = 0;
+  for (let i = 0; i < taps; i++) { const m = i - (taps - 1) / 2; h[i] = (m === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * m) / (Math.PI * m)) * (0.54 - 0.46 * Math.cos(2 * Math.PI * i / (taps - 1))); sum += h[i]; }
+  const n = Math.floor(x.length * 4000 / sr), y = new Float64Array(n);
+  const filt = j => { let s = 0; for (let k = 0; k < taps; k++) { const q = j + k - (taps - 1) / 2; if (q >= 0 && q < x.length) s += h[k] * x[q]; } return s / sum; };
+  for (let i = 0; i < n; i++) { const tt = i * sr / 4000, a = Math.floor(tt), f = tt - a; y[i] = filt(a) * (1 - f) + filt(a + 1) * f; }
+  return y;
+}
+async function decodeFile(file) {
+  const ab = await file.arrayBuffer(), w = parseWav(ab); if (w) return resampleTo4k(w.x, w.sr);
+  const ctx = new (window.AudioContext || window.webkitAudioContext)(); const b = await ctx.decodeAudioData(ab.slice(0));
+  return resampleTo4k(Float64Array.from(b.getChannelData(0)), b.sampleRate);
+}
+
+// ---------- chest map ----------
+function renderMap() {
+  const red = "var(--red)";
+  const body = `<path d="M120 22 Q150 34 180 22 L236 44 Q268 56 266 92 L258 276 Q150 296 42 276 L34 92 Q32 56 64 44 Z" fill="var(--card)" stroke="var(--ink2)" stroke-width="1.6"/>
+    <path d="M150 64 L150 232" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M70 108 Q150 128 230 108 M66 152 Q150 172 234 152 M70 196 Q150 216 230 196" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <path d="M100 30 Q150 54 200 30" fill="none" stroke="var(--ink2)" stroke-width="1.2" opacity=".6"/>`;
+  const dots = SITES.map((s, i) => {
+    const [x, y] = POS[s], d = sites[s], a = d && d.a, sc = a ? a.score : 0, on = s === active;
+    const fill = a ? `color-mix(in srgb, ${red} ${Math.round(18 + 82 * sc)}%, var(--card))` : "var(--card)";
+    return `<g class="site" tabindex="0" role="button" data-s="${s}" aria-label="${esc(t(s))}">
+      ${on ? `<circle class="pulse" cx="${x}" cy="${y}" r="15" fill="none" stroke="${red}" stroke-width="2"/>` : ""}
+      <circle class="ring" cx="${x}" cy="${y}" r="15" fill="${fill}" stroke="${on ? "var(--ink)" : "var(--ink2)"}" stroke-width="${on ? 2.5 : 1.5}"/>
+      <text x="${x}" y="${y + 4.5}" text-anchor="middle" style="font-weight:700;fill:${a && sc > .55 ? "#fff" : "var(--ink)"}">${i + 1}</text>
+      <text x="${x}" y="${y + 33}" text-anchor="middle">${esc(s)}${a ? " " + a.score.toFixed(2) : ""}</text></g>`;
+  }).join("");
+  $("map").innerHTML = body + dots;
+}
+$("map").addEventListener("click", e => { const g = e.target.closest(".site"); if (g) setActive(g.dataset.s); });
+$("map").addEventListener("keydown", e => { const g = e.target.closest(".site"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setActive(g.dataset.s); } });
+
+function renderTiles() {
+  $("tiles").innerHTML = SITES.map((s, i) => { const a = sites[s] && sites[s].a;
+    const chip = a && a.reason ? (a.usable ? "" : ` <span class="badge bad">${esc(t(a.reason))}</span>`) + (a.ood ? ` <span class="badge ood">unfamiliar</span>` : "") : "";
+    return `<button class="tile" data-s="${s}" aria-current="${s === active}"><b>${i + 1} · ${esc(s)}${chip}</b><span>${esc(t(s))}</span><span>${a ? `${t("score")} ${a.score.toFixed(2)} · ${t("quality")} ${a.quality.toFixed(2)}` : "–"}</span><div class="mini"><i style="width:${a ? pct(a.score, 1) : 0}"></i></div></button>`; }).join("");
+}
+$("tiles").addEventListener("click", e => { const b = e.target.closest(".tile"); if (b) setActive(b.dataset.s); });
+
+function renderSiteHead() {
+  $("siteName").textContent = `${SITES.indexOf(active) + 1} · ${t(active)}`;
+  $("siteWhere").textContent = t(active + "w");
+  const a = sites[active] && sites[active].a;
+  $("siteScore").textContent = a ? a.score.toFixed(2) : "–"; $("siteQual").textContent = a ? a.quality.toFixed(2) : "–";
+  $("playBtn").disabled = !(sites[active] && sites[active].x);
+  // one heart rate per child, from the clearest clean site: the segmenter can double-count at a noisy site
+  const hrS = SITES.filter(s => sites[s] && sites[s].a && sites[s].a.usable !== false && sites[s].a.hr > 40 && sites[s].a.hr < 230).sort((p, q) => sites[q].a.quality - sites[p].a.quality)[0];
+  const hrv = hrS ? Math.round(sites[hrS].a.hr) : null;
+  $("hrline").textContent = a ? (hrv ? `${t("hr")} ${hrv} bpm (${hrS}, ${lang === "bn" ? "আনুমানিক" : "approximate"})` : "") + (a.usable === false ? `  ·  ${t(a.reason)}` : "") : "";
+}
+function setActive(s) { active = s; renderMap(); renderTiles(); renderSiteHead(); drawSite(); }
+
+// ---------- strip drawing ----------
+function drawSite(progress = null, scanAt = null) {
+  const c = $("cv"), W = c.clientWidth, H = c.clientHeight, dpr = devicePixelRatio || 1;
+  c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const d = sites[active]; $("empty").hidden = !!(d && (d.a || d.spec));
+  if (!d || !(d.a || d.spec)) return;
+  const spec = d.a ? d.a.spec : d.spec, {S, n} = spec, nb = Hridoy.C.F_HI - Hridoy.C.F_LO;
+  const wv = 46, rib = 20, cyc = 8, top = wv + 4, sh = H - top - rib - cyc - 10;
+  const inkc = colr("--ink"), c1 = rgb(css("--spec")), c0 = rgb(css("--bg")), red = rgb(css("--red"));
+  // waveform (min/max per pixel column)
+  if (d.x) { const x = d.x, per = x.length / W; let pk = 1e-9; for (let i = 0; i < x.length; i += 4) pk = Math.max(pk, Math.abs(x[i]));
+    g.fillStyle = colr("--ink2"); for (let px = 0; px < W; px++) { let lo = 1, hi = -1; const a0 = Math.floor(px * per), a1 = Math.min(x.length, Math.floor((px + 1) * per));
+      for (let i = a0; i < a1; i += 2) { const v = x[i] / pk; if (v < lo) lo = v; if (v > hi) hi = v; } if (hi >= lo) g.fillRect(px, wv / 2 - hi * wv / 2, 1, Math.max(1, (hi - lo) * wv / 2)); } }
+  const img = new ImageData(n, nb);
+  for (let b = 0; b < nb; b++) for (let f = 0; f < n; f++) {
+    const v = Math.max(0, Math.min(1, (S[b * n + f] - 0.2) / 2.4)), o = ((nb - 1 - b) * n + f) * 4;
+    img.data[o] = c0[0] + (c1[0] - c0[0]) * v; img.data[o + 1] = c0[1] + (c1[1] - c0[1]) * v; img.data[o + 2] = c0[2] + (c1[2] - c0[2]) * v; img.data[o + 3] = 255 * Math.min(1, v * 1.4);
+  }
+  const off = document.createElement("canvas"); off.width = n; off.height = nb; off.getContext("2d").putImageData(img, 0, 0);
+  g.imageSmoothingEnabled = true; g.drawImage(off, 0, top, W, sh);
+  if (!d.a) return;
+  const fx = W / Math.max(n, 1), upto = progress == null ? d.a.probs.length : progress;
+  if (showCam && d.a.cam && progress == null) {   // where the network looked (class activation map)
+    let mx = 1e-12; for (const v of d.a.cam) mx = Math.max(mx, v);
+    const hm = new ImageData(n, nb);
+    for (let b = 0; b < nb; b++) for (let f = 0; f < n; f++) { const v = d.a.cam[b * n + f] / mx, o = ((nb - 1 - b) * n + f) * 4;
+      hm.data[o] = 255; hm.data[o + 1] = Math.round(140 * (1 - v)); hm.data[o + 2] = 0; hm.data[o + 3] = Math.round(200 * Math.pow(v, 1.3)); }
+    const o2 = document.createElement("canvas"); o2.width = n; o2.height = nb; o2.getContext("2d").putImageData(hm, 0, 0); g.drawImage(o2, 0, top, W, sh);
+  }
+  if (d.a.path && progress == null) { const cols = [inkc, colr("--amber"), colr("--ink2"), colr("--line")], y0 = top + sh + 4;
+    for (let f = 0; f < n; f++) { g.fillStyle = cols[d.a.path[f]]; g.fillRect(f * fx, y0, Math.max(1, fx + .5), cyc); } }
+  for (let i = 0; i < upto; i++) { const s0 = d.a.starts[i] + 48, e = Math.min(n, d.a.starts[i] + 148), p = d.a.probs[i];
+    g.fillStyle = `rgba(${red[0]},${red[1]},${red[2]},${0.08 + 0.92 * p})`; g.fillRect(s0 * fx, H - rib, Math.max(1, (e - s0) * fx - 1), rib); }
+  if (scanAt != null) { const x = scanAt * fx; const grd = g.createLinearGradient(x - 60, 0, x, 0); grd.addColorStop(0, `rgba(${red[0]},${red[1]},${red[2]},0)`); grd.addColorStop(1, `rgba(${red[0]},${red[1]},${red[2]},.25)`);
+    g.fillStyle = grd; g.fillRect(x - 60, 0, 60, H); g.fillStyle = `rgb(${red})`; g.fillRect(x - 1, 0, 2, H); }
+  if (audioNow && audioNow.site === active && audioNow.el.duration) { const x = (audioNow.el.currentTime / audioNow.el.duration) * W; g.fillStyle = inkc; g.fillRect(x - 1, 0, 2, H); }
+}
+$("camBtn").onclick = () => { showCam = !showCam; $("camBtn").setAttribute("aria-pressed", String(showCam)); $("camBtn").textContent = showCam ? t("camOff") : t("camOn"); drawSite(); };
+new ResizeObserver(() => drawSite()).observe($("cv"));
+
+async function analyseSite(s, animate, id) {
+  const d = sites[s]; const pf = Hridoy.powerFrames(d.x), spec = Hridoy.logSpec(pf), q = Hridoy.quality(pf), wins = Hridoy.windows(spec);
+  const a = {spec, quality: q, probs: [], starts: wins.map(w => w.start), score: 0}; d.a = a; const outs = [];
+  const step = animate && !reduced ? Math.max(30, 650 / wins.length) : 0;
+  for (let i = 0; i < wins.length; i++) {
+    const o = Hridoy.forwardFull(MODEL, wins[i].data); outs.push(o);
+    a.probs.push(o.p); a.score = a.probs.reduce((p, v) => p + v, 0) / a.probs.length;
+    if (step) { if (id !== runId) return false; if (s === active) { drawSite(i + 1, Math.min(spec.n, wins[i].start + 148)); $("siteScore").textContent = a.score.toFixed(2); } await sleep(step); }
+  }
+  if (SAFETY) Object.assign(a, Hridoy.extras(spec, d.x, q, outs, a.starts, SAFETY));
+  return true;
+}
+
+function childResult() {
+  const done = SITES.filter(s => sites[s] && sites[s].a); if (!done.length) return null;
+  const list = done.map(s => ({site: s, a: sites[s].a}));
+  const r = SAFETY ? Hridoy.decideChild(list, RULE, SAFETY) : null;
+  const loud = done.reduce((a, b) => (sites[b].a.score > sites[a].a.score ? b : a));
+  const q = Math.max(...done.map(s => sites[s].a.quality));
+  if (!r) return {best: loud, score: sites[loud].a.score, q, n: done.length, d: Hridoy.decide(sites[loud].a.score, q, RULE), why: "", flags: {}};
+  const usable = list.filter(x => x.a.usable);
+  return {best: r.site.site, score: r.site.a.score, q, n: done.length, nUsable: usable.length, d: r.d, why: r.why, flags: r.flags,
+          bad: list.filter(x => !x.a.usable).map(x => `${x.site}: ${t(x.a.reason)}`).join(", "), badReason: r.bad && r.bad[0] ? t(r.bad[0].a.reason) : ""};
+}
+
+function renderDecision(land = true) {
+  const r = childResult(), st = $("stamp");
+  if (!r) { st.textContent = t("wait"); st.className = "stamp wait"; $("why").textContent = ""; $("flags").innerHTML = ""; $("slipBtn").disabled = true; $("sv").textContent = "–"; $("qv").textContent = "–"; $("sf").style.width = 0; $("qf").style.width = 0; return; }
+  st.textContent = t(r.d); st.className = "stamp " + r.d.split(" ")[0] + (land ? " land" : "");
+  const args = {name: t(r.best), score: r.score.toFixed(2), tau: RULE.tau.toFixed(2), q: r.q.toFixed(2), gate: (SAFETY ? SAFETY.q_gate : RULE.q_gate).toFixed(2), n: r.nUsable, bad: r.bad || "none", reason: r.badReason};
+  $("why").textContent = r.d === "Refer" ? t("whyRefer")(args) : r.why === "few_sites" ? t("whyFew")(args) : r.why === "noisy_high" ? t("whyNoisy")(args)
+    : r.why === "no_beat" ? t("whyBeat")(args) : r.d === "Re-record" ? t("whyRe")(args) : t("whyNo")(args);
+  $("flags").innerHTML = (r.flags && r.flags.borderline ? `<div class="flag2 warn"><b>!</b><span>${esc(t("flagBorder"))}</span></div>` : "") +
+    (r.flags && r.flags.ood ? `<div class="flag2 info"><b>?</b><span>${esc(t("flagOod"))}</span></div>` : "");
+  $("sv").textContent = r.score.toFixed(2); $("sf").style.width = pct(r.score, 1);
+  $("qv").textContent = r.q.toFixed(2); $("qf").style.width = pct(Math.min(1, r.q), 1);
+  $("slipBtn").disabled = false;
+  $("who").textContent = curInfo.who || "";
+  const e = curInfo.expert;
+  if (e) { const m = e.murmur === "Present" ? `murmur present${e.grade ? ", grade " + e.grade : ""}` : e.murmur === "Absent" ? "no murmur" : "could not decide";
+    $("expert").innerHTML = `<b>Expert label:</b> ${esc(m)}. <b>Cardiologist's overall outcome:</b> ${esc(e.outcome.toLowerCase())}.${e.age ? " Age group: " + esc(e.age.toLowerCase()) + "." : ""}`; $("expert").hidden = false; }
+  else $("expert").hidden = true;
+}
+$("st").style.left = "0"; $("qt").style.left = "0";
+
+async function runChild(list, info, animate = true) {
+  const id = ++runId; stopAudio(); curInfo = info;
+  for (const s of SITES) delete sites[s];
+  list.forEach(o => { sites[o.site] = {x: o.x}; });
+  $("stamp").textContent = t("listening"); $("stamp").className = "stamp wait"; $("why").textContent = ""; $("expert").hidden = true;
+  renderMap(); renderTiles();
+  for (const s of SITES) { if (!sites[s]) continue; if (id !== runId) return;
+    setActive(s); const ok = await analyseSite(s, animate, id); if (!ok) return; renderMap(); renderTiles(); renderSiteHead(); drawSite(); }
+  if (id !== runId) return;
+  const r = childResult(); if (r) setActive(r.best);
+  renderDecision(true);
+  $("tipline").textContent = info.status || "";
+}
+
+// ---------- examples ----------
+function showExample(i) {
+  const e = EXAMPLES[i]; [...$("ex").children].forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+  const list = [];
+  // one recording per site (the first one at that site)
+  const per = {}; e.sites.forEach(s => { if (SITES.includes(s.site) && !per[s.site]) per[s.site] = s; });
+  Object.values(per).forEach(s => list.push({site: s.site, x: pcmToFloat(s.pcm16)}));
+  runChild(list, {who: `Test child ${e.patient_id} · ${e.title.toLowerCase()}`, expert: e.expert,
+    status: lang === "bn" ? "হেডফোন ব্যবহার করুন: হৃদ্‌যন্ত্রের শব্দ খুব নিচু।" : "Headphones help: heart sounds are low-pitched."});
+}
+
+const EXBN = {caught: "মারমার ধরা পড়েছে", clear: "সঠিকভাবে সুস্থ বলা হয়েছে", missed: "মারমার ধরা পড়েনি", false: "ভুল রেফার", rerecord: "আবার রেকর্ড চাওয়া হয়েছে", unknown: "বিশেষজ্ঞ নিশ্চিত নন"};
+function renderEx() {
+  const dot = {Refer: "var(--red)", "Re-record": "var(--amber)", "No murmur found": "var(--green)"};
+  const pressed = [...$("ex").children].map(b => b.getAttribute("aria-pressed"));
+  $("ex").innerHTML = EXAMPLES.map((e, i) => `<button aria-pressed="${pressed[i] || "false"}" data-i="${i}"><i style="background:${dot[e.clip.decision]}"></i><b>${esc(lang === "bn" ? EXBN[e.key] || e.title : e.title)}</b><small>${lang === "bn" ? "শিশু" : "child"} ${e.patient_id}</small></button>`).join("");
+}
+
+// ---------- your recordings ----------
+$("tab-ex").onclick = () => { $("tab-ex").setAttribute("aria-selected", "true"); $("tab-me").setAttribute("aria-selected", "false"); $("pane-ex").hidden = false; $("pane-me").hidden = true; };
+$("tab-me").onclick = () => { $("tab-me").setAttribute("aria-selected", "true"); $("tab-ex").setAttribute("aria-selected", "false"); $("pane-me").hidden = false; $("pane-ex").hidden = true;
+  if (curInfo.expert) { runId++; for (const s of SITES) delete sites[s]; curInfo = {who: lang === "bn" ? "আপনার রেকর্ডিং" : "Your recordings"}; [...$("ex").children].forEach(b => b.setAttribute("aria-pressed", "false")); renderMap(); renderTiles(); renderSiteHead(); renderDecision(false); drawSite(); } };
+$("clearBtn").onclick = () => { delete sites[active]; renderMap(); renderTiles(); renderSiteHead(); renderDecision(false); drawSite(); };
+$("file1").addEventListener("change", async ev => {
+  const files = [...ev.target.files]; if (!files.length) return;
+  try { const x = await decodeFile(files[0]); sites[active] = {x}; curInfo = {who: lang === "bn" ? "আপনার রেকর্ডিং" : "Your recordings"};
+    await analyseSite(active, true, runId); renderMap(); renderTiles(); renderSiteHead(); drawSite(); renderDecision(true);
+    $("tipline").textContent = lang === "bn" ? "অন্য স্টেথোস্কোপের রেকর্ডিং পরীক্ষা করা হয়নি।" : "Recordings from other stethoscopes were never tested, so treat this as a curiosity.";
+  } catch (e) { $("tipline").textContent = "Could not read that file. Use a .wav recording."; }
+  ev.target.value = "";
+});
+if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) $("micNote").textContent = "Live recording needs a browser with microphone access.";
+
+async function startRec() {
+  if (rec) return stopRec(true);
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}}); }
+  catch (e) { $("micNote").innerHTML = `The microphone is blocked in this view. Open the <a href="${PAGES_URL}">GitHub Pages version</a> to record live.`; return; }
+  const ctx = new (window.AudioContext || window.webkitAudioContext)(), src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1);
+  const chunks = []; let n = 0; const sr = ctx.sampleRate, max = 20 * sr;
+  rec = {ctx, stream, proc, chunks, sr, t0: performance.now(), site: active};
+  proc.onaudioprocess = e => { if (!rec) return; const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d)); n += d.length; if (n >= max) stopRec(true); };
+  src.connect(proc); proc.connect(ctx.destination);
+  $("recBtn").textContent = t("stop"); $("live").hidden = false; $("liveTick").style.left = pct(RULE.q_gate); $("tipline").textContent = t("recTip");
+  curInfo = {who: lang === "bn" ? "আপনার রেকর্ডিং" : "Your recordings"};
+  const loop = () => { if (!rec) return; const secs = (performance.now() - rec.t0) / 1000; $("recTime").textContent = `${Math.min(20, secs).toFixed(0)} s`;
+    const take = Math.min(n, 6 * sr); if (take > sr * 2) { const all = flat(chunks), part = all.subarray(all.length - take); const x = resampleTo4k(Float64Array.from(part), sr);
+      const pf = Hridoy.powerFrames(x), q = Hridoy.quality(pf); sites[rec.site] = {x, spec: Hridoy.logSpec(pf)}; drawSite();
+      $("liveQ").style.width = pct(Math.min(1, q)); $("liveLab").textContent = q >= RULE.q_gate + 0.1 ? t("qGood") : q >= RULE.q_gate ? t("qOk") : t("qBad"); }
+    rec.timer = setTimeout(loop, 700); };
+  loop();
+}
+const flat = cs => { const out = new Float32Array(cs.reduce((a, c) => a + c.length, 0)); let o = 0; for (const c of cs) { out.set(c, o); o += c.length; } return out; };
+async function stopRec(analyse) {
+  if (!rec) return; const r = rec; rec = null; clearTimeout(r.timer);
+  try { r.proc.disconnect(); r.stream.getTracks().forEach(tr => tr.stop()); r.ctx.close(); } catch (e) {}
+  $("recBtn").textContent = t("rec"); $("live").hidden = true;
+  if (!analyse) return;
+  const x = resampleTo4k(Float64Array.from(flat(r.chunks)), r.sr); if (x.length < 4000 * 3) { $("tipline").textContent = "Too short: record at least 15 s."; return; }
+  sites[r.site] = {x}; await analyseSite(r.site, true, runId); renderMap(); renderTiles(); renderSiteHead(); drawSite(); renderDecision(true);
+  $("tipline").textContent = lang === "bn" ? "ফোনের মাইক্রোফোনে হৃদয় পরীক্ষা করা হয়নি; ফলাফল নিশ্চিত নয়।" : "Hridoy was never tested on phone microphones, so this answer is not validated.";
+}
+$("recBtn").onclick = () => startRec();
+
+// ---------- playback ----------
+function stopAudio() { if (audioNow) { audioNow.el.pause(); audioNow = null; $("playBtn").textContent = t("play"); } }
+$("playBtn").onclick = () => {
+  const d = sites[active]; if (!d || !d.x) return;
+  if (audioNow && audioNow.site === active) return stopAudio();
+  stopAudio();
+  try { d.url = d.url || wavURL(d.x, 4000); const el = new Audio(d.url); audioNow = {el, site: active}; $("playBtn").textContent = t("pause");
+    el.onended = () => { stopAudio(); drawSite(); };
+    el.play().then(() => { const tick = () => { if (audioNow && audioNow.el === el) { drawSite(); requestAnimationFrame(tick); } }; tick(); }).catch(() => { stopAudio(); $("tipline").textContent = "Your browser blocked audio playback."; });
+  } catch (e) { $("tipline").textContent = "Audio playback is not available here."; }
+};
+
+// ---------- referral slip ----------
+function slipText() {
+  const r = childResult(); if (!r) return "";
+  const id = $("childId").value.trim() || "________", now = new Date(), date = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+  const lines = SITES.filter(s => sites[s] && sites[s].a).map(s => { const a = sites[s].a;
+    return `  ${s} ${T.en[s]} / ${T.bn[s]}: murmur ${a.score.toFixed(2)}, quality ${a.quality.toFixed(2)}${a.reason ? `, ${a.usable ? "clean" : "NOT USED: " + T.en[a.reason]}` : ""}`; });
+  const hrS = SITES.filter(s => sites[s] && sites[s].a && sites[s].a.usable !== false && sites[s].a.hr > 40 && sites[s].a.hr < 230).sort((a, b) => sites[b].a.quality - sites[a].a.quality)[0];
+  const hrLine = hrS ? [`Heart rate / হৃদস্পন্দন: about ${Math.round(sites[hrS].a.hr)} bpm (${hrS}, approximate)`, ``] : [];
+  const fl = [r.flags && r.flags.borderline ? "Borderline score: a clinician should listen if possible. / সীমার কাছাকাছি: সম্ভব হলে চিকিৎসককে দিয়ে শোনান।" : "",
+              r.flags && r.flags.ood ? "Unfamiliar recording: re-set the line locally before trusting it. / অপরিচিত রেকর্ডিং: স্থানীয়ভাবে সীমা ঠিক করুন।" : ""].filter(Boolean);
+  const next = {Refer: ["Please have a clinician listen. Consider an echocardiogram.", "একজন চিকিৎসককে দিয়ে শোনান। প্রয়োজনে ইকোকার্ডিওগ্রাম করুন।"],
+    "Re-record": ["Recording too noisy. Record again in a quiet room before deciding.", "রেকর্ডিং পরিষ্কার নয়। সিদ্ধান্তের আগে শান্ত জায়গায় আবার রেকর্ড করুন।"],
+    "No murmur found": ["No murmur detected. This does not rule out heart disease; see a doctor if the child has symptoms.", "মারমার পাওয়া যায়নি। এতে হৃদ্‌রোগ বাদ যায় না; লক্ষণ থাকলে চিকিৎসকের কাছে যান।"]}[r.d];
+  return [`HRIDOY SCREENING NOTE / হৃদয় স্ক্রিনিং নোট`, `Date / তারিখ: ${date}`, `Child / শিশু: ${id}`, ``, `Result / ফলাফল: ${T.en[r.d]} / ${T.bn[r.d]}`,
+    `Loudest site / সবচেয়ে জোরালো জায়গা: ${r.best} (score ${r.score.toFixed(2)}, refer line ${RULE.tau.toFixed(2)})`, ``, `Sites / জায়গা:`, ...lines, ``, ...hrLine, ...(fl.length ? [`Flags / সতর্কতা:`, ...fl.map(f => "  " + f), ``] : []),
+    `Next step / পরবর্তী পদক্ষেপ:`, `  ${next[0]}`, `  ${next[1]}`, ``,
+    `Screening aid, not a diagnosis. / এটি স্ক্রিনিং সহায়ক, রোগনির্ণয় নয়।`].join("\n");
+}
+$("slipBtn").onclick = () => { $("slipText").textContent = slipText(); $("slipNote").textContent = ""; try { $("slipDlg").showModal(); } catch (e) { $("slipDlg").setAttribute("open", ""); } };
+$("childId").addEventListener("input", () => { $("slipText").textContent = slipText(); });
+$("closeSlip").onclick = () => $("slipDlg").close();
+$("copySlip").onclick = async () => { try { await navigator.clipboard.writeText(slipText()); $("slipNote").textContent = t("copied"); } catch (e) { $("slipNote").textContent = "Copy is blocked here: select the text and copy it."; } };
+$("printSlip").onclick = () => { try { window.print(); } catch (e) { $("slipNote").textContent = "Printing is not available in this view."; } };
+function loadScript(src) { return new Promise((ok, bad) => { if (window.jspdf) return ok(); const el = document.createElement("script"); el.src = src; el.onload = ok; el.onerror = bad; document.head.appendChild(el); }); }
+$("pdfSlip").onclick = async () => {
+  const r = childResult(); if (!r) return;
+  try {
+    $("slipNote").textContent = "Building the PDF…";
+    await loadScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    const {jsPDF} = window.jspdf, doc = new jsPDF({unit: "mm", format: "a4"}), id = $("childId").value.trim() || "________", now = new Date();
+    const col = r.d === "Refer" ? [200, 16, 46] : r.d === "Re-record" ? [154, 91, 0] : [23, 114, 63];
+    doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text("Hridoy screening note", 15, 20);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.text(`Date ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}   Child ${id}`, 15, 27);
+    doc.setDrawColor(...col); doc.setTextColor(...col); doc.setLineWidth(1); doc.roundedRect(15, 32, 80, 16, 3, 3, "S"); doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.text(T.en[r.d], 20, 43);
+    doc.setTextColor(20, 22, 26); doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+    const whyEN = lang === "en" ? $("why").textContent : "";
+    let y = 56; if (whyEN) { const w = doc.splitTextToSize(whyEN, 180); doc.text(w, 15, y); y += 5 * w.length + 4; }
+    doc.setFont("helvetica", "bold"); doc.text("Sites", 15, y); doc.setFont("helvetica", "normal"); y += 6;
+    SITES.filter(s => sites[s] && sites[s].a).forEach(s => { const a = sites[s].a;
+      doc.text(`${s} ${T.en[s]}: murmur ${a.score.toFixed(2)}, quality ${a.quality.toFixed(2)}${a.reason ? (a.usable ? ", clean" : ", not used (" + T.en[a.reason] + ")") : ""}`, 18, y); y += 5.5; });
+    const hrS = SITES.filter(s => sites[s] && sites[s].a && sites[s].a.usable !== false && sites[s].a.hr > 40 && sites[s].a.hr < 230).sort((a, b) => sites[b].a.quality - sites[a].a.quality)[0];
+    if (hrS) { doc.text(`Heart rate about ${Math.round(sites[hrS].a.hr)} bpm (from ${hrS}, the clearest site; approximate)`, 18, y + 1); y += 6.5; }
+    const flags = [r.flags && r.flags.borderline ? "Borderline score: a clinician should listen if possible." : "", r.flags && r.flags.ood ? "Unfamiliar recording: re-set the line locally before trusting it." : ""].filter(Boolean);
+    if (flags.length) { y += 2; doc.setFont("helvetica", "bold"); doc.text("Flags", 15, y); doc.setFont("helvetica", "normal"); y += 6; flags.forEach(f => { doc.text(f, 18, y); y += 5.5; }); }
+    try { const cv = $("cv"), h = 180 * cv.height / cv.width; doc.text(`Recording, ${T.en[active]} site: waveform, spectrogram and murmur probability`, 15, y + 5); doc.addImage(cv.toDataURL("image/png"), "PNG", 15, y + 7, 180, h); y += 12 + h; } catch (e) { y += 4; }
+    const tt = RES.test.cnn, n = tt.tp + tt.fn + tt.tn + tt.fp;
+    doc.setFont("helvetica", "bold"); doc.text("How far to trust this", 15, y + 4); doc.setFont("helvetica", "normal");
+    const trust = doc.splitTextToSize(`Refer line ${RULE.tau.toFixed(2)}, fixed on cross-validation. On ${n} test children with a murmur label it caught ${Math.round(100 * tt.sensitivity)}% of murmurs and cleared ${Math.round(100 * tt.specificity)}% of children without one. Soft grade I/VI murmurs and diastolic murmurs are its weak spots. If murmurs are rare (5% of children), about ${Math.round(100 * RES.ppv["5.0%"])}% of referrals will have one. Screening aid, not a diagnosis: a child with symptoms should see a doctor whatever this says.`, 180);
+    doc.text(trust, 15, y + 10);
+    doc.setFontSize(8); doc.setTextColor(110, 110, 110); doc.text("Made in the browser by Hridoy (research prototype, not a medical device).", 15, 287);
+    doc.save(`hridoy_${id.replace(/[^A-Za-z0-9]+/g, "_")}.pdf`);
+    $("slipNote").textContent = "PDF saved. If nothing downloaded, this view blocks downloads: open the GitHub Pages version.";
+  } catch (e) { console.warn(e); $("slipNote").textContent = "Could not build the PDF here (offline or blocked). Use Copy text or Print."; }
+};
+
+// ---------- tooltip ----------
+document.addEventListener("mousemove", e => { const el = e.target.closest("[data-tip]"), tp = $("tip");
+  if (!el) { tp.style.opacity = 0; return; } tp.textContent = el.dataset.tip; tp.style.opacity = 1;
+  tp.style.left = Math.min(innerWidth - 270, e.clientX + 14) + "px"; tp.style.top = (e.clientY + 14) + "px"; });
+
+// ---------- evidence ----------
+function rowsHTML(items) { return items.map(r => `<div class="row" data-tip="${esc(r.tip || "")}"><span class="rl">${esc(r.label)}</span><div class="ci"><div class="bar ${r.cls || ""}" style="width:${pct(r.v, 1)}"></div>${r.lo != null ? `<div class="w" style="left:${pct(r.lo, 1)};width:${pct(r.hi - r.lo, 1)}"></div>` : ""}</div><span class="v">${esc(r.text)}</span></div>`).join(""); }
+function countUp(el, to, fmt, ms = 900) { if (reduced) { el.textContent = fmt(to); return; } const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / ms), e = 1 - (1 - k) ** 3; el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function figs(container, items) { $(container).innerHTML = items.map(([v, s], i) => `<div class="fig1"><b id="${container}${i}">${esc(v.fmt(v.to))}</b><span>${esc(s)}</span></div>`).join("");
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { items.forEach(([v], i) => countUp($(container + i), v.to, v.fmt)); io.disconnect(); } }), {threshold: .4}); io.observe($(container)); }
+const P = v => ({to: v, fmt: x => pct(x)}), N2 = v => ({to: v, fmt: x => x.toFixed(2)}), I = v => ({to: v, fmt: x => String(Math.round(x))});
+
+function renderEvidence() {
+  const tt = RES.test.cnn, rf = RES.test.rf, sc = RES.screening, H = sc["Hridoy (refer or re-record)"], nLab = tt.tp + tt.fn + tt.tn + tt.fp;
+  $("chips").innerHTML = [[`${tt.tp}/${tt.tp + tt.fn}`, "murmurs caught, locked test"], [tt.auroc.toFixed(2), "AUROC (baseline " + rf.auroc.toFixed(2) + ")"], [RES.external ? RES.external.main.auroc.toFixed(2) : "–", "AUROC in Dhaka, no retraining"], ["4", "datasets tested with one frozen model"]]
+    .map(([b, s]) => `<div class="chip"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("evtitle").textContent = `On ${nLab} children it never saw, Hridoy caught ${tt.tp} of ${tt.tp + tt.fn} murmurs and cleared ${pct(tt.specificity)} of children without one`;
+  $("evsub").textContent = `Locked test set: ${RES.test_children} children (${RES.test_counts.Present} murmur, ${RES.test_counts.Absent} no murmur, ${RES.test_counts.Unknown} expert-undecided). The line was set on cross-validation to catch 90% of murmurs; on test it caught ${pct(tt.sensitivity, 1)}, and all ${tt.fn} misses were soft grade I/VI murmurs. 95% intervals: sensitivity ${pct(tt.sensitivity_ci[0])} to ${pct(tt.sensitivity_ci[1])}, specificity ${pct(tt.specificity_ci[0])} to ${pct(tt.specificity_ci[1])}, AUROC ${tt.auroc_ci[0].toFixed(2)} to ${tt.auroc_ci[1].toFixed(2)}.`;
+  figs("figs", [[P(tt.sensitivity), "murmurs caught (sensitivity)"], [P(tt.specificity), "children without a murmur cleared (specificity)"], [N2(tt.auroc), `AUROC, against ${rf.auroc.toFixed(2)} for the random forest baseline`], [I(H.referred_per_100), "of every 100 children referred or asked to re-record (baseline: " + Math.round(sc["Random forest baseline"].referred_per_100) + ")"]]);
+  const names = ["Refer everyone", "Refer no one", "Random forest baseline", "Hridoy (refer or re-record)"];
+  $("per100").innerHTML = `<thead><tr><th>Strategy</th><th class="n">Referred</th><th class="n">Murmurs missed</th><th class="n">Cost per child</th></tr></thead><tbody>` +
+    names.map(k => `<tr class="${k.startsWith("Hridoy") ? "me" : ""}"><td>${esc(k)}</td><td class="n">${sc[k].referred_per_100.toFixed(0)}</td><td class="n">${sc[k].murmurs_missed_per_100.toFixed(1)}</td><td class="n">${Math.round(sc[k].physionet_cost_per_child).toLocaleString("en")}</td></tr>`).join("") + "</tbody>";
+  const ord = ["I/VI", "II/VI", "III/VI"], g = RES.by_grade.filter(r => ord.includes(r.group)).sort((a, b) => ord.indexOf(a.group) - ord.indexOf(b.group));
+  $("grade").innerHTML = rowsHTML(g.map(r => ({label: `Grade ${r.group} (n=${r.n_murmur})`, v: r.sensitivity, lo: r.sens_ci_low, hi: r.sens_ci_high, text: pct(r.sensitivity), cls: "red", tip: `95% CI ${pct(r.sens_ci_low)} to ${pct(r.sens_ci_high)}`}))
+    .concat(RES.by_quality.map(r => ({label: `${r.group[0].toUpperCase() + r.group.slice(1)}-quality third (n=${r.n_murmur})`, v: r.sensitivity, lo: r.sens_ci_low, hi: r.sens_ci_high, text: pct(r.sensitivity), tip: `95% CI ${pct(r.sens_ci_low)} to ${pct(r.sens_ci_high)}`}))));
+  const settings = ["general school screening", "community screening", "primary care", "referral clinic", "this test set"];
+  $("ppv").innerHTML = `<thead><tr><th>Murmur prevalence</th><th class="n">Referred who truly have one</th><th>Setting</th></tr></thead><tbody>` + Object.entries(RES.ppv).map(([k, v], i) => `<tr><td>${esc(k)}</td><td class="n">${pct(v)}</td><td>${settings[i] || ""}</td></tr>`).join("") + "</tbody>";
+  const wa = RES.weighted_accuracy, ab = RES.abnormal, sA = sc["Refer everyone"], sR = sc["Random forest baseline"];
+  $("world").textContent = `The 2022 PhysioNet Challenge was built on CirCor. On its hidden test set the best murmur entry scored 0.780 weighted accuracy and fifth place 0.767. Hridoy scores ${wa.hridoy.toFixed(3)} on my locked test set (random forest ${wa.random_forest.toFixed(3)}). Different test sets, so this is context, not a ranking. What I add: external tests on three more datasets, a stress test, a re-record path and a demo anyone can run.`;
+  $("notdx").textContent = `${ab.n} test children had an abnormal heart on the cardiologist's full assessment, but only ${ab.with_expert_murmur_present} had a murmur the expert could hear. Hridoy referred ${ab.referred_by_hridoy} of them. Under the PhysioNet cost model, which charges heavily for every missed abnormal heart, murmur-only triage costs ${Math.round(H.physionet_cost_per_child).toLocaleString("en")} per child: more than referring everyone (${Math.round(sA.physionet_cost_per_child).toLocaleString("en")}) and more than the random forest that refers ${Math.round(sR.referred_per_100)} of 100 (${Math.round(sR.physionet_cost_per_child).toLocaleString("en")}). Hridoy answers "is there a murmur?". It must never be used to say a heart is healthy.`;
+  const g1 = g.find(r => r.group === "I/VI");
+  $("harmmiss").textContent = `A child with a missed murmur may go home without the echocardiogram that would find a defect. Here that risk sits with soft murmurs: grade I/VI murmurs were caught ${pct(g1.sensitivity)} of the time. A child with heart disease but no murmur passes Hridoy, as they would pass a stethoscope.`;
+  $("harmfalse").textContent = `A false referral costs a family a trip, money and worry, and fills a scarce echo clinic. On the test set ${tt.fp} of ${tt.fp + tt.tn} children without a murmur were referred.`;
+  const ex = RES.external, gt = RES.gate;
+  $("limits").innerHTML = [
+    "Trained on one dataset from Northeast Brazil (2014 to 2015) with one recording setup.",
+    ex ? `In Dhaka the ranking held (AUROC ${ex.main.auroc.toFixed(2)}) but the Brazilian refer line caught only ${ex.main.tp} of ${ex.disease_patients} valve-disease patients. Each new clinic must re-set the line.` : "",
+    "It barely hears diastolic murmurs (aortic regurgitation, mitral stenosis): CirCor had only one.",
+    RES.pascal ? `Phone-app recordings do not work: AUROC ${RES.pascal["set A, iPhone app"].auroc.toFixed(2)} on PASCAL A.` : "",
+    "It is a murmur detector, not a general heart test: on PhysioNet 2016 (any abnormal heart, mixed devices) AUROC was 0.69, and below chance on one database.",
+    `Soft murmurs: grade I/VI caught ${pct(g1.sensitivity)} of the time; grades II and III, every time.`,
+    "Labels are expert listening, not echocardiography; a murmur is not a disease.",
+    "Only 6 neonates in CirCor: nothing can be said about newborns.",
+    RES.safety ? `The safety layer helps but costs re-records: on test it sent ${RES.safety.test.v2.murmurs_rerecord} of version 1's ${RES.safety.test.v1.murmurs_cleared} missed murmurs back for a new recording, while ${pct(RES.safety.test.v2.rerecord_rate)} of all children were asked to record again (a secondary result).` : `The re-record rule is unproven on test.`,
+    "Positive predictive value collapses at low prevalence; it belongs where children are already suspected.",
+  ].filter(Boolean).map(s => `<li>${esc(s)}</li>`).join("");
+}
+
+// ---------- threshold explorer ----------
+const TS = () => RES.test_children_scores;
+function physioCost(th) {   // PhysioNet 2022 cost model: algorithm + expert screening curve + treatment + missed abnormal hearts
+  const d = TS(), n = d.length; let ref = 0, tpo = 0, fno = 0;
+  for (const x of d) { const r = x[0] >= th, ab = x[3] === 1; if (r) ref++; if (ab && r) tpo++; if (ab && !r) fno++; }
+  const q = ref / n, expert = (25 + 397 * q - 1718 * q * q + 11296 * q ** 4) * n;
+  return (10 * n + expert + 10000 * tpo + 50000 * fno) / n;
+}
+function statsAt(th) { let tp = 0, fn = 0, tn = 0, fp = 0, ref = 0; for (const [s, l] of TS()) { const r = s >= th; if (r) ref++; if (l === 1) r ? tp++ : fn++; else if (l === 0) r ? fp++ : tn++; }
+  const n = TS().length; return {sens: tp / (tp + fn), spec: tn / (tn + fp), ref: 100 * ref / n, miss: 100 * fn / n, tp, fn, tn, fp, cost: physioCost(th)}; }
+function updateExplorer() {
+  const th = +$("thr").value, s = statsAt(th);
+  $("read").innerHTML = [[pct(s.sens), `murmurs caught (${s.tp}/${s.tp + s.fn})`], [pct(s.spec), `no-murmur cleared (${s.tn}/${s.tn + s.fp})`], [s.ref.toFixed(0), "referred per 100 (above the line)"], [s.miss.toFixed(1), "murmurs missed per 100"]]
+    .map(([b, l]) => `<div><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("") +
+    `<div style="grid-column:1/-1"><b>${Math.round(s.cost).toLocaleString("en")}</b><span>PhysioNet cost per child at this line (refer everyone ${Math.round(physioCost(-1)).toLocaleString("en")}, refer no one ${Math.round(physioCost(2)).toLocaleString("en")}; lower is better). It charges for every abnormal heart, not only murmurs, so a murmur detector pays for problems it cannot hear.</span></div>` +
+    `<div style="grid-column:1/-1;border:0"><span>line at ${th.toFixed(2)} · chosen line ${RULE.tau.toFixed(2)}</span></div>`;
+  drawDist(); drawRoc();
+}
+function drawDist() {
+  const s = $("dist"), W = s.clientWidth, H = s.clientHeight, m = {l: 74, r: 10, t: 14, b: 30}, th = +$("thr").value;
+  const x = v => m.l + v * (W - m.l - m.r), groups = [[1, "Murmur", "var(--red)"], [0, "No murmur", "var(--spec)"], [-1, "Undecided", "var(--ink2)"]];
+  const lh = (H - m.t - m.b) / 3; let out = "";
+  groups.forEach(([lab, name, col], gi) => { const y0 = m.t + gi * lh + lh / 2; out += `<text x="${m.l - 8}" y="${y0 + 4}" text-anchor="end">${name}</text>`;
+    let k = 0; for (const [sc, l] of TS()) { if (l !== lab) continue; const jit = ((k * 7919) % 97) / 97 - .5; k++;
+      out += `<circle cx="${x(sc).toFixed(1)}" cy="${(y0 + jit * lh * .7).toFixed(1)}" r="3.6" fill="${col}" fill-opacity="${sc >= th ? .95 : .35}" stroke="var(--card)" stroke-width="1"><title>score ${sc.toFixed(2)}</title></circle>`; } });
+  [0, .25, .5, .75, 1].forEach(v => { out += `<text x="${x(v)}" y="${H - 8}" text-anchor="middle">${v}</text>`; });
+  out += `<line x1="${x(RULE.tau)}" x2="${x(RULE.tau)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--red)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  out += `<line x1="${x(th)}" x2="${x(th)}" y1="${m.t - 6}" y2="${H - m.b + 4}" stroke="var(--ink)" stroke-width="2"/><text x="${Math.min(W - 40, x(th) + 6)}" y="${m.t + 4}" style="fill:var(--ink)">refer →</text>`;
+  s.innerHTML = out;
+}
+let ROC = null;
+function drawRoc() {
+  const s = $("roc"), W = s.clientWidth, H = s.clientHeight, m = {l: 34, r: 10, t: 12, b: 32}, sz = Math.min(W - m.l - m.r, H - m.t - m.b);
+  if (!ROC) { const ths = [...new Set(TS().map(d => d[0]))].sort((a, b) => b - a); ROC = [[0, 0], ...ths.map(t2 => { const st = statsAt(t2); return [1 - st.spec, st.sens]; }), [1, 1]]; }
+  const X = v => m.l + v * sz, Y = v => m.t + (1 - v) * sz, st = statsAt(+$("thr").value), ch = statsAt(RULE.tau);
+  s.innerHTML = `<rect x="${m.l}" y="${m.t}" width="${sz}" height="${sz}" fill="none" stroke="var(--line)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+    <polyline points="${ROC.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--red)" stroke-width="2"/>
+    <circle cx="${X(1 - ch.spec)}" cy="${Y(ch.sens)}" r="5" fill="var(--card)" stroke="var(--red)" stroke-width="2" data-tip="Chosen line ${RULE.tau.toFixed(2)}"/>
+    <circle cx="${X(1 - st.spec)}" cy="${Y(st.sens)}" r="7" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>
+    <text x="${X(.5)}" y="${m.t + sz + 24}" text-anchor="middle">false referrals</text><text x="${m.l - 8}" y="${Y(1) + 10}" text-anchor="end">1</text><text x="${m.l - 8}" y="${Y(0)}" text-anchor="end">0</text>
+    <text x="${X(.62)}" y="${Y(.18)}">AUROC ${RES.test.cnn.auroc.toFixed(2)}</text>`;
+}
+$("thr").addEventListener("input", updateExplorer);
+new ResizeObserver(() => { if (RES) { drawDist(); drawRoc(); } }).observe($("distFig"));
+
+// ---------- safety layer ----------
+let auditFactor = "Murmur grade";
+function renderSafety() {
+  const sf = RES.safety; if (!sf) { $("safety").hidden = true; return; }
+  const cv = sf.cv, te = sf.test, o = sf.ood;
+  $("safesub").textContent = `Version 2 of the decision rule. Every threshold here was fit on training recordings or chosen on cross-validation: of the candidate rules, the one that cleared the fewest murmurs on cross-validation won. The locked test set had already been opened once for version 1, so the version-2 test numbers are secondary.`;
+  const th = sf.gate_thresholds;
+  $("gateTh").innerHTML = `<table style="margin-top:10px"><tbody><tr><td>Clipping</td><td class="n">≤ ${(100 * th.clip_max).toFixed(2)}% of samples</td></tr><tr><td>Signal-to-noise</td><td class="n">≥ ${th.snr_min.toFixed(1)} dB</td></tr><tr><td>Heart-band energy</td><td class="n">≥ ${(100 * th.band_min).toFixed(0)}%</td></tr><tr><td>Steady beat</td><td class="n">≥ ${th.quality_min.toFixed(2)}</td></tr></tbody></table><p class="note" style="margin-top:8px">Test recordings sent back: ${Object.entries(sf.unusable_recordings_test).filter(([k]) => k !== "ok").map(([k, v]) => `${v} ${t(k).toLowerCase()}`).join(", ")} (of ${Object.values(sf.unusable_recordings_test).reduce((a, b) => a + b, 0)}).</p>`;
+  const cols = [["CV", "v1", cv.v1], ["CV", "v2", cv.v2b], ["Test", "v1", te.v1], ["Test", "v2", te.v2]];
+  const mrow = (nm, f, tip) => `<tr><td${tip ? ` data-tip="${esc(tip)}"` : ""}>${nm}</td>${cols.map(c => `<td class="n">${f(c[2])}</td>`).join("")}</tr>`;
+  $("v2tab").innerHTML = `<table class="tight" style="margin-top:10px"><thead><tr><th></th>${cols.map(c => `<th class="n">${c[0]}<br>${c[1]}</th>`).join("")}</tr></thead><tbody>` +
+    mrow("Murmur cleared", v => v.murmurs_cleared, "Children with a murmur told No murmur found") +
+    mrow("Murmur re-record", v => v.murmurs_rerecord, "Children with a murmur sent back to record again") +
+    mrow("False refer", v => v.no_murmur_referred) + mrow("Re-record", v => pct(v.rerecord_rate)) +
+    mrow("Cost", v => Math.round(v.physionet_cost_per_child).toLocaleString("en"), "PhysioNet 2022 cost per child, lower is better") +
+    `</tbody></table><p class="note" style="margin-top:8px">On test, version 2 sent ${te.v2.murmurs_rerecord} of the ${te.v1.murmurs_cleared} murmurs version 1 missed back for a new recording, and the cost per child dropped below "refer everyone" (${Math.round(RES.screening["Refer everyone"].physionet_cost_per_child).toLocaleString("en")}). The price: ${pct(te.v2.rerecord_rate)} of children record again.</p>`;
+  const items = [["Clean test", o["clean test recordings"]], ["+ noise 0 dB", o["white noise, SNR 0 dB"]], ["+ hum 0 dB", o["50 Hz hum, SNR 0 dB"]]].concat(o.dhaka ? [["Dhaka", o.dhaka.ood_rate_recordings]] : []);
+  $("oodRows").innerHTML = `<p class="note" style="margin-bottom:6px"><b>Unfamiliar flag fires on:</b></p>` + rowsHTML(items.map(([nm, v]) => ({label: nm, v, text: pct(v, 1), cls: v > .5 ? "red" : ""}))) +
+    `<p class="note" style="margin-top:8px">It stays quiet on clean audio and fired on every Dhaka recording, so it would have told that clinic to re-set the line before trusting it. Borderline flag: ${pct(te.v2.borderline_rate)} of test children; it covered ${te.v2.murmurs_cleared_but_borderline} of the ${te.v2.murmurs_cleared} murmurs that were still cleared.</p>`;
+  const cr = sf.cam_systole_diastole_ratio, sg = sf.segmentation, sv = sf.site_verification, c6 = sv.confident_predictions["0.6"];
+  { const svg = $("camChart"), W = svg.clientWidth || 520, lo = .85, hi = 1.3, m = {l: 118, r: 18}, X = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+    const rowsC = [["Murmur present", cr.Present, "var(--red)", 34], ["No murmur", cr.Absent, "var(--spec)", 72]];
+    let out = `<line x1="${X(1)}" x2="${X(1)}" y1="14" y2="92" stroke="var(--ink2)" stroke-dasharray="3 3"/><text x="${X(1)}" y="10" text-anchor="middle">equal</text>`;
+    [.9, 1, 1.1, 1.2, 1.3].forEach(v => { out += `<text x="${X(v)}" y="112" text-anchor="middle">${v.toFixed(1)}×</text>`; });
+    rowsC.forEach(([nm, r, col, y]) => { out += `<text x="${m.l - 10}" y="${y + 4}" text-anchor="end" style="fill:var(--ink)">${nm}</text><line x1="${X(r.ci[0])}" x2="${X(r.ci[1])}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><circle cx="${X(r.geometric_mean)}" cy="${y}" r="6.5" fill="${col}" stroke="var(--card)" stroke-width="2" data-tip="${nm}: ${r.geometric_mean.toFixed(2)}× (95% CI ${r.ci[0].toFixed(2)} to ${r.ci[1].toFixed(2)}), ${r.n} recordings"/>`; });
+    out += `<text x="${X(1.3)}" y="98" text-anchor="end">more attention in systole →</text>`;
+    svg.innerHTML = out; }
+  $("camText").textContent = `Heat map: on ${sf.cam_recordings} test recordings with expert heart-cycle labels, the network's attention per 20 ms was ${cr.Present.geometric_mean.toFixed(2)} times higher in systole than in diastole when a murmur was present (95% CI ${cr.Present.ci[0].toFixed(2)} to ${cr.Present.ci[1].toFixed(2)}), and ${cr.Absent.geometric_mean.toFixed(2)} without one (${cr.Absent.ci[0].toFixed(2)} to ${cr.Absent.ci[1].toFixed(2)}). Most childhood murmurs are systolic, so it leans the right way. The map is coarse (160 ms cells): evidence, not proof.`;
+  $("segText").textContent = `Heart-cycle labels (S1, systole, S2, diastole) come from a small frame classifier plus a cyclic hidden Markov model. Against the expert labels of ${sg.test_recordings} test recordings it gets ${pct(sg.frame_accuracy)} of frames right, and its heart rate is off by ${sg.heart_rate_mae_bpm.toFixed(1)} bpm on average. Good enough to draw, not to judge rhythm.`;
+  $("siteText").textContent = `A negative result: I tried to check the site tag from the sound alone. It named the right site ${pct(sv.cv_accuracy)} of the time (chance is 25%), and its confident guesses were right ${pct(c6.accuracy)} of the time. A wrong-site warning would cry wolf, so I did not ship it.`;
+  const facs = [...new Set(sf.audit_test.map(r => r.factor))];
+  $("auditSeg").innerHTML = facs.map(f => `<button aria-pressed="${f === auditFactor}" data-f="${esc(f)}">${esc(f)}</button>`).join("");
+  const rows = sf.audit_test.filter(r => r.factor === auditFactor);
+  $("audit").innerHTML = `<thead><tr><th>${esc(auditFactor)}</th><th class="n">Children</th><th class="n" data-tip="Murmurs told No murmur found">Missed</th><th class="n" data-tip="Murmurs sent back to record again">To re-record</th><th class="n" data-tip="Children without a murmur who were referred">False refer</th><th class="n">Re-record rate</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.group)}</td><td class="n">${r.children}</td><td class="n">${r.murmur ? `${r["missed (cleared)"]}/${r.murmur}` : "–"}</td><td class="n">${r.murmur ? r["murmur sent to re-record"] : "–"}</td><td class="n">${r["no murmur"] ? `${r["false referrals"]}/${r["no murmur"]}` : "–"}</td><td class="n">${pct(r["re-record rate"])}</td></tr>`).join("") + "</tbody>";
+  if (RES.onnx) $("onnxText").textContent = `The same network is exported to ONNX (models/hridoy_cnn.onnx, ${Math.round(RES.onnx.size_kb)} KB, opset ${RES.onnx.opset}). It runs at ${RES.onnx.ms_per_window_onnxruntime_cpu.toFixed(1)} ms per 4 s window on a laptop CPU and matches PyTorch to within ${RES.onnx.max_abs_diff_vs_pytorch.toExponential(0)}. This page uses a plain-JavaScript copy instead, so it works offline with nothing to install.`;
+}
+$("auditSeg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; auditFactor = b.dataset.f; renderSafety(); });
+
+// ---------- Dhaka ----------
+function renderDhaka() {
+  const ex = RES.external; if (!ex) { $("dhaka").hidden = true; return; }
+  const m = ex.main, lc = ex.local_calibration_cv.target_80;
+  $("dsub").textContent = `BMD-HS: ${ex.patients_labelled} patients at the National Institute of Cardiovascular Diseases, Dhaka, ${ex.recordings} recordings, valve disease confirmed by echocardiography. Mostly adults, a different stethoscope, and a disease label instead of a murmur label. I ran the frozen model with the frozen line: no retraining, no peeking.`;
+  figs("dfigs", [[N2(m.auroc), `AUROC (95% CI ${m.auroc_ci[0].toFixed(2)} to ${m.auroc_ci[1].toFixed(2)}): it still ranks sick above healthy`], [I(m.tp), `of ${ex.disease_patients} valve-disease patients referred with the Brazilian line (${pct(m.sensitivity)})`], [I(m.tn), `of ${ex.normal_patients} healthy hearts cleared`], [I(lc.tp), `of ${ex.disease_patients} referred after re-setting only the line on local data (cross-validated), with ${lc.tn} of ${ex.normal_patients} healthy cleared`]]);
+  $("ddis").innerHTML = rowsHTML(ex.by_disease.filter(b => b.n > 0).map(b => ({label: `${b.group} (n=${b.n})`, v: b.sensitivity, lo: b.ci[0], hi: b.ci[1], text: `${b.caught}/${b.n}`, cls: ["Diastolic-murmur disease only (AR or MS)", "Aortic regurgitation only", "Mitral stenosis only"].includes(b.group) ? "red" : "", tip: `95% CI ${pct(b.ci[0])} to ${pct(b.ci[1])}`})));
+  const sys = ex.by_disease[0], dia = ex.by_disease[1];
+  $("dmean").textContent = `The scores still separate disease from health (AUROC ${m.auroc.toFixed(2)}), but every score is lower on this stethoscope and in these adults, so the line learned on Brazilian children is far too strict: it referred ${m.tp} of ${ex.disease_patients} and missed none of the healthy. Mitral regurgitation, a systolic murmur like most in CirCor, is caught well. Diastolic-only disease (aortic regurgitation, mitral stenosis) was referred ${dia.caught} of ${dia.n} times: CirCor taught the model almost nothing about diastolic murmurs.`;
+  $("drule").textContent = `Re-setting only the line, with 5-fold cross-validation inside the Dhaka data so no patient sets their own threshold, catches ${lc.tp} of ${ex.disease_patients} (${pct(lc.sensitivity)}) while clearing ${lc.tn} of ${ex.normal_patients} healthy hearts (systolic disease ${lc.systolic_disease_caught}, diastolic-only ${lc.diastolic_only_caught}). So before Hridoy is used at a new clinic, record a few dozen patients who are getting an echo anyway and set the line there. With only ${ex.normal_patients} healthy patients here, the specificity interval is wide.`;
+}
+
+// ---------- stress ----------
+const FAM = [["white", "Background noise"], ["pink", "Handling rumble"], ["hum", "50 Hz mains hum"], ["highpass", "Cheap microphone"], ["lowpass", "Muffled"], ["length", "Recording length"], ["gain", "Volume"], ["sites", "Fewer sites"]];
+let fam = "white";
+function renderStress() {
+  const st = RES.stress; if (!st) { $("stress").hidden = true; return; }
+  $("seg").innerHTML = FAM.filter(([k]) => st.conditions.some(c => c.kind === k)).map(([k, l]) => `<button aria-pressed="${k === fam}" data-k="${k}">${esc(l)}</button>`).join("");
+  drawStress();
+  const C = st.conditions, by = (k, v) => C.find(c => c.kind === k && c.value === v), clean = C[0];
+  const n10 = by("white", 10), n0 = by("white", 0), hum0 = by("hum", 0), hp300 = by("highpass", 300), l10 = by("length", 10), l4 = by("length", 4), pair = st.two_site_choice;
+  $("rules").innerHTML = [
+    ["Record 20 s per site", `Specificity fell from ${pct(clean.specificity)} with full recordings to ${pct(l10.specificity)} at 10 s and ${pct(l4.specificity)} at 4 s: short recordings make false alarms.`],
+    ["Find a quiet room", `Noise 10 dB below the heart sounds costs little (sensitivity ${pct(n10.sensitivity)}); at equal loudness it drops to ${pct(n0.sensitivity)}.`],
+    ["Hum makes it ask, not guess", `With strong 50 Hz hum the re-record rule fired for ${pct(hum0.rerecord_rate)} of children while specificity stayed ${pct(hum0.specificity)}.`],
+    ["Cheap microphones are fine", `Even removing everything below 300 Hz kept AUROC at ${hp300.auroc.toFixed(2)} (clean ${clean.auroc.toFixed(2)}). Removing everything above 300 Hz was not tolerated.`],
+    ...(by("gain", 0.1) && by("gain", 3) ? [["Volume does not matter", `Turning the sound down to a tenth or up three times gave AUROC ${by("gain", 0.1).auroc.toFixed(2)} and ${by("gain", 3).auroc.toFixed(2)}: each spectrogram is standardized before the network sees it.`]] : []),
+    [`Two sites? ${pair.best_pair_by_cv.replace(" + ", " and ")}`, `Chosen on cross-validation, then checked on test: AUROC ${pair.best_pair_test.auroc.toFixed(2)} with only these two sites, against ${clean.auroc.toFixed(2)} with all four.`],
+  ].map(([b, s]) => `<div class="rule"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("hwreq").textContent = `What a home-made device must do, from the stress test: keep room noise at least 10 dB below the heart sounds, pass sound up to at least 500 Hz (losing the lows below 300 Hz was tolerated, losing the highs above 300 Hz was not), avoid strong mains hum, and record 20 s per site.`;
+}
+$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; fam = b.dataset.k; renderStress(); });
+function drawStress() {
+  const svg = $("stressSvg"), W = svg.clientWidth, H = svg.clientHeight, C = RES.stress.conditions, clean = C[0];
+  let d = C.filter(c => c.kind === fam);
+  if (["white", "pink", "hum"].includes(fam)) d = [{...clean, label: "clean"}, ...d.sort((a, b) => b.value - a.value).map(c => ({...c, label: `${c.value} dB`}))];
+  else if (fam === "highpass") d = [{...clean, label: "none"}, ...d.sort((a, b) => a.value - b.value).map(c => ({...c, label: `${c.value} Hz`}))];
+  else if (fam === "lowpass") d = [{...clean, label: "none"}, ...d.sort((a, b) => b.value - a.value).map(c => ({...c, label: `${c.value} Hz`}))];
+  else if (fam === "gain") d = [...d.filter(c => c.value < 1), {...clean, label: "×1"}, ...d.filter(c => c.value > 1)].sort((a, b) => (a.value ?? 1) - (b.value ?? 1)).map(c => c.label ? c : {...c, label: `×${c.value}`});
+  else if (fam === "length") d = [...d.sort((a, b) => a.value - b.value).map(c => ({...c, label: `${c.value} s`})), {...clean, label: "full"}];
+  else d = [{...clean, label: "all four"}, ...d.map(c => ({...c, label: c.condition.replace("Only ", "")}))];
+  const m = {l: 44, r: 16, t: 18, b: 44}, iw = W - m.l - m.r, ih = H - m.t - m.b, X = i => m.l + (d.length === 1 ? iw / 2 : i * iw / (d.length - 1)), Y = v => m.t + (1 - v) * ih;
+  let out = [0, .25, .5, .75, 1].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${pct(v)}</text>`).join("");
+  const series = [["sensitivity", "var(--red)", "Murmurs caught"], ["specificity", "var(--spec)", "No-murmur cleared"], ["rerecord_rate", "var(--amber)", "Asked to re-record"]];
+  series.forEach(([k, col, nm], si) => {
+    out += `<polyline points="${d.map((c, i) => `${X(i).toFixed(1)},${Y(c[k]).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="${si === 2 ? 1.5 : 2.5}" ${si === 2 ? 'stroke-dasharray="5 4"' : ""}/>`;
+    d.forEach((c, i) => { out += `<circle cx="${X(i)}" cy="${Y(c[k])}" r="${si === 2 ? 4 : 6}" fill="${col}" stroke="var(--bg)" stroke-width="2" data-tip="${esc(c.condition)}: ${nm.toLowerCase()} ${pct(c[k], 1)}, AUROC ${c.auroc.toFixed(2)}"/>`; });
+  });
+  d.forEach((c, i) => { out += `<text x="${X(i)}" y="${H - m.b + 20}" text-anchor="middle">${esc(W < 520 && i % 2 ? "" : c.label)}</text>`; });
+  svg.innerHTML = out;
+  $("stressNote").textContent = `Locked test set, frozen line ${RULE.tau.toFixed(2)}. Hover a point for the exact value and AUROC.`;
+}
+new ResizeObserver(() => { if (RES && RES.stress) drawStress(); }).observe($("stressSvg"));
+
+// ---------- four datasets ----------
+function renderTransport() {
+  const T2 = RES.transport; if (!T2) { $("map4").hidden = true; return; }
+  const pb = RES.pascal["set B, digital stethoscope"], pa = RES.pascal["set A, iPhone app"], ex = RES.external;
+  $("tsub").textContent = `The same weights and the same refer line everywhere, no retraining. Red rows have murmur labels, green has echo-confirmed valve disease, grey has "any abnormal heart". 0.5 is a coin toss. Hover a dot for its interval.`;
+  $("tread").innerHTML = [
+    ["Same device family, new children: it works as is", `PASCAL B, recorded with the DigiScope stethoscope at a hospital in Recife in 2011: AUROC ${pb.auroc.toFixed(2)}, and the frozen line caught ${pb.tp} of ${pb.tp + pb.fn} murmurs while clearing ${pb.tn} of ${pb.tn + pb.fp} normal recordings. It comes from the same hospital network as CirCor, so this is a newer, separate sample rather than a fully independent one.`],
+    ["New stethoscope, adults, Dhaka: ranking holds, line must move", `AUROC ${ex.main.auroc.toFixed(2)} on echo-confirmed valve disease; the frozen line caught ${ex.main.tp} of ${ex.disease_patients}, a locally re-set line ${ex.local_calibration_cv.target_80.tp} of ${ex.disease_patients}.`],
+    ["A phone app held on the chest: it does not work", `PASCAL A, recorded by the public with an iPhone app: AUROC ${pa.auroc.toFixed(2)} (interval ${pa.auroc_ci[0].toFixed(2)} to ${pa.auroc_ci[1].toFixed(2)}), and only ${pa.tp} of ${pa.tp + pa.fn} murmurs caught at the frozen line. Hridoy must not be used with phone-app recordings.`],
+    ["Any abnormal heart, mixed devices: weak", `PhysioNet 2016, ${T2[3].n}: AUROC ${T2[3].auroc.toFixed(2)}. Many abnormal hearts there make no murmur, and on one of the six databases (f) it was worse than a coin toss. A murmur detector is not a general heart test.`],
+  ].map(([b, t2]) => `<div><b>${esc(b)}</b><span>${esc(t2)}</span></div>`).join("");
+  drawForest();
+}
+function drawForest() {
+  const T2 = RES.transport, svg = $("forest"), W = svg.clientWidth, H = svg.clientHeight; if (!T2 || !W) return;
+  const lab = W < 520 ? 150 : 250, m = {l: lab, r: 50, t: 10, b: 34}, X = v => m.l + (v - 0.3) / 0.7 * (W - m.l - m.r), rh = (H - m.t - m.b) / T2.length;
+  let out = [0.3, 0.5, 0.7, 0.9, 1].map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--line)" ${v === 0.5 ? 'stroke-dasharray="4 4"' : ""}/><text x="${X(v)}" y="${H - 12}" text-anchor="middle">${v}</text>`).join("");
+  T2.forEach((r, i) => { const y = m.t + rh * (i + .5), sub = r.name.startsWith("PhysioNet 2016 database"), col = r.task === "murmur" ? "var(--red)" : r.task.startsWith("valve") ? "var(--bd)" : "var(--ink2)";
+    const name = sub ? "  database " + r.name.slice(-1) : r.name.replace(" (", "\u00a0(");
+    out += `<text x="${m.l - 10}" y="${y + 4}" text-anchor="end" style="fill:var(--ink);${sub ? "" : "font-weight:700"}">${esc(W < 520 ? name.split("\u00a0")[0] : name)}</text>
+      <line x1="${X(Math.max(.3, r.ci[0]))}" x2="${X(Math.min(1, r.ci[1]))}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="${sub ? 1.5 : 3}"/>
+      <circle cx="${X(r.auroc)}" cy="${y}" r="${sub ? 4 : 7}" fill="${col}" stroke="var(--bg)" stroke-width="2" data-tip="${esc(r.name)}: AUROC ${r.auroc.toFixed(3)} (${r.ci[0].toFixed(2)} to ${r.ci[1].toFixed(2)}), ${esc(r.n)}"/>
+      <text x="${W - m.r + 8}" y="${y + 4}">${r.auroc.toFixed(2)}</text>`; });
+  svg.innerHTML = out;
+}
+new ResizeObserver(() => { if (RES) { drawForest(); drawDca(); } }).observe($("forest"));
+function drawDca() {
+  const cal = RES.calib, svg = $("dca"), W = svg.clientWidth, H = svg.clientHeight; if (!cal || !W) return;
+  const d = cal.decision_curve, m = {l: 40, r: 12, t: 10, b: 34}, maxY = cal.prevalence + .02, X = v => m.l + (v - .02) / .58 * (W - m.l - m.r), Y = v => m.t + (1 - (Math.max(-.04, v) + .04) / (maxY + .04)) * (H - m.t - m.b);
+  const line = (k, col, w, dash) => `<polyline points="${d.map(p => `${X(p.pt).toFixed(1)},${Y(p[k]).toFixed(1)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash ? 'stroke-dasharray="5 4"' : ""}/>`;
+  let out = [0, .1, .2].map(v => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`).join("");
+  out += [.1, .2, .3, .4, .5, .6].map(v => `<text x="${X(v)}" y="${H - 14}" text-anchor="middle">${pct(v)}</text>`).join("");
+  out += line("refer_everyone", "var(--ink2)", 1.5, true) + line("random_forest", "var(--amber)", 2) + line("hridoy", "var(--red)", 3);
+  const last = d[d.length - 1];
+  out += `<text x="${X(last.pt) - 4}" y="${Y(last.hridoy) - 8}" text-anchor="end" style="fill:var(--red);font-weight:700">Hridoy</text><text x="${X(last.pt) - 4}" y="${Y(last.random_forest) - 8}" text-anchor="end" style="fill:var(--amber);font-weight:700">Random forest</text><text x="${X(.16)}" y="${Y(.02)}" style="fill:var(--ink2)">Refer everyone</text>`;
+  svg.innerHTML = out;
+  $("dcaNote").textContent = `Net benefit on the locked test set (decision-curve analysis). Hridoy is above both "refer everyone" and the baseline for every threshold probability from ${pct(cal.hridoy_best_range[0])} to ${pct(cal.hridoy_best_range[1])}. Probabilities come from Platt scaling fitted on cross-validation only; calibration error on test ${cal.ece_calibrated.toFixed(3)}.`;
+}
+
+// ---------- start ----------
+(async () => {
+  try {
+    const get = async n => { const r = await fetch(n); if (!r.ok) throw new Error(n); return r.json(); };
+    const [m, ex, res, par, saf] = await Promise.all([get("model.json"), get("examples.json"), get("results.json"), get("parity.json").catch(() => null), get("safety.json").catch(() => null)]);
+    MODEL = Hridoy.loadModel(m); EXAMPLES = ex; RES = res; SAFETY = saf; RULE = {tau: res.rule.tau_cnn, q_gate: res.rule.q_gate};
+    $("st").style.left = pct(RULE.tau); $("qt").style.left = pct(RULE.q_gate);
+    if (par) $("parity").textContent = `largest score difference ${par.max_abs_score_diff.toExponential(1)} over ${par.recordings} recordings`;
+    const dot = {Refer: "var(--red)", "Re-record": "var(--amber)", "No murmur found": "var(--green)"};
+    renderEx();
+    $("ex").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) showExample(+b.dataset.i); });
+    $("thr").value = RULE.tau;
+    renderEvidence(); renderSafety(); renderTransport(); drawDca(); renderDhaka(); renderStress(); updateExplorer(); applyLang();
+    if (RES.pascal) { const pa = RES.pascal["set A, iPhone app"]; $("hwphone").textContent = `And one warning from real data: recordings made by the public with an iPhone stethoscope app (PASCAL A) gave AUROC ${pa.auroc.toFixed(2)} and only ${pa.tp} of ${pa.tp + pa.fn} murmurs caught. A phone microphone alone, held on the chest, is not enough.`; }
+    showExample(0);
+  } catch (e) { console.error(e); $("why").textContent = "Could not load the model files. Open this page from a web server (GitHub Pages works)."; }
+})();
+}
+</script>
+</body>
+</html>

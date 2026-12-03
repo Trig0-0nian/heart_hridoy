@@ -1,0 +1,156 @@
+[
+ {
+  "name": "CirCor locked test (Brazil, children)",
+  "group": "internal",
+  "task": "murmur",
+  "device": "CirCor electronic stethoscope",
+  "auroc": 0.915964240102171,
+  "ci": [
+   0.8546996124031008,
+   0.9682386716325263
+  ],
+  "n": "219 children",
+  "sensitivity": 0.8666666666666667,
+  "specificity": 0.8793103448275862
+ },
+ {
+  "name": "PASCAL B (Recife, children, 2011)",
+  "group": "same device family",
+  "task": "murmur",
+  "device": "DigiScope digital stethoscope",
+  "auroc": 0.9442434210526316,
+  "ci": [
+   0.9148327733778397,
+   0.9695771767171458
+  ],
+  "n": "415 recordings",
+  "sensitivity": 0.9052631578947369,
+  "specificity": 0.8375
+ },
+ {
+  "name": "BMD-HS (Dhaka, mostly adults)",
+  "group": "new device and population",
+  "task": "valve disease (echo)",
+  "device": "different digital stethoscope",
+  "auroc": 0.9304871373836893,
+  "ci": [
+   0.8752687035395212,
+   0.9737331947865354
+  ],
+  "n": "108 patients",
+  "sensitivity": 0.3218390804597701,
+  "specificity": 1.0
+ },
+ {
+  "name": "PhysioNet 2016, all six databases",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 0.6858129790495657,
+  "ci": [
+   0.6616987707558075,
+   0.7084170057843984
+  ],
+  "n": "3240 recordings",
+  "sensitivity": 0.24661654135338346,
+  "specificity": 0.9580582524271845
+ },
+ {
+  "name": "PhysioNet 2016 database a",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 0.629697927643133,
+  "ci": [
+   0.576069278679169,
+   0.6823385860685262
+  ],
+  "n": "409 recordings",
+  "sensitivity": 0.1643835616438356,
+  "specificity": 1.0
+ },
+ {
+  "name": "PhysioNet 2016 database b",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 0.7841022319649263,
+  "ci": [
+   0.7253098028331252,
+   0.839538900717
+  ],
+  "n": "490 recordings",
+  "sensitivity": 0.4423076923076923,
+  "specificity": 0.9740932642487047
+ },
+ {
+  "name": "PhysioNet 2016 database c",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 1.0,
+  "ci": [
+   1.0,
+   1.0
+  ],
+  "n": "31 recordings",
+  "sensitivity": 0.625,
+  "specificity": 1.0
+ },
+ {
+  "name": "PhysioNet 2016 database d",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 0.7023809523809523,
+  "ci": [
+   0.5476190476190477,
+   0.8360217506631299
+  ],
+  "n": "55 recordings",
+  "sensitivity": 0.21428571428571427,
+  "specificity": 1.0
+ },
+ {
+  "name": "PhysioNet 2016 database e",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 0.7298068174841061,
+  "ci": [
+   0.6946341678978306,
+   0.7656199950105401
+  ],
+  "n": "2141 recordings",
+  "sensitivity": 0.12568306010928962,
+  "specificity": 0.9836567926455567
+ },
+ {
+  "name": "PhysioNet 2016 database f",
+  "group": "mixed devices",
+  "task": "abnormal heart (any)",
+  "device": "various",
+  "auroc": 0.4022058823529412,
+  "ci": [
+   0.2892123159979602,
+   0.5121642559326489
+  ],
+  "n": "114 recordings",
+  "sensitivity": 0.7647058823529411,
+  "specificity": 0.175
+ },
+ {
+  "name": "PASCAL A (public, iPhone app)",
+  "group": "phone app",
+  "task": "murmur",
+  "device": "iStethoscope Pro iPhone app",
+  "auroc": 0.6802656546489564,
+  "ci": [
+   0.5390460874408244,
+   0.8065134099616857
+  ],
+  "n": "65 recordings",
+  "sensitivity": 0.11764705882352941,
+  "specificity": 0.9354838709677419
+ }
+]

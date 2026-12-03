@@ -1,0 +1,707 @@
+Patient ID,score,quality,n_recordings,Murmur,Outcome,Age,Campaign,Systolic murmur grading,Diastolic murmur grading,Most audible location,decision
+2530,0.0995,0.4458,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+9979,0.9998,0.7716,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+9983,0.1657,0.3649,4,Unknown,Abnormal,Child,CC2015,,,,No murmur found
+14241,0.9909,0.3685,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+14998,0.1248,0.6798,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+23625,0.5245,0.585,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+24160,0.2943,0.5307,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+29045,0.9998,0.772,4,Present,Abnormal,Child,CC2015,II/VI,,TV,Refer
+33151,0.7007,0.6058,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+36327,0.5471,0.4332,4,Present,Abnormal,Adolescent,CC2015,I/VI,,TV,Refer
+38337,0.8656,0.5555,2,Absent,Abnormal,Child,CC2015,,,,Refer
+39043,0.0823,0.3735,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+39403,0.3816,0.4949,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+39456,0.2702,0.5276,3,Unknown,Abnormal,Child,CC2015,,,,No murmur found
+40058,0.1749,0.6152,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+43852,0.3445,0.8299,4,Absent,Normal,Child,CC2015,,,,No murmur found
+45843,0.9992,0.7235,4,Present,Abnormal,Adolescent,CC2015,I/VI,,MV,Refer
+46065,0.9998,0.5313,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+46579,0.9935,0.792,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+46778,0.9722,0.3385,1,Present,Abnormal,Adolescent,CC2015,I/VI,I/IV,MV,Refer
+49561,0.507,0.3885,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49562,0.3379,0.5264,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49572,0.6686,0.5452,3,Present,Normal,Child,CC2014,I/VI,,MV,Refer
+49574,1.0,0.6397,4,Present,Abnormal,Child,CC2014,III/VI,,TV,Refer
+49577,0.1444,0.5423,4,Absent,Normal,Child,CC2014,,,,No murmur found
+49585,0.2929,0.6529,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49598,0.3129,0.4705,2,Absent,Normal,Child,CC2014,,,,No murmur found
+49607,0.5156,0.3738,1,Unknown,Abnormal,Infant,CC2014,,,,No murmur found
+49610,0.2254,0.429,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49618,0.7998,0.4632,2,Unknown,Abnormal,Infant,CC2014,,,,Refer
+49622,0.7102,0.4665,2,Absent,Abnormal,Infant,CC2014,,,,Refer
+49627,0.9948,0.5693,4,Present,Abnormal,Child,CC2014,III/VI,,MV,Refer
+49630,0.6701,0.4619,4,Present,Abnormal,Adolescent,CC2014,I/VI,,TV,Refer
+49631,0.3793,0.4167,2,Absent,Normal,Child,CC2014,,,,No murmur found
+49638,0.3825,0.5931,3,Unknown,Abnormal,Child,CC2014,,,,No murmur found
+49641,0.0401,0.6919,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49653,0.093,0.3872,4,Absent,Normal,Adolescent,CC2014,,,,No murmur found
+49659,0.4167,0.3323,4,Absent,Abnormal,Child,CC2014,,,,Re-record
+49661,0.3122,0.3232,2,Absent,Normal,Child,CC2014,,,,Re-record
+49669,0.6519,0.3722,2,Unknown,Abnormal,Infant,CC2014,,,,Refer
+49687,0.3685,0.689,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49704,0.1355,0.5185,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+49719,0.2474,0.5608,4,Absent,Normal,Child,CC2014,,,,No murmur found
+49729,0.0849,0.52,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49735,0.2052,0.6137,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49745,0.1355,0.602,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49748,0.9726,0.4238,6,Present,Abnormal,Adolescent,CC2014,I/VI,,TV,Refer
+49751,0.9428,0.2627,4,Present,Abnormal,Child,CC2014,I/VI,,PV,Refer
+49754,0.9871,0.7635,4,Present,Abnormal,Child,CC2014,III/VI,,PV,Refer
+49761,0.6468,0.6856,2,Unknown,Abnormal,Infant,CC2014,,,,Refer
+49776,0.1844,0.5593,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49808,0.1517,0.3933,3,Absent,Normal,Child,CC2014,,,,No murmur found
+49821,0.9964,0.6738,4,Present,Abnormal,Child,CC2014,III/VI,,MV,Refer
+49824,0.9975,0.82,3,Present,Abnormal,Infant,CC2014,I/VI,I/IV,PV,Refer
+49838,0.9956,0.5865,1,Present,Abnormal,Child,CC2014,I/VI,,MV,Refer
+49842,0.7169,0.3668,4,Absent,Abnormal,Child,CC2014,,,,Refer
+49850,0.4867,0.4092,2,Present,Abnormal,Child,CC2014,I/VI,,MV,No murmur found
+49853,0.104,0.8712,4,Absent,Normal,Child,CC2014,,,,No murmur found
+49854,0.2042,0.4201,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49873,0.1715,0.7131,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+49876,0.052,0.8144,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49897,1.0,0.8169,4,Present,Normal,Child,CC2014,III/VI,,PV,Refer
+49900,1.0,0.7567,2,Present,Abnormal,Infant,CC2014,I/VI,,MV,Refer
+49930,0.1724,0.8052,4,Absent,Normal,,CC2014,,,,No murmur found
+49946,0.408,0.3823,3,Absent,Abnormal,,CC2014,,,,No murmur found
+49952,0.2141,0.7055,5,Absent,Normal,,CC2014,,,,No murmur found
+49959,0.2601,0.5898,2,Absent,Normal,Child,CC2014,,,,No murmur found
+49960,0.3381,0.685,4,Absent,Normal,,CC2014,,,,No murmur found
+49963,0.8171,0.593,4,Absent,Abnormal,Adolescent,CC2014,,,,Refer
+49966,0.9769,0.6463,1,Present,Abnormal,Child,CC2014,I/VI,,MV,Refer
+49968,0.1988,0.4048,3,Absent,Normal,,CC2014,,,,No murmur found
+49969,0.0874,0.5617,1,Absent,Normal,Infant,CC2014,,,,No murmur found
+49970,0.2217,0.5165,2,Absent,Normal,Child,CC2014,,,,No murmur found
+49974,0.079,0.3742,4,Absent,Normal,Child,CC2014,,,,No murmur found
+49979,0.3159,0.2392,1,Absent,Normal,Child,CC2014,,,,Re-record
+49980,0.1464,0.736,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+49986,0.3049,0.4522,2,Absent,Normal,Adolescent,CC2014,,,,No murmur found
+49988,0.325,0.5308,4,Absent,Normal,Child,CC2014,,,,No murmur found
+49989,1.0,0.5364,2,Present,Abnormal,Child,CC2014,I/VI,,PV,Refer
+49994,0.9996,0.6556,4,Present,Abnormal,Child,CC2014,III/VI,,PV,Refer
+49995,0.191,0.4876,4,Absent,Normal,Child,CC2014,,,,No murmur found
+49998,0.178,0.6831,3,Absent,Normal,,CC2014,,,,No murmur found
+49999,0.3488,0.3794,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50005,0.3237,0.4862,1,Absent,Normal,Infant,CC2014,,,,No murmur found
+50006,0.3923,0.4798,2,Absent,Normal,Infant,CC2014,,,,No murmur found
+50008,0.1294,0.5102,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50017,0.3088,0.6161,4,Absent,Normal,Adolescent,CC2014,,,,No murmur found
+50018,0.2332,0.588,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50023,0.3673,0.5748,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50027,0.1826,0.3781,2,Absent,Normal,Child,CC2014,,,,No murmur found
+50029,0.1755,0.8123,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50030,0.4155,0.2355,3,Unknown,Abnormal,Child,CC2014,,,,Re-record
+50032,0.0461,0.4529,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50034,0.1164,0.5231,2,Absent,Normal,Infant,CC2014,,,,No murmur found
+50037,0.4538,0.4876,2,Absent,Normal,Infant,CC2014,,,,No murmur found
+50043,0.4611,0.4786,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50047,0.5077,0.5655,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50054,0.9947,0.611,4,Present,Abnormal,Child,CC2014,I/VI,,MV,Refer
+50056,0.9995,0.6453,4,Present,Abnormal,Child,CC2014,III/VI,,PV,Refer
+50057,0.7099,0.31,3,Absent,Normal,Child,CC2014,,,,Refer
+50061,0.2026,0.8127,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50066,0.1063,0.6461,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50067,0.1016,0.5316,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50070,0.1587,0.4985,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50074,0.1449,0.5048,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50076,0.6144,0.6186,4,Absent,Abnormal,Child,CC2014,,,,Refer
+50077,0.2874,0.3189,1,Absent,Normal,Child,CC2014,,,,Re-record
+50078,0.1205,0.4094,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50079,0.2523,0.4902,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50080,0.1843,0.7354,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50085,0.0867,0.5944,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50086,0.1299,0.7955,3,Absent,Normal,,CC2014,,,,No murmur found
+50089,0.3132,0.3708,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50096,0.3908,0.7057,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50100,0.1767,0.4506,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50103,0.119,0.6275,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50104,0.1937,0.5553,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50105,0.5463,0.3113,3,Absent,Normal,Child,CC2014,,,,Refer
+50109,0.2233,0.6235,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50111,0.2742,0.756,4,Absent,Abnormal,,CC2014,,,,No murmur found
+50113,0.1625,0.415,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50116,0.2951,0.4312,4,Unknown,Normal,Child,CC2014,,,,No murmur found
+50117,0.1319,0.506,3,Absent,Normal,Adolescent,CC2014,,,,No murmur found
+50118,0.7985,0.5573,3,Present,Normal,Child,CC2014,I/VI,,PV,Refer
+50119,0.0884,0.328,1,Absent,Normal,,CC2014,,,,Re-record
+50121,0.0439,0.7031,2,Absent,Normal,Child,CC2014,,,,No murmur found
+50122,0.0601,0.5752,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50126,0.2363,0.65,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50127,0.9281,0.736,4,Present,Abnormal,Child,CC2014,I/VI,,TV,Refer
+50128,0.3533,0.6055,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50129,0.5284,0.628,4,Present,Normal,Child,CC2014,II/VI,,TV,Refer
+50133,0.4152,0.3558,1,Absent,Normal,Infant,CC2014,,,,No murmur found
+50136,0.9989,0.822,2,Present,Abnormal,Infant,CC2014,I/VI,,AV,Refer
+50138,0.8904,0.5875,2,Present,Normal,Child,CC2014,I/VI,,MV,Refer
+50142,0.533,0.4912,2,Absent,Normal,Child,CC2014,,,,Refer
+50143,0.0574,0.3212,2,Absent,Normal,Child,CC2014,,,,Re-record
+50146,0.2754,0.3558,1,Absent,Normal,Infant,CC2014,,,,No murmur found
+50150,0.9978,0.7007,4,Present,Abnormal,Child,CC2014,I/VI,,TV,Refer
+50151,0.0466,0.4832,1,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50152,0.8105,0.415,2,Unknown,Abnormal,Infant,CC2014,,,,Refer
+50155,0.0837,0.4865,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50159,0.1021,0.5222,3,Present,Abnormal,Adolescent,CC2014,I/VI,,MV,No murmur found
+50160,0.5972,0.3247,3,Absent,Normal,Child,CC2014,,,,Refer
+50161,0.219,0.5266,3,Present,Abnormal,Child,CC2014,I/VI,,TV,No murmur found
+50164,0.0823,0.5309,3,Absent,Normal,Adolescent,CC2014,,,,No murmur found
+50165,0.094,0.573,3,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50166,0.3586,0.6486,1,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50168,0.23,0.3657,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50204,0.3735,0.6678,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50206,0.1684,0.2991,3,Absent,Abnormal,Child,CC2014,,,,Re-record
+50207,0.4922,0.4359,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50209,0.999,0.8521,4,Present,Abnormal,Child,CC2014,III/VI,,PV,Refer
+50213,0.1024,0.6679,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50217,0.217,0.3188,2,Unknown,Abnormal,Adolescent,CC2014,,,,Re-record
+50218,0.1868,0.61,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50219,0.6453,0.3671,3,Absent,Abnormal,Infant,CC2014,,,,Refer
+50220,1.0,0.6903,2,Present,Abnormal,Child,CC2014,I/VI,,AV,Refer
+50222,0.0396,0.4808,2,Absent,Normal,,CC2014,,,,No murmur found
+50225,0.2223,0.668,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50229,0.9984,0.7773,4,Present,Abnormal,Child,CC2014,III/VI,,PV,Refer
+50230,0.1871,0.7953,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50231,0.0594,0.7546,4,Absent,Normal,Adolescent,CC2014,,,,No murmur found
+50233,0.9998,0.8371,4,Present,Abnormal,Child,CC2014,III/VI,,MV,Refer
+50238,0.9827,0.379,4,Present,Abnormal,Adolescent,CC2014,II/VI,II/IV,MV,Refer
+50239,0.5761,0.7262,4,Absent,Normal,Child,CC2014,,,,Refer
+50241,0.2962,0.5565,1,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50244,0.5348,0.6846,4,Absent,Abnormal,Adolescent,CC2014,,,,Refer
+50247,0.2399,0.4937,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50248,0.2657,0.184,1,Unknown,Abnormal,Child,CC2014,,,,Re-record
+50250,0.3234,0.574,5,Absent,Normal,Child,CC2014,,,,No murmur found
+50251,0.6296,0.7014,2,Absent,Normal,Child,CC2014,,,,Refer
+50255,0.4836,0.4893,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50256,0.4711,0.3725,4,Present,Normal,Child,CC2014,I/VI,,TV,No murmur found
+50258,0.8246,0.5161,3,Present,Normal,Child,CC2014,I/VI,,TV,Refer
+50261,0.1107,0.6373,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50263,0.6976,0.5008,5,Absent,Normal,Child,CC2014,,,,Refer
+50264,0.1078,0.5325,2,Absent,Normal,Child,CC2014,,,,No murmur found
+50271,0.1376,0.5144,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50272,0.162,0.2047,4,Absent,Normal,Adolescent,CC2014,,,,Re-record
+50273,0.1686,0.6313,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50275,0.1082,0.3551,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50278,0.0727,0.3481,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50280,0.9261,0.603,3,Present,Abnormal,Child,CC2014,I/VI,,PV,Refer
+50281,0.184,0.5129,3,Absent,Abnormal,,CC2014,,,,No murmur found
+50284,0.0816,0.5814,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50285,0.7715,0.6309,1,Present,Abnormal,Infant,CC2014,I/VI,,MV,Refer
+50289,0.9275,0.2717,4,Present,Abnormal,Child,CC2014,I/VI,,PV,Refer
+50291,0.4948,0.5255,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50295,0.3181,0.5661,4,Absent,Abnormal,,CC2014,,,,No murmur found
+50296,0.1538,0.4994,4,Absent,Abnormal,,CC2014,,,,No murmur found
+50297,0.3551,0.6131,4,Absent,Abnormal,,CC2014,,,,No murmur found
+50298,0.1527,0.375,3,Absent,Normal,,CC2014,,,,No murmur found
+50299,0.1285,0.5957,4,Absent,Normal,,CC2014,,,,No murmur found
+50300,0.2208,0.5222,2,Unknown,Abnormal,Infant,CC2014,,,,No murmur found
+50303,0.1902,0.4778,3,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50304,0.0849,0.514,1,Unknown,Normal,Child,CC2014,,,,No murmur found
+50306,0.0731,0.6962,4,Absent,Abnormal,Adolescent,CC2014,,,,No murmur found
+50311,0.104,0.352,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50314,0.7182,0.7659,4,Absent,Abnormal,Child,CC2014,,,,Refer
+50316,0.1299,0.309,2,Absent,Normal,Infant,CC2014,,,,Re-record
+50317,0.1667,0.6384,3,Absent,Normal,,CC2014,,,,No murmur found
+50318,0.1869,0.5496,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50319,0.9953,0.4915,4,Present,Abnormal,Child,CC2014,I/VI,,TV,Refer
+50321,0.6341,0.4521,4,Absent,Abnormal,Infant,CC2014,,,,Refer
+50323,0.6629,0.5288,4,Absent,Abnormal,Child,CC2014,,,,Refer
+50325,0.2229,0.644,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50330,0.6843,0.4715,2,Unknown,Abnormal,Infant,CC2014,,,,Refer
+50331,0.9981,0.6535,4,Present,Abnormal,Child,CC2014,III/VI,,PV,Refer
+50332,0.885,0.4426,2,Present,Abnormal,Infant,CC2014,I/VI,,AV,Refer
+50334,0.0936,0.4614,4,Absent,Normal,,CC2014,,,,No murmur found
+50335,0.2454,0.7268,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50336,0.1055,0.661,3,Absent,Normal,,CC2014,,,,No murmur found
+50337,0.0793,0.491,3,Absent,Normal,,CC2014,,,,No murmur found
+50339,0.0306,0.5346,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50341,0.5817,0.4997,2,Absent,Abnormal,Infant,CC2014,,,,Refer
+50342,0.365,0.3245,2,Absent,Abnormal,Child,CC2014,,,,Re-record
+50343,0.09,0.652,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50348,0.3326,0.458,5,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50349,0.2121,0.3075,4,Absent,Normal,,CC2014,,,,Re-record
+50350,0.204,0.4686,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50352,0.1556,0.5853,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50375,0.0644,0.5481,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50379,0.2152,0.5553,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50384,0.1243,0.6711,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50385,0.1384,0.5895,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50388,0.0619,0.7918,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50393,0.1621,0.4504,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50620,0.8817,0.5013,2,Absent,Normal,,CC2014,,,,Refer
+50621,0.5529,0.63,1,Absent,Abnormal,Infant,CC2014,,,,Refer
+50624,0.5876,0.5053,4,Absent,Abnormal,Child,CC2014,,,,Refer
+50626,0.1855,0.3486,2,Unknown,Abnormal,Child,CC2014,,,,No murmur found
+50628,0.2198,0.4433,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50629,0.9996,0.7803,2,Present,Abnormal,Infant,CC2014,I/VI,,MV,Refer
+50631,0.4439,0.5069,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50636,0.21,0.4644,2,Unknown,Abnormal,Neonate,CC2014,,,,No murmur found
+50639,0.0881,0.4889,2,Absent,Normal,Child,CC2014,,,,No murmur found
+50641,0.1956,0.4315,3,Absent,Normal,Child,CC2014,,,,No murmur found
+50645,0.2049,0.5462,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50646,0.3634,0.5387,2,Absent,Normal,Infant,CC2014,,,,No murmur found
+50647,0.0831,0.5026,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50652,0.1337,0.5537,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50655,0.1735,0.4717,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50657,0.1437,0.7654,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50658,0.1833,0.5476,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50659,0.078,0.7378,4,Absent,Abnormal,Adolescent,CC2014,,,,No murmur found
+50661,0.3399,0.4247,2,Absent,Normal,Infant,CC2014,,,,No murmur found
+50668,0.303,0.479,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50676,0.9711,0.6469,4,Present,Normal,Child,CC2014,II/VI,,TV,Refer
+50677,0.2314,0.3928,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50678,0.0978,0.3464,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50680,0.3137,0.6046,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50689,0.0555,0.5695,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50690,0.2722,0.396,5,Absent,Abnormal,Adolescent,CC2014,,,,No murmur found
+50693,0.0475,0.7461,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50707,0.2084,0.6528,3,Absent,Normal,,CC2014,,,,No murmur found
+50708,0.4861,0.5021,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50713,0.0939,0.2635,4,Absent,Normal,Child,CC2014,,,,Re-record
+50720,0.3589,0.6703,2,Absent,Abnormal,Infant,CC2014,,,,No murmur found
+50721,0.1741,0.8414,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50723,0.5881,0.6769,4,Absent,Abnormal,Adolescent,CC2014,,,,Refer
+50725,0.3297,0.5035,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50727,0.041,0.6622,2,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50729,0.1274,0.6905,2,Absent,Normal,Child,CC2014,,,,No murmur found
+50731,0.8183,0.7578,3,Absent,Normal,,CC2014,,,,Refer
+50732,0.1909,0.4442,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50735,0.7517,0.4526,4,Present,Normal,Child,CC2014,I/VI,,MV,Refer
+50736,0.6966,0.5759,3,Present,Abnormal,Child,CC2014,I/VI,,PV,Refer
+50737,0.2257,0.5268,3,Absent,Normal,,CC2014,,,,No murmur found
+50738,0.0835,0.7189,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50740,0.0667,0.684,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50744,0.4089,0.6012,4,Present,Abnormal,Child,CC2014,I/VI,,TV,No murmur found
+50746,0.7573,0.4675,4,Present,Abnormal,Child,CC2014,I/VI,,MV,Refer
+50747,0.1097,0.5745,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50748,0.7349,0.6521,2,Absent,Normal,Infant,CC2014,,,,Refer
+50749,0.0697,0.8455,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50751,0.3311,0.6596,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50756,0.168,0.5302,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50757,0.9363,0.6068,4,Present,Normal,Child,CC2014,I/VI,,TV,Refer
+50758,0.3465,0.8165,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50763,0.1801,0.5756,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50766,0.1536,0.4963,4,Absent,Normal,,CC2014,,,,No murmur found
+50768,0.7402,0.4759,1,Absent,Normal,Child,CC2014,,,,Refer
+50770,0.1272,0.3631,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50773,0.5244,0.5014,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50774,0.1384,0.5605,3,Absent,Abnormal,Adolescent,CC2014,,,,No murmur found
+50776,0.1681,0.3577,1,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50782,0.1927,0.7367,6,Absent,Abnormal,,CC2014,,,,No murmur found
+50788,0.3534,0.7528,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50789,0.1116,0.544,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50793,0.2165,0.4618,3,Absent,Normal,,CC2014,,,,No murmur found
+50796,0.1816,0.3824,3,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50800,0.2196,0.4811,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50802,0.13,0.7792,5,Absent,Normal,Child,CC2014,,,,No murmur found
+50805,0.1831,0.6776,3,Absent,Normal,,CC2014,,,,No murmur found
+50807,0.1256,0.7895,4,Absent,Abnormal,Adolescent,CC2014,,,,No murmur found
+50815,0.1375,0.5961,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50818,0.1084,0.4551,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+50819,0.2868,0.6103,4,Absent,Normal,,CC2014,,,,No murmur found
+50820,0.1749,0.3468,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50822,0.5124,0.406,4,Absent,Normal,Child,CC2014,,,,No murmur found
+50826,0.178,0.4692,4,Absent,Abnormal,Child,CC2014,,,,No murmur found
+51064,0.6841,0.5112,1,Present,Normal,Infant,CC2015,I/VI,,MV,Refer
+51331,0.3236,0.4804,4,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+55945,0.9995,0.5474,4,Present,Abnormal,Infant,CC2015,II/VI,,AV,Refer
+57700,0.5617,0.4224,3,Present,Abnormal,Child,CC2015,I/VI,,PV,Refer
+57706,0.996,0.6145,4,Present,Abnormal,Child,CC2015,II/VI,,MV,Refer
+59536,0.0066,0.7001,2,Absent,Abnormal,Child,CC2015,,,,No murmur found
+61117,0.9998,0.7434,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+63456,0.1948,0.633,4,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+63581,0.1457,0.3978,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+64256,1.0,0.5814,3,Present,Abnormal,Child,CC2015,I/VI,,PV,Refer
+68175,0.7423,0.4604,4,Unknown,Abnormal,Child,CC2015,,,,Refer
+68182,0.0863,0.6915,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68186,0.2,0.3554,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68194,1.0,0.7344,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+68204,0.3804,0.6737,4,Present,Abnormal,Adolescent,CC2015,I/VI,,PV,No murmur found
+68213,0.091,0.7067,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+68222,0.4483,0.575,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68255,1.0,0.6355,4,Present,Abnormal,Child,CC2015,III/VI,,PV,Refer
+68260,0.3133,0.4696,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68279,0.178,0.3246,3,Present,Abnormal,Child,CC2015,I/VI,,PV,Re-record
+68292,0.6606,0.5985,4,Absent,Abnormal,Child,CC2015,,,,Refer
+68298,0.3518,0.5238,2,Unknown,Abnormal,Child,CC2015,,,,No murmur found
+68303,0.9999,0.835,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+68306,1.0,0.6771,4,Present,Abnormal,Child,CC2015,III/VI,,PV,Refer
+68316,0.1244,0.5036,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68318,0.5783,0.6456,4,Absent,Abnormal,Child,CC2015,,,,Refer
+68327,0.7066,0.3985,4,Absent,Abnormal,Infant,CC2015,,,,Refer
+68330,0.4517,0.6453,1,Unknown,Abnormal,Child,CC2015,,,,No murmur found
+68337,0.7263,0.7769,4,Present,Normal,Child,CC2015,II/VI,,PV,Refer
+68347,0.4506,0.5606,4,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+68363,0.9489,0.5256,2,Present,Abnormal,Child,CC2015,I/VI,,AV,Refer
+68368,0.3443,0.3368,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+68374,0.6801,0.6197,2,Present,Abnormal,Infant,CC2015,I/VI,,MV,Refer
+68394,0.2598,0.3438,2,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+68395,0.0774,0.3994,2,Absent,Normal,Child,CC2015,,,,No murmur found
+68404,0.2371,0.671,3,Absent,Normal,Child,CC2015,,,,No murmur found
+68406,0.3391,0.3382,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+68407,0.1855,0.479,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68412,0.3682,0.7803,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68413,0.3589,0.5012,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68419,0.2231,0.7377,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68423,0.9945,0.7919,4,Present,Abnormal,Child,CC2015,I/VI,,MV,Refer
+68425,0.9982,0.6691,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+68427,0.1201,0.2769,4,Absent,Normal,Adolescent,CC2015,,,,Re-record
+68432,0.9314,0.5099,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+68435,0.5073,0.6043,2,Present,Abnormal,Child,CC2015,I/VI,,AV,No murmur found
+68436,0.6112,0.7829,4,Absent,Normal,Child,CC2015,,,,Refer
+68444,0.9897,0.5847,4,Present,Abnormal,Adolescent,CC2015,II/VI,,TV,Refer
+68449,0.3026,0.524,3,Absent,Normal,Child,CC2015,,,,No murmur found
+68456,1.0,0.6786,4,Present,Abnormal,Child,CC2015,III/VI,,AV,Refer
+68460,0.3934,0.4317,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68470,0.0799,0.5519,2,Absent,Normal,Child,CC2015,,,,No murmur found
+68477,0.249,0.603,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68478,0.1263,0.4683,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68482,0.0493,0.7572,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68487,0.9998,0.6608,4,Present,Abnormal,Child,CC2015,III/VI,,MV,Refer
+68498,0.1316,0.6052,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68504,0.373,0.3033,4,Absent,Normal,Child,CC2015,,,,Re-record
+68532,0.2068,0.5614,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68556,0.0753,0.5492,2,Unknown,Abnormal,Child,CC2015,,,,No murmur found
+68560,0.999,0.8051,4,Present,Abnormal,Child,CC2015,III/VI,,PV,Refer
+68567,0.9742,0.6029,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+68576,0.9639,0.6373,2,Unknown,Abnormal,Child,CC2015,,,,Refer
+68624,0.1237,0.3621,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68632,0.2794,0.6399,3,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68646,0.1104,0.6052,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68659,0.8209,0.8311,4,Absent,Abnormal,Child,CC2015,,,,Refer
+68660,0.4973,0.6878,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68682,0.279,0.5057,4,Absent,Abnormal,Adolescent,CC2015,,,,No murmur found
+68702,0.1548,0.618,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68705,0.467,0.5435,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68737,0.0784,0.5704,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68738,0.2999,0.692,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68740,0.806,0.4067,4,Present,Abnormal,Child,CC2015,I/VI,,PV,Refer
+68741,0.167,0.3455,4,Absent,Abnormal,Adolescent,CC2015,,,,No murmur found
+68752,0.2708,0.5963,4,Absent,Normal,Child,CC2015,,,,No murmur found
+68755,0.1474,0.7257,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68756,0.0475,0.2947,3,Absent,Normal,Adolescent,CC2015,,,,Re-record
+68757,0.0743,0.7129,3,Absent,Normal,Child,CC2015,,,,No murmur found
+68796,0.3042,0.3019,4,Unknown,Normal,Child,CC2015,,,,Re-record
+68827,0.4503,0.3042,3,Absent,Abnormal,Child,CC2015,,,,Re-record
+68861,0.3854,0.4895,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68864,0.3473,0.3161,3,Unknown,Abnormal,Child,CC2015,,,,Re-record
+68886,0.0265,0.5876,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+68887,0.2548,0.4709,3,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68888,0.1859,0.5786,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68908,0.06,0.486,3,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68909,0.445,0.5408,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+68952,0.3243,0.6197,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69066,0.1536,0.6335,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69067,0.8907,0.3212,4,Unknown,Normal,Child,CC2015,,,,Refer
+69068,0.9997,0.6327,4,Present,Abnormal,Child,CC2015,II/VI,,TV,Refer
+69093,0.9989,0.7854,4,Present,Abnormal,Child,CC2015,II/VI,,TV,Refer
+69095,0.0474,0.8513,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69096,0.9479,0.7308,4,Present,Abnormal,Child,CC2015,I/VI,,PV,Refer
+69112,0.0537,0.6702,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69125,0.2077,0.4932,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69141,0.062,0.3334,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+69144,0.1751,0.3993,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+69152,0.1625,0.3069,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+69155,0.9993,0.5884,3,Present,Abnormal,Child,CC2015,I/VI,,MV,Refer
+69174,0.4573,0.5942,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69176,0.0718,0.6361,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+69188,0.4654,0.7471,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+70280,0.2608,0.5051,2,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+72283,0.8076,0.3632,3,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+72288,0.2972,0.4007,1,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+73497,0.9997,0.741,4,Present,Abnormal,Child,CC2015,III/VI,,AV,Refer
+74417,0.5581,0.6324,4,Absent,Abnormal,Infant,CC2015,,,,Refer
+74420,0.1545,0.5314,2,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+75440,0.7531,0.6026,4,Absent,Abnormal,Child,CC2015,,,,Refer
+76240,0.9987,0.5628,4,Present,Abnormal,Child,CC2015,II/VI,,TV,Refer
+76758,0.1726,0.696,1,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+78280,0.8978,0.5824,2,Present,Abnormal,Infant,CC2015,I/VI,,MV,Refer
+80348,0.0933,0.4072,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+81035,0.0039,0.7562,1,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+81297,0.1657,0.6269,4,Absent,Normal,Child,CC2015,,,,No murmur found
+81501,0.4536,0.7305,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+81638,0.3645,0.5952,2,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+82275,0.3466,0.4345,2,Absent,Normal,Infant,CC2015,,,,No murmur found
+83094,0.8745,0.6504,1,Present,Abnormal,Infant,CC2015,I/VI,,MV,Refer
+84687,0.2171,0.6059,2,Absent,Normal,Infant,CC2015,,,,No murmur found
+84690,0.9997,0.8286,3,Present,Abnormal,Child,CC2015,I/VI,,MV,Refer
+84693,0.9998,0.8364,4,Present,Abnormal,Child,CC2015,III/VI,,PV,Refer
+84696,0.7,0.6164,4,Absent,Abnormal,Child,CC2015,,,,Refer
+84697,0.6383,0.4729,4,Absent,Normal,Child,CC2015,,,,Refer
+84699,0.3513,0.6487,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84702,0.9996,0.4068,3,Present,Abnormal,Child,CC2015,II/VI,,TV,Refer
+84704,0.2234,0.2181,1,Absent,Abnormal,Adolescent,CC2015,,,,Re-record
+84706,0.4557,0.5766,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84708,0.1566,0.5295,2,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+84709,0.3727,0.6629,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84713,0.1781,0.3132,3,Absent,Abnormal,Adolescent,CC2015,,,,Re-record
+84714,0.9202,0.5414,3,Present,Abnormal,Child,CC2015,I/VI,,AV,Refer
+84718,0.9996,0.588,4,Present,Abnormal,Adolescent,CC2015,III/VI,,PV,Refer
+84720,0.2266,0.2172,1,Unknown,Abnormal,Infant,CC2015,,,,Re-record
+84721,0.1741,0.6137,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84724,0.2514,0.3102,4,Absent,Normal,Child,CC2015,,,,Re-record
+84725,0.1451,0.5171,3,Absent,Normal,Child,CC2015,,,,No murmur found
+84727,0.0814,0.4648,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84730,0.6577,0.5786,4,Present,Normal,,CC2015,I/VI,,PV,Refer
+84731,0.8241,0.5778,1,Absent,Normal,Neonate,CC2015,,,,Refer
+84733,0.2485,0.5132,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84734,0.467,0.5625,4,Absent,Abnormal,,CC2015,,,,No murmur found
+84736,0.5645,0.4443,2,Unknown,Abnormal,Infant,CC2015,,,,Refer
+84738,0.0529,0.7226,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84740,0.2508,0.5663,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84746,0.1419,0.328,1,Unknown,Normal,,CC2015,,,,Re-record
+84749,0.4584,0.6586,4,Absent,Normal,,CC2015,,,,No murmur found
+84750,0.1625,0.6841,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84754,0.2008,0.4386,3,Absent,Normal,,CC2015,,,,No murmur found
+84755,0.0814,0.4813,1,Unknown,Normal,Child,CC2015,,,,No murmur found
+84758,0.6978,0.8221,4,Absent,Normal,Adolescent,CC2015,,,,Refer
+84760,0.2071,0.7061,3,Absent,Normal,Child,CC2015,,,,No murmur found
+84761,0.2065,0.5075,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84764,0.2211,0.3,4,Absent,Normal,Child,CC2015,,,,Re-record
+84765,0.202,0.5808,4,Unknown,Normal,Child,CC2015,,,,No murmur found
+84768,0.1742,0.4215,2,Absent,Normal,Child,CC2015,,,,No murmur found
+84769,0.0997,0.5583,2,Absent,Normal,,CC2015,,,,No murmur found
+84775,0.6836,0.4242,4,Absent,Normal,Adolescent,CC2015,,,,Refer
+84776,0.0835,0.5177,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84778,0.0922,0.7565,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84780,0.9578,0.5975,4,Absent,Normal,Child,CC2015,,,,Refer
+84785,0.3866,0.3415,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84786,0.3198,0.4422,3,Present,Normal,Infant,CC2015,I/VI,,MV,No murmur found
+84790,0.2072,0.4045,1,Absent,Normal,Child,CC2015,,,,No murmur found
+84793,0.3279,0.3728,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84798,0.2539,0.5873,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84799,0.2403,0.7648,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84802,0.9819,0.737,4,Present,Normal,,CC2015,I/VI,,PV,Refer
+84803,0.2014,0.6196,4,Absent,Abnormal,,CC2015,,,,No murmur found
+84804,0.0379,0.6857,1,Absent,Normal,Neonate,CC2015,,,,No murmur found
+84807,0.6141,0.3646,2,Absent,Normal,Infant,CC2015,,,,Refer
+84808,0.3603,0.6949,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84813,0.2424,0.6602,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84814,0.0696,0.2704,2,Absent,Normal,Adolescent,CC2015,,,,Re-record
+84815,0.644,0.6549,4,Absent,Normal,Child,CC2015,,,,Refer
+84822,0.2611,0.6985,4,Absent,Normal,Infant,CC2015,,,,No murmur found
+84823,0.2409,0.3078,4,Absent,Normal,Child,CC2015,,,,Re-record
+84829,0.2233,0.6392,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84831,0.4782,0.5425,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84834,0.9995,0.4921,4,Present,Abnormal,Infant,CC2015,III/VI,,TV,Refer
+84835,0.3169,0.6569,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84838,0.1083,0.5771,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84839,0.1138,0.5466,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84840,0.9987,0.6257,2,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+84851,0.3021,0.6214,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84852,0.4586,0.3692,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84853,0.8946,0.6985,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+84854,1.0,0.8599,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+84856,0.2936,0.642,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84857,0.7413,0.425,2,Present,Abnormal,Infant,CC2015,I/VI,,MV,Refer
+84859,0.1216,0.5272,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+84864,0.999,0.5381,4,Present,Normal,Child,CC2015,III/VI,,TV,Refer
+84865,0.978,0.5394,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+84866,0.2872,0.7812,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84870,0.1565,0.4555,4,Absent,Abnormal,,CC2015,,,,No murmur found
+84874,0.0638,0.4291,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84875,0.222,0.3612,2,Unknown,Normal,Child,CC2015,,,,No murmur found
+84876,0.5913,0.6462,2,Absent,Abnormal,Infant,CC2015,,,,Refer
+84877,0.0961,0.5743,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84879,0.2291,0.7071,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84881,0.2795,0.5335,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84882,0.7947,0.4589,4,Present,Abnormal,Child,CC2015,I/VI,,PV,Refer
+84884,0.4026,0.5996,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84885,0.9834,0.2524,2,Present,Abnormal,Infant,CC2015,I/VI,,AV,Refer
+84886,0.2764,0.2315,1,Unknown,Normal,,CC2015,,,,Re-record
+84890,0.0621,0.5613,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84892,0.1208,0.4023,3,Unknown,Normal,Child,CC2015,,,,No murmur found
+84896,0.6187,0.3881,4,Present,Normal,Child,CC2015,I/VI,,MV,Refer
+84900,0.2792,0.3521,2,Unknown,Normal,Infant,CC2015,,,,No murmur found
+84917,0.0765,0.5972,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84918,0.0304,0.517,1,Absent,Normal,,CC2015,,,,No murmur found
+84919,0.3871,0.313,2,Unknown,Normal,Child,CC2015,,,,Re-record
+84920,0.0739,0.6152,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84922,0.0507,0.8399,2,Absent,Normal,Infant,CC2015,,,,No murmur found
+84928,0.0283,0.7482,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84933,0.1657,0.7103,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84934,0.7152,0.1118,1,Unknown,Abnormal,Infant,CC2015,,,,Refer
+84935,0.1774,0.3399,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84936,0.0937,0.3485,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+84939,0.1509,0.6006,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84942,0.1935,0.3424,3,Absent,Normal,Child,CC2015,,,,No murmur found
+84946,0.2236,0.4811,4,Absent,Normal,Infant,CC2015,,,,No murmur found
+84947,0.0378,0.5262,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84949,1.0,0.6245,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+84950,0.1806,0.2162,3,Unknown,Abnormal,Child,CC2015,,,,Re-record
+84952,0.0525,0.4757,3,Absent,Normal,,CC2015,,,,No murmur found
+84961,0.2435,0.4049,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84966,0.0892,0.4127,2,Absent,Normal,Infant,CC2015,,,,No murmur found
+84971,0.4054,0.5396,3,Absent,Normal,Infant,CC2015,,,,No murmur found
+84973,0.0828,0.4247,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84974,0.3239,0.3256,4,Absent,Normal,Child,CC2015,,,,Re-record
+84976,0.1799,0.6678,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84977,0.1383,0.3954,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84978,0.7945,0.6247,4,Absent,Normal,Child,CC2015,,,,Refer
+84982,0.1894,0.4935,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84984,0.3898,0.4752,2,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+84985,0.0279,0.8403,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84986,0.296,0.6577,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84987,0.0931,0.3552,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84988,0.0299,0.6028,3,Unknown,Normal,Infant,CC2015,,,,No murmur found
+84990,0.1595,0.551,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84991,0.1343,0.6492,4,Absent,Normal,Child,CC2015,,,,No murmur found
+84993,0.159,0.6927,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+84995,0.2799,0.4408,2,Unknown,Normal,Infant,CC2015,,,,No murmur found
+85000,0.4038,0.6567,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85002,1.0,0.7943,4,Present,Abnormal,Child,CC2015,III/VI,,AV,Refer
+85010,0.2263,0.4396,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85011,0.0632,0.4867,2,Absent,Normal,Infant,CC2015,,,,No murmur found
+85012,0.1355,0.4687,4,Absent,Abnormal,Adolescent,CC2015,,,,No murmur found
+85018,0.5736,0.4643,2,Absent,Abnormal,Infant,CC2015,,,,Refer
+85019,0.3184,0.3983,2,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+85020,0.8694,0.4873,4,Absent,Abnormal,Child,CC2015,,,,Refer
+85023,0.0314,0.7456,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85026,0.4036,0.5937,2,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+85027,0.1176,0.5403,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85028,0.0428,0.4044,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85029,0.1771,0.4821,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85031,0.9885,0.6792,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+85034,0.2372,0.6973,2,Absent,Abnormal,Neonate,CC2015,,,,No murmur found
+85036,0.9998,0.7779,4,Present,Abnormal,Infant,CC2015,II/VI,,TV,Refer
+85037,0.4908,0.4214,4,Present,Abnormal,Adolescent,CC2015,I/VI,,TV,No murmur found
+85038,0.4582,0.4959,4,Absent,Abnormal,Infant,CC2015,,,,No murmur found
+85042,0.8516,0.5245,4,Present,Abnormal,Infant,CC2015,I/VI,,PV,Refer
+85043,0.2757,0.4515,3,Unknown,Normal,Child,CC2015,,,,No murmur found
+85046,0.2832,0.3094,4,Absent,Normal,Child,CC2015,,,,Re-record
+85048,0.163,0.57,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+85053,0.2178,0.7982,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85055,0.954,0.2174,3,Present,Abnormal,Child,CC2015,I/VI,,PV,Refer
+85062,0.387,0.5174,4,Absent,Normal,Infant,CC2015,,,,No murmur found
+85063,0.1898,0.3476,1,Absent,Normal,Infant,CC2015,,,,No murmur found
+85064,0.0578,0.3265,4,Absent,Normal,Child,CC2015,,,,Re-record
+85066,0.2384,0.5088,1,Absent,Normal,Infant,CC2015,,,,No murmur found
+85069,0.9855,0.509,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+85076,0.0408,0.2081,2,Absent,Normal,Child,CC2015,,,,Re-record
+85077,0.0469,0.2744,4,Absent,Normal,Child,CC2015,,,,Re-record
+85079,0.9212,0.3547,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+85080,0.9846,0.5182,4,Present,Abnormal,Child,CC2015,II/VI,,PV,Refer
+85081,0.1351,0.4372,2,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+85086,0.208,0.6675,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85087,0.9999,0.7893,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+85090,0.0387,0.2688,3,Absent,Normal,,CC2015,,,,Re-record
+85091,0.2269,0.3572,2,Absent,Normal,Infant,CC2015,,,,No murmur found
+85093,0.1332,0.2758,4,Absent,Normal,,CC2015,,,,Re-record
+85094,0.1479,0.425,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85096,0.3328,0.668,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85099,0.3028,0.433,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85100,0.1971,0.2494,2,Absent,Normal,,CC2015,,,,Re-record
+85102,0.1381,0.2427,4,Absent,Normal,,CC2015,,,,Re-record
+85108,0.6585,0.4893,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+85109,0.2021,0.4093,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85110,0.9126,0.2694,4,Present,Normal,Child,CC2015,II/VI,,MV,Refer
+85112,0.5554,0.5342,4,Absent,Normal,Child,CC2015,,,,Refer
+85113,0.139,0.708,4,Absent,Normal,,CC2015,,,,No murmur found
+85114,0.0697,0.6375,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85115,0.115,0.4415,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85118,0.2396,0.3522,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+85119,0.8994,0.563,4,Present,Abnormal,Child,CC2015,,I/IV,PV,Refer
+85121,0.3057,0.6178,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+85122,0.1449,0.5917,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85124,0.0888,0.5971,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+85127,0.1801,0.6949,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85128,0.1818,0.3329,4,Absent,Normal,Child,CC2015,,,,Re-record
+85131,0.2903,0.4597,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85132,0.4012,0.3323,4,Present,Abnormal,Child,CC2015,I/VI,,PV,Re-record
+85133,0.9841,0.7227,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+85134,0.2968,0.3275,4,Absent,Normal,Child,CC2015,,,,Re-record
+85135,0.2751,0.5486,3,Present,Normal,Child,CC2015,I/VI,,TV,No murmur found
+85136,0.1995,0.3539,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85139,0.2342,0.528,3,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85140,0.4476,0.598,3,Absent,Normal,Infant,CC2015,,,,No murmur found
+85143,0.4473,0.5472,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85147,0.1932,0.5189,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85148,0.2011,0.6143,4,Absent,Normal,,CC2015,,,,No murmur found
+85150,0.1161,0.4909,2,Absent,Normal,,CC2015,,,,No murmur found
+85151,0.5232,0.5085,4,Absent,Normal,,CC2015,,,,No murmur found
+85152,0.2796,0.5116,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+85153,0.2223,0.4475,2,Absent,Normal,,CC2015,,,,No murmur found
+85154,0.2877,0.4653,4,Absent,Normal,,CC2015,,,,No murmur found
+85155,0.3827,0.3466,1,Unknown,Normal,Child,CC2015,,,,No murmur found
+85157,0.2791,0.2989,4,Absent,Normal,Child,CC2015,,,,Re-record
+85159,0.3671,0.3285,2,Absent,Normal,Infant,CC2015,,,,Re-record
+85164,0.0895,0.7209,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85166,0.414,0.5092,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85167,0.0876,0.5065,2,Absent,Normal,,CC2015,,,,No murmur found
+85168,0.3216,0.393,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85169,0.8933,0.6327,4,Present,Abnormal,Child,CC2015,I/VI,,AV,Refer
+85174,0.1148,0.3045,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+85175,0.2413,0.4436,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85176,0.0576,0.3531,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85180,0.1505,0.5381,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85182,0.138,0.5212,4,Unknown,Normal,Child,CC2015,,,,No murmur found
+85184,0.4308,0.6742,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85186,0.5085,0.3032,3,Absent,Normal,,CC2015,,,,Re-record
+85197,0.1834,0.6205,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85198,1.0,0.7527,4,Present,Abnormal,Child,CC2015,III/VI,,AV,Refer
+85202,0.4309,0.5313,2,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+85207,0.9999,0.7799,4,Present,Abnormal,Adolescent,CC2015,III/VI,,TV,Refer
+85210,0.0358,0.6617,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85213,0.2445,0.5808,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85214,0.1451,0.6444,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85216,0.19,0.5031,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85217,0.026,0.4156,4,Absent,Normal,Adolescent,CC2015,,,,No murmur found
+85222,0.1454,0.8455,3,Absent,Normal,Child,CC2015,,,,No murmur found
+85225,0.1524,0.3294,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+85226,0.0834,0.5315,3,Absent,Normal,Child,CC2015,,,,No murmur found
+85229,0.1326,0.3143,3,Unknown,Normal,Child,CC2015,,,,Re-record
+85230,0.0494,0.553,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85235,0.1732,0.6261,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85236,0.3144,0.657,4,Absent,Abnormal,Adolescent,CC2015,,,,No murmur found
+85239,0.3217,0.7201,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85242,0.0459,0.6407,1,Absent,Normal,Child,CC2015,,,,No murmur found
+85243,0.9407,0.4,2,Present,Abnormal,Infant,CC2015,I/VI,,PV,Refer
+85244,0.5259,0.4313,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85245,0.2237,0.2598,3,Absent,Normal,Child,CC2015,,,,Re-record
+85246,0.074,0.2777,4,Absent,Normal,Child,CC2015,,,,Re-record
+85247,0.2789,0.3091,4,Absent,Abnormal,Child,CC2015,,,,Re-record
+85249,0.2037,0.4997,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85250,0.1174,0.4044,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85252,0.0452,0.603,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85253,0.7342,0.6727,4,Absent,Abnormal,Adolescent,CC2015,,,,Refer
+85258,0.5114,0.5374,4,Absent,Normal,Infant,CC2015,,,,No murmur found
+85261,0.9984,0.6008,4,Present,Abnormal,Child,CC2015,III/VI,,TV,Refer
+85262,0.2602,0.7307,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85264,0.2683,0.4467,1,Absent,Normal,Infant,CC2015,,,,No murmur found
+85265,0.142,0.432,4,Absent,Normal,,CC2015,,,,No murmur found
+85269,0.1617,0.3021,2,Present,Normal,Infant,CC2015,I/VI,,PV,Re-record
+85270,0.0148,0.6953,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85276,0.6809,0.4765,1,Present,Abnormal,Infant,CC2015,I/VI,,MV,Refer
+85277,0.216,0.5379,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85278,0.1384,0.4694,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85279,0.1044,0.5203,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85282,0.197,0.5731,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85287,0.1031,0.2994,3,Absent,Normal,Child,CC2015,,,,Re-record
+85288,0.1526,0.4865,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85293,0.1505,0.6183,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85294,0.3481,0.5015,2,Unknown,Abnormal,Infant,CC2015,,,,No murmur found
+85299,0.7809,0.6633,4,Absent,Normal,Child,CC2015,,,,Refer
+85300,0.4813,0.4444,2,Unknown,Normal,Infant,CC2015,,,,No murmur found
+85301,0.6617,0.3483,4,Absent,Normal,Child,CC2015,,,,Refer
+85305,0.2987,0.5879,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85306,0.8621,0.6278,2,Present,Abnormal,Child,CC2015,I/VI,,AV,Refer
+85308,0.0562,0.6084,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85312,0.08,0.5622,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85313,0.3987,0.5146,3,Absent,Normal,Child,CC2015,,,,No murmur found
+85315,0.5094,0.705,4,Absent,Abnormal,Child,CC2015,,,,No murmur found
+85316,0.1481,0.3836,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85317,0.1191,0.5084,1,Absent,Normal,Infant,CC2015,,,,No murmur found
+85323,0.0293,0.2748,1,Absent,Normal,Adolescent,CC2015,,,,Re-record
+85326,0.1418,0.5446,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85327,0.2246,0.5554,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85328,0.1457,0.3602,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85329,0.1534,0.4468,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85331,0.355,0.6296,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85332,0.1747,0.3519,2,Absent,Normal,,CC2015,,,,No murmur found
+85335,0.1429,0.576,3,Absent,Normal,Child,CC2015,,,,No murmur found
+85336,0.0929,0.4532,2,Absent,Normal,Child,CC2015,,,,No murmur found
+85337,0.3113,0.7581,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85338,0.1982,0.5999,4,Absent,Normal,,CC2015,,,,No murmur found
+85339,0.8916,0.4533,1,Present,Normal,Infant,CC2015,I/VI,,MV,Refer
+85340,0.3399,0.7538,4,Absent,Normal,Child,CC2015,,,,No murmur found
+85343,0.9543,0.8107,4,Present,Abnormal,Child,CC2015,I/VI,,TV,Refer
+85345,0.188,0.3499,2,Absent,Normal,Child,CC2015,,,,No murmur found
+85349,0.1785,0.3511,3,Absent,Normal,,CC2015,,,,No murmur found

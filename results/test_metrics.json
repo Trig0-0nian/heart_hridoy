@@ -1,0 +1,244 @@
+{
+  "test_children": 236,
+  "test_murmur_counts": {
+    "Absent": 174,
+    "Present": 45,
+    "Unknown": 17
+  },
+  "decision_rule": {
+    "tau_cnn": 0.5284391641616821,
+    "tau_rf": 0.2290714285714286,
+    "q_gate": 0.33835000000000004,
+    "quality_tertiles_train": [
+      0.4759,
+      0.6052
+    ],
+    "target_sensitivity": 0.9,
+    "chosen_on": "out-of-fold predictions, training children only"
+  },
+  "cross_validation": {
+    "cnn": {
+      "tp": 121,
+      "fn": 13,
+      "tn": 473,
+      "fp": 48,
+      "sensitivity": 0.9029850746268657,
+      "specificity": 0.9078694817658349,
+      "ppv": 0.7159763313609467,
+      "npv": 0.9732510288065843,
+      "auroc": 0.9626865671641791,
+      "auroc_ci": [
+        0.9421922292726816,
+        0.9808398325620401
+      ],
+      "sensitivity_ci": [
+        0.8410824796166514,
+        0.9424255469877991
+      ],
+      "specificity_ci": [
+        0.8799614360865236,
+        0.9298066920496608
+      ],
+      "threshold": 0.5284391641616821
+    },
+    "rf": {
+      "tp": 121,
+      "fn": 13,
+      "tn": 117,
+      "fp": 404,
+      "sensitivity": 0.9029850746268657,
+      "specificity": 0.22456813819577734,
+      "ppv": 0.23047619047619047,
+      "npv": 0.9,
+      "auroc": 0.6508293465494026,
+      "auroc_ci": [
+        0.5970017833296528,
+        0.7034717458327858
+      ],
+      "sensitivity_ci": [
+        0.8410824796166514,
+        0.9424255469877991
+      ],
+      "specificity_ci": [
+        0.19082568390877874,
+        0.2623426625027862
+      ],
+      "threshold": 0.2290714285714286
+    }
+  },
+  "held_out_test": {
+    "cnn": {
+      "tp": 39,
+      "fn": 6,
+      "tn": 153,
+      "fp": 21,
+      "sensitivity": 0.8666666666666667,
+      "specificity": 0.8793103448275862,
+      "ppv": 0.65,
+      "npv": 0.9622641509433962,
+      "auroc": 0.915964240102171,
+      "auroc_ci": [
+        0.8546996124031008,
+        0.9682386716325263
+      ],
+      "sensitivity_ci": [
+        0.738224177587027,
+        0.9374293636565033
+      ],
+      "specificity_ci": [
+        0.8225416938915395,
+        0.9196918442682611
+      ],
+      "threshold": 0.5284391641616821
+    },
+    "rf": {
+      "tp": 42,
+      "fn": 3,
+      "tn": 35,
+      "fp": 139,
+      "sensitivity": 0.9333333333333333,
+      "specificity": 0.20114942528735633,
+      "ppv": 0.23204419889502761,
+      "npv": 0.9210526315789473,
+      "auroc": 0.7481481481481482,
+      "auroc_ci": [
+        0.6536679856305214,
+        0.8366476816914249
+      ],
+      "sensitivity_ci": [
+        0.8214312561135918,
+        0.977068383537853
+      ],
+      "specificity_ci": [
+        0.14833657899081493,
+        0.2668733606408573
+      ],
+      "threshold": 0.2290714285714286
+    }
+  },
+  "hridoy_decisions_test": {
+    "No murmur found": 152,
+    "Refer": 65,
+    "Re-record": 19
+  },
+  "unknown_children_decisions": {
+    "No murmur found": 8,
+    "Refer": 5,
+    "Re-record": 4
+  },
+  "murmur_children_missed": [
+    {
+      "Patient ID": 50149,
+      "Systolic murmur grading": "I/VI",
+      "Age": "Child",
+      "quality": 0.388,
+      "score": 0.259
+    },
+    {
+      "Patient ID": 50656,
+      "Systolic murmur grading": "I/VI",
+      "Age": "Child",
+      "quality": 0.495,
+      "score": 0.331
+    },
+    {
+      "Patient ID": 68874,
+      "Systolic murmur grading": "I/VI",
+      "Age": "Child",
+      "quality": 0.695,
+      "score": 0.216
+    },
+    {
+      "Patient ID": 84732,
+      "Systolic murmur grading": "I/VI",
+      "Age": "Neonate",
+      "quality": 0.66,
+      "score": 0.097
+    },
+    {
+      "Patient ID": 84937,
+      "Systolic murmur grading": "I/VI",
+      "Age": "Child",
+      "quality": 0.391,
+      "score": 0.172
+    },
+    {
+      "Patient ID": 85145,
+      "Systolic murmur grading": "I/VI",
+      "Age": "Infant",
+      "quality": 0.652,
+      "score": 0.19
+    }
+  ],
+  "murmur_children_sent_to_rerecord": 0,
+  "screening_per_100_children": {
+    "Refer everyone": {
+      "referred_per_100": 100.0,
+      "murmurs_missed_per_100": 0.0,
+      "murmurs_caught_of_present": "45/45",
+      "physionet_cost_per_child": 14840.50847457627,
+      "physionet_cost_ci": [
+        14204.915254237289,
+        15433.728813559323
+      ]
+    },
+    "Refer no one": {
+      "referred_per_100": 0.0,
+      "murmurs_missed_per_100": 19.06779661016949,
+      "murmurs_caught_of_present": "0/45",
+      "physionet_cost_per_child": 24187.542372881355,
+      "physionet_cost_ci": [
+        21009.57627118644,
+        27153.64406779661
+      ]
+    },
+    "Random forest baseline": {
+      "referred_per_100": 81.77966101694916,
+      "murmurs_missed_per_100": 1.271186440677966,
+      "murmurs_caught_of_present": "42/45",
+      "physionet_cost_per_child": 11805.54986952192,
+      "physionet_cost_ci": [
+        10338.55812921539,
+        13248.850064357039
+      ]
+    },
+    "Hridoy (refer or re-record)": {
+      "referred_per_100": 35.59322033898305,
+      "murmurs_missed_per_100": 2.542372881355932,
+      "murmurs_caught_of_present": "39/45",
+      "physionet_cost_per_child": 15478.93694476875,
+      "physionet_cost_ci": [
+        12814.473983341957,
+        17913.903426051264
+      ]
+    }
+  },
+  "weighted_accuracy": {
+    "hridoy": 0.7666666666666667,
+    "random_forest": 0.5444444444444444,
+    "context": "PhysioNet 2022 winner HearHeart scored 0.780 on the hidden test set; my test set is a different (smaller) held-out part of the public data."
+  },
+  "ppv_at_other_prevalences": {
+    "0.5%": 0.03482839854034829,
+    "2.0%": 0.1278182742837769,
+    "5.0%": 0.27428155692979267,
+    "10.0%": 0.4437904649793996,
+    "20.5%": 0.65
+  },
+  "abnormal_outcome_children": {
+    "n": 114,
+    "referred_by_hridoy": 52,
+    "referred_by_rf": 98,
+    "with_expert_murmur_present": 37
+  },
+  "rerecord_gate": {
+    "test_rerecords": 19,
+    "test_murmurs_rescued": 0,
+    "cv_rerecords": 61,
+    "cv_children": 706,
+    "cv_murmurs_below_threshold": 13,
+    "cv_murmurs_rescued": 3,
+    "cv_unknown_rerecord_rate": 0.21568627450980393,
+    "cv_absent_rerecord_rate": 0.09021113243761997
+  }
+}
