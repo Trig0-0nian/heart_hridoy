@@ -4,7 +4,7 @@
 
 **Hridoy** (হৃদয়, Bangla for "heart") listens to a child's stethoscope recordings from up to four chest sites and answers **Refer**, **Re-record**, or **No murmur found**. It runs fully in the browser, in English and Bangla, with live microphone recording and a printable referral slip.
 
-* **Live demo:** [https://trig0-0nian.github.io/hridoy/](https://trig0-0nian.github.io/heart_hridoy/) (mirror: https://claude.ai/artifact/QmifWC3VMjffNE8ACCVYBR)
+* **Live demo:** [https://trig0-0nian.github.io/heart_hridoy/](https://trig0-0nian.github.io/heart_hridoy/) (mirror: https://claude.ai/artifact/QmifWC3VMjffNE8ACCVYBR)
 * **Demo video:** [`assets/hridoy_demo.mp4`](assets/hridoy_demo.mp4)
 * **Rerun everything:** [`notebooks/Hridoy_reproduce_in_Colab.ipynb`](notebooks/Hridoy_reproduce_in_Colab.ipynb), Runtime > Run all
 
