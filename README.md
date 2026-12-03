@@ -287,7 +287,7 @@ MODEL_CARD.md      intended use, not intended use, performance, risks
 * **Libraries:** PyTorch, NumPy, SciPy, pandas, scikit-learn, Matplotlib, joblib, ONNX and ONNX Runtime (BSD-style or MIT licences); jsPDF (MIT) for the PDF slip.
 * **Methods:** Zhou B. et al. *Learning Deep Features for Discriminative Localization* (CVPR 2016) for class activation maps; Springer D.B. et al. *Logistic Regression-HSMM-Based Heart Sound Segmentation* (IEEE TBME 2016) for the idea behind the segmenter; Ledoit O., Wolf M. (2004) for the covariance estimate.
 * **Fonts:** Atkinson Hyperlegible (Braille Institute), Hanken Grotesk and Hind Siliguri on the demo page, Inter Display for the logo wordmark, all SIL Open Font License.
-* **AI tools:** I used Claude (Anthropic) as an AI assistant to help write the code, the browser demo and the documentation.
+* Author & AI disclosure:** All ideas, methodology, and design decisions are my own; I used Claude (Anthropic) to write the code, with all outputs reviewed and verified by me.
 
 ## 14. License
 
